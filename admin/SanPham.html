@@ -22,15 +22,6 @@
       </div>
 
       <nav class="sidebar-nav">
-        <a href="#" class="sidebar-item">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="7" height="7" />
-            <rect x="14" y="3" width="7" height="7" />
-            <rect x="14" y="14" width="7" height="7" />
-            <rect x="3" y="14" width="7" height="7" />
-          </svg>
-          <span class="nav-label">Tổng quan</span>
-        </a>
         <a href="SanPham.html" class="sidebar-item sidebar-item--active sidebar-item--has-child" id="nav-products" onclick="switchSection('products', event)">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
@@ -69,19 +60,6 @@
             <polyline points="9 18 15 12 9 6" />
           </svg>
         </a>
-
-        <a href="#" class="sidebar-item sidebar-item--has-child">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10" />
-            <path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.5-1.5 2-2.5 2.5v1.5" />
-            <circle cx="12" cy="17" r="1" fill="currentColor" stroke="none" />
-          </svg>
-          <span class="nav-label">Hỗ trợ</span>
-          <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="9 18 15 12 9 6" />
-          </svg>
-        </a>
       </nav>
 
       <!-- User profile & popup menu -->
@@ -109,6 +87,17 @@
               <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
             </svg>
             <span>Cài đặt</span>
+          </button>
+
+          <div class="user-popup-divider"></div>
+
+          <button class="user-popup-item user-popup-item--logout" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+            <span>Đăng xuất</span>
           </button>
         </div>
 
@@ -434,54 +423,278 @@
 
         <!-- Top khách hàng Section -->
         <section class="topkh-panel">
-          <div class="table-header" style="margin-bottom: 0;">
-            <div>
-              <h2 class="table-title">Top khách hàng</h2>
-              <p class="table-subtitle">Khách hàng mua sắm nhiều nhất</p>
+          <div class="topkh-header">
+            <div class="topkh-header-left">
+              <div class="topkh-header-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                  <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                  <path d="M4 22h16"></path>
+                  <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                  <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                  <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                </svg>
+              </div>
+              <div>
+                <h2 class="table-title">Top khách hàng</h2>
+                <p class="table-subtitle">Khách hàng mua sắm nhiều nhất tuần này</p>
+              </div>
             </div>
-            <span style="font-size: 12px; color: #94a3b8; font-weight: 500;">Bảng xếp hạng tuần này</span>
+            <div class="topkh-header-right">
+              <span class="topkh-period-badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                Bảng xếp hạng tuần này
+              </span>
+            </div>
           </div>
 
-          <div class="podium-container">
-            <!-- Rank 5 -->
-            <div class="podium-column">
-              <img src="https://i.pravatar.cc/44?img=53" class="podium-avatar" alt="Tuấn" />
-              <div class="podium-name">Tuấn</div>
-              <div class="podium-stat">2 đơn</div>
-              <div class="podium-bar podium-bar--5">5</div>
+          <div class="ranking-list" id="ranking-list">
+            <!-- Rank 1: Tèo -->
+            <div class="ranking-item ranking-item--top1" onclick="showCustomerOrders('teo')" title="Nhấn để xem các đơn hàng của Tèo">
+              <div class="ranking-left">
+                <div class="ranking-badge ranking-badge--1" title="Hạng 1 - Quán quân">
+                  <span class="ranking-crown">👑</span>
+                  <span class="ranking-num">1</span>
+                </div>
+                <div class="ranking-avatar-wrap">
+                  <img src="https://i.pravatar.cc/44?img=12" class="ranking-avatar" alt="Tèo" />
+                  <span class="ranking-online-dot"></span>
+                </div>
+                <div class="ranking-info">
+                  <div class="ranking-name-row">
+                    <h4 class="ranking-name">Tèo</h4>
+                    <span class="ranking-tag ranking-tag--vip">VIP Kim Cương</span>
+                  </div>
+                  <span class="ranking-sub">Mã KH: KH012 • Nguyễn Văn Tèo • Hà Nội</span>
+                </div>
+              </div>
+
+              <div class="ranking-progress-wrap">
+                <div class="ranking-progress-meta">
+                  <span class="ranking-progress-label">Tần suất mua hàng</span>
+                  <span class="ranking-progress-val">100%</span>
+                </div>
+                <div class="ranking-progress-track">
+                  <div class="ranking-progress-bar ranking-progress-bar--1" style="width: 100%;"></div>
+                </div>
+              </div>
+
+              <div class="ranking-right">
+                <div class="ranking-orders-badge">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  12 đơn
+                </div>
+                <div class="ranking-spending">
+                  <span class="ranking-spend-label">Tổng chi tiêu</span>
+                  <span class="ranking-spend-amount">1.450.000 đ</span>
+                </div>
+                <button type="button" class="btn-view-customer-orders" onclick="event.stopPropagation(); showCustomerOrders('teo')" title="Xem danh sách đơn hàng đã mua">
+                  <span>Xem đơn</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </button>
+              </div>
             </div>
 
-            <!-- Rank 3 -->
-            <div class="podium-column">
-              <img src="https://i.pravatar.cc/44?img=33" class="podium-avatar" alt="Nam" />
-              <div class="podium-name">Nam</div>
-              <div class="podium-stat">5 đơn</div>
-              <div class="podium-bar podium-bar--3">3</div>
+            <!-- Rank 2: Lan -->
+            <div class="ranking-item ranking-item--top2" onclick="showCustomerOrders('lan')" title="Nhấn để xem các đơn hàng của Lan">
+              <div class="ranking-left">
+                <div class="ranking-badge ranking-badge--2" title="Hạng 2 - Á quân 1">
+                  <span class="ranking-num">2</span>
+                </div>
+                <div class="ranking-avatar-wrap">
+                  <img src="https://i.pravatar.cc/44?img=47" class="ranking-avatar" alt="Lan" />
+                  <span class="ranking-online-dot"></span>
+                </div>
+                <div class="ranking-info">
+                  <div class="ranking-name-row">
+                    <h4 class="ranking-name">Lan</h4>
+                    <span class="ranking-tag ranking-tag--gold">VIP Vàng</span>
+                  </div>
+                  <span class="ranking-sub">Mã KH: KH047 • Trần Thị Lan • TP. Hồ Chí Minh</span>
+                </div>
+              </div>
+
+              <div class="ranking-progress-wrap">
+                <div class="ranking-progress-meta">
+                  <span class="ranking-progress-label">Tần suất mua hàng</span>
+                  <span class="ranking-progress-val">67%</span>
+                </div>
+                <div class="ranking-progress-track">
+                  <div class="ranking-progress-bar ranking-progress-bar--2" style="width: 67%;"></div>
+                </div>
+              </div>
+
+              <div class="ranking-right">
+                <div class="ranking-orders-badge">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  8 đơn
+                </div>
+                <div class="ranking-spending">
+                  <span class="ranking-spend-label">Tổng chi tiêu</span>
+                  <span class="ranking-spend-amount">920.000 đ</span>
+                </div>
+                <button type="button" class="btn-view-customer-orders" onclick="event.stopPropagation(); showCustomerOrders('lan')" title="Xem danh sách đơn hàng đã mua">
+                  <span>Xem đơn</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </button>
+              </div>
             </div>
 
-            <!-- Rank 1 (Tèo) -->
-            <div class="podium-column">
-              <div style="font-size: 18px; margin-bottom: -6px;">👑</div>
-              <img src="https://i.pravatar.cc/44?img=12" class="podium-avatar" style="border-color: #2563eb; width: 50px; height: 50px;" alt="Tèo" />
-              <div class="podium-name" style="color: #1d4ed8; font-size: 14.5px;">Tèo</div>
-              <div class="podium-stat" style="color: #2563eb; font-weight: 700;">12 đơn</div>
-              <div class="podium-bar podium-bar--1">1</div>
+            <!-- Rank 3: Nam -->
+            <div class="ranking-item ranking-item--top3" onclick="showCustomerOrders('nam')" title="Nhấn để xem các đơn hàng của Nam">
+              <div class="ranking-left">
+                <div class="ranking-badge ranking-badge--3" title="Hạng 3 - Á quân 2">
+                  <span class="ranking-num">3</span>
+                </div>
+                <div class="ranking-avatar-wrap">
+                  <img src="https://i.pravatar.cc/44?img=33" class="ranking-avatar" alt="Nam" />
+                </div>
+                <div class="ranking-info">
+                  <div class="ranking-name-row">
+                    <h4 class="ranking-name">Nam</h4>
+                    <span class="ranking-tag ranking-tag--silver">VIP Bạc</span>
+                  </div>
+                  <span class="ranking-sub">Mã KH: KH033 • Lê Hoàng Nam • Đà Nẵng</span>
+                </div>
+              </div>
+
+              <div class="ranking-progress-wrap">
+                <div class="ranking-progress-meta">
+                  <span class="ranking-progress-label">Tần suất mua hàng</span>
+                  <span class="ranking-progress-val">42%</span>
+                </div>
+                <div class="ranking-progress-track">
+                  <div class="ranking-progress-bar ranking-progress-bar--3" style="width: 42%;"></div>
+                </div>
+              </div>
+
+              <div class="ranking-right">
+                <div class="ranking-orders-badge">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  5 đơn
+                </div>
+                <div class="ranking-spending">
+                  <span class="ranking-spend-label">Tổng chi tiêu</span>
+                  <span class="ranking-spend-amount">560.000 đ</span>
+                </div>
+                <button type="button" class="btn-view-customer-orders" onclick="event.stopPropagation(); showCustomerOrders('nam')" title="Xem danh sách đơn hàng đã mua">
+                  <span>Xem đơn</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </button>
+              </div>
             </div>
 
-            <!-- Rank 2 -->
-            <div class="podium-column">
-              <img src="https://i.pravatar.cc/44?img=47" class="podium-avatar" alt="Lan" />
-              <div class="podium-name">Lan</div>
-              <div class="podium-stat">8 đơn</div>
-              <div class="podium-bar podium-bar--2">2</div>
+            <!-- Rank 4: Hoa -->
+            <div class="ranking-item" onclick="showCustomerOrders('hoa')" title="Nhấn để xem các đơn hàng của Hoa">
+              <div class="ranking-left">
+                <div class="ranking-badge ranking-badge--default" title="Hạng 4">
+                  <span class="ranking-num">4</span>
+                </div>
+                <div class="ranking-avatar-wrap">
+                  <img src="https://i.pravatar.cc/44?img=68" class="ranking-avatar" alt="Hoa" />
+                </div>
+                <div class="ranking-info">
+                  <div class="ranking-name-row">
+                    <h4 class="ranking-name">Hoa</h4>
+                    <span class="ranking-tag ranking-tag--member">Thân thiết</span>
+                  </div>
+                  <span class="ranking-sub">Mã KH: KH068 • Phạm Quỳnh Hoa • Hải Phòng</span>
+                </div>
+              </div>
+
+              <div class="ranking-progress-wrap">
+                <div class="ranking-progress-meta">
+                  <span class="ranking-progress-label">Tần suất mua hàng</span>
+                  <span class="ranking-progress-val">25%</span>
+                </div>
+                <div class="ranking-progress-track">
+                  <div class="ranking-progress-bar" style="width: 25%;"></div>
+                </div>
+              </div>
+
+              <div class="ranking-right">
+                <div class="ranking-orders-badge">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  3 đơn
+                </div>
+                <div class="ranking-spending">
+                  <span class="ranking-spend-label">Tổng chi tiêu</span>
+                  <span class="ranking-spend-amount">340.000 đ</span>
+                </div>
+                <button type="button" class="btn-view-customer-orders" onclick="event.stopPropagation(); showCustomerOrders('hoa')" title="Xem danh sách đơn hàng đã mua">
+                  <span>Xem đơn</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </button>
+              </div>
             </div>
 
-            <!-- Rank 4 -->
-            <div class="podium-column">
-              <img src="https://i.pravatar.cc/44?img=68" class="podium-avatar" alt="Hoa" />
-              <div class="podium-name">Hoa</div>
-              <div class="podium-stat">3 đơn</div>
-              <div class="podium-bar podium-bar--4">4</div>
+            <!-- Rank 5: Tuấn -->
+            <div class="ranking-item" onclick="showCustomerOrders('tuan')" title="Nhấn để xem các đơn hàng của Tuấn">
+              <div class="ranking-left">
+                <div class="ranking-badge ranking-badge--default" title="Hạng 5">
+                  <span class="ranking-num">5</span>
+                </div>
+                <div class="ranking-avatar-wrap">
+                  <img src="https://i.pravatar.cc/44?img=53" class="ranking-avatar" alt="Tuấn" />
+                </div>
+                <div class="ranking-info">
+                  <div class="ranking-name-row">
+                    <h4 class="ranking-name">Tuấn</h4>
+                    <span class="ranking-tag ranking-tag--member">Thân thiết</span>
+                  </div>
+                  <span class="ranking-sub">Mã KH: KH053 • Đỗ Anh Tuấn • Cần Thơ</span>
+                </div>
+              </div>
+
+              <div class="ranking-progress-wrap">
+                <div class="ranking-progress-meta">
+                  <span class="ranking-progress-label">Tần suất mua hàng</span>
+                  <span class="ranking-progress-val">17%</span>
+                </div>
+                <div class="ranking-progress-track">
+                  <div class="ranking-progress-bar" style="width: 17%;"></div>
+                </div>
+              </div>
+
+              <div class="ranking-right">
+                <div class="ranking-orders-badge">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  2 đơn
+                </div>
+                <div class="ranking-spending">
+                  <span class="ranking-spend-label">Tổng chi tiêu</span>
+                  <span class="ranking-spend-amount">190.000 đ</span>
+                </div>
+                <button type="button" class="btn-view-customer-orders" onclick="event.stopPropagation(); showCustomerOrders('tuan')" title="Xem danh sách đơn hàng đã mua">
+                  <span>Xem đơn</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </button>
+              </div>
             </div>
           </div>
         </section>
@@ -907,6 +1120,98 @@
       </div>
       <div class="custom-modal-footer">
         <button class="custom-modal-btn" onclick="closeAllCustomModals()">Lưu & Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Danh sách đơn hàng đã mua của Top khách hàng -->
+  <div class="custom-modal-overlay" id="modal-customer-orders" onclick="closeAllCustomModals(event)">
+    <div class="custom-modal-card custom-modal-card--lg customer-orders-modal-card" onclick="event.stopPropagation()">
+      <div class="custom-modal-header">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div class="topkh-header-icon" style="width: 36px; height: 36px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 style="margin: 0; font-size: 16px; font-weight: 700; color: #1e293b;">Lịch sử đơn hàng của khách</h3>
+            <span style="font-size: 12px; color: #94a3b8;">Danh sách các cuốn truyện tranh & sách đã mua</span>
+          </div>
+        </div>
+        <button class="custom-modal-close" onclick="closeAllCustomModals()">&times;</button>
+      </div>
+
+      <div class="custom-modal-body">
+        <!-- Customer Banner -->
+        <div class="cust-orders-profile">
+          <div class="cust-orders-profile-left">
+            <div class="cust-orders-avatar-wrap">
+              <img id="cust-modal-avatar" src="https://i.pravatar.cc/44?img=12" alt="Avatar" class="cust-orders-avatar" />
+              <span class="cust-orders-rank-badge" id="cust-modal-rank-badge">1</span>
+            </div>
+            <div class="cust-orders-info">
+              <div class="cust-orders-name-row">
+                <h4 id="cust-modal-name" class="cust-orders-name">Nguyễn Văn Tèo (Tèo)</h4>
+                <span id="cust-modal-tag" class="ranking-tag ranking-tag--vip">VIP Kim Cương</span>
+              </div>
+              <div class="cust-orders-contact-row">
+                <span id="cust-modal-phone">0903 123 456</span> •
+                <span id="cust-modal-email">teo.nguyen@gmail.com</span>
+              </div>
+              <div class="cust-orders-address-row" id="cust-modal-address">
+                120 Hoàng Hoa Thám, Ba Đình, Hà Nội
+              </div>
+            </div>
+          </div>
+
+          <div class="cust-orders-stats-grid">
+            <div class="cust-stat-pill">
+              <span class="cust-stat-label">Tổng đơn mua</span>
+              <strong class="cust-stat-val" id="cust-modal-order-count">12 đơn</strong>
+            </div>
+            <div class="cust-stat-pill cust-stat-pill--accent">
+              <span class="cust-stat-label">Tổng chi tiêu</span>
+              <strong class="cust-stat-val" id="cust-modal-total-spend">1.450.000 đ</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Order Items List -->
+        <div class="cust-orders-section-header">
+          <h4 class="cust-orders-section-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            Chi tiết các đơn hàng đã mua (<span id="cust-modal-orders-count-label">12</span> đơn)
+          </h4>
+          <span class="cust-orders-hint">Sắp xếp theo ngày mới nhất</span>
+        </div>
+
+        <div class="cust-orders-list" id="cust-modal-orders-list">
+          <!-- Dynamically populated by JS -->
+        </div>
+      </div>
+
+      <div class="custom-modal-footer" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <div class="cust-modal-footer-info" style="font-size: 12px; color: #64748b; font-weight: 500;">
+          Khách hàng mua hàng thường xuyên & tích lũy điểm thưởng Manga House
+        </div>
+        <div style="display: flex; gap: 10px;">
+          <button type="button" class="custom-modal-btn custom-modal-btn--cancel" onclick="closeAllCustomModals()">Đóng</button>
+          <button type="button" class="custom-modal-btn" onclick="callCustomerFromRanking()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px; vertical-align: -1px;">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            Liên hệ khách
+          </button>
+        </div>
       </div>
     </div>
   </div>

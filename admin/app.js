@@ -243,49 +243,7 @@ function openAddProductModal() {
 }
 
 function submitAddProduct() {
-  const nameInput = document.getElementById('add-product-name');
-  const priceInput = document.getElementById('add-product-price');
-  const authorInput = document.getElementById('add-product-author');
-  const publisherInput = document.getElementById('add-product-publisher');
-  const genreInput = document.getElementById('add-product-genre');
-
-  const name = nameInput ? nameInput.value.trim() : '';
-  const price = priceInput ? priceInput.value.trim() : '';
-  const author = authorInput ? authorInput.value.trim() : '';
-  const publisher = publisherInput ? publisherInput.value.trim() : '';
-  const genre = genreInput ? genreInput.value.trim() : '';
-
-  if (!name) {
-    alert('Vui lòng nhập tên sản phẩm!');
-    if (nameInput) nameInput.focus();
-    return;
-  }
-
-  if (!author) {
-    alert('Vui lòng nhập tác giả!');
-    if (authorInput) authorInput.focus();
-    return;
-  }
-
-  if (!publisher) {
-    alert('Vui lòng nhập nhà xuất bản!');
-    if (publisherInput) publisherInput.focus();
-    return;
-  }
-
-  if (!genre) {
-    alert('Vui lòng nhập thể loại sách!');
-    if (genreInput) genreInput.focus();
-    return;
-  }
-
-  if (!price) {
-    alert('Vui lòng nhập giá sản phẩm!');
-    if (priceInput) priceInput.focus();
-    return;
-  }
-
-  // Close modal and show notification without actually adding to the list
+  // Close modal and show success notification directly (bypassing strict validation for demo)
   closeAllCustomModals();
   showToast('Thêm sản phẩm thành công!!!');
 }
@@ -661,3 +619,199 @@ if (document.readyState === 'loading') {
 } else {
   initCurrencyInputs();
 }
+
+// =================== TOP CUSTOMER ORDERS MODAL ===================
+const TOP_CUSTOMERS_DATA = {
+  teo: {
+    id: 'KH012',
+    name: 'Nguyễn Văn Tèo (Tèo)',
+    shortName: 'Tèo',
+    rank: '1',
+    rankBadgeClass: 'ranking-badge--1',
+    tag: 'VIP Kim Cương',
+    tagClass: 'ranking-tag--vip',
+    avatar: 'https://i.pravatar.cc/44?img=12',
+    phone: '0903 123 456',
+    email: 'teo.nguyen@gmail.com',
+    address: '120 Hoàng Hoa Thám, Ba Đình, Hà Nội',
+    orderCount: '12 đơn',
+    totalSpend: '1.450.000 đ',
+    frequency: '100%',
+    orders: [
+      { id: 'DH-TEO012', date: 'Hôm nay, 14:20', book: 'One Piece (Tập 1: Romance Dawn)', cover: 'img/onepiece.jpg', qty: '3 cuốn', price: '90.000 đ', status: 'Đang giao', statusClass: 'badge--shipping', payment: 'COD • Thanh toán khi nhận hàng' },
+      { id: 'DH-TEO011', date: 'Hôm qua, 09:15', book: 'Thám Tử Lừng Danh Conan (Tập 1)', cover: 'img/conan.jpg', qty: '2 cuốn', price: '64.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Chuyển khoản QR' },
+      { id: 'DH-TEO010', date: '28/10/2024', book: 'Dragon Ball - 7 Viên Ngọc Rồng (Tập 1)', cover: 'img/dragonball.jpg', qty: '4 cuốn', price: '112.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Ví điện tử Momo' },
+      { id: 'DH-TEO009', date: '26/10/2024', book: 'Thanh Gươm Diệt Quỷ (Tập 1)', cover: 'img/demonslayer.jpg', qty: '3 cuốn', price: '105.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'COD • Thanh toán khi nhận hàng' },
+      { id: 'DH-TEO008', date: '24/10/2024', book: 'Kaguya-sama: Love Is War (Tập 1)', cover: 'img/loveiswar.jpg', qty: '2 cuốn', price: '70.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'COD • Thanh toán khi nhận hàng' },
+      { id: 'DH-TEO007', date: '22/10/2024', book: 'Doraemon (Tập 1)', cover: 'img/doraemon.jpg', qty: '5 cuốn', price: '100.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Chuyển khoản QR' },
+      { id: 'DH-TEO006', date: '20/10/2024', book: 'One Piece (Tập 1: Romance Dawn)', cover: 'img/onepiece.jpg', qty: '4 cuốn', price: '120.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'COD • Thanh toán khi nhận hàng' },
+      { id: 'DH-TEO005', date: '18/10/2024', book: 'Dragon Ball - 7 Viên Ngọc Rồng (Tập 1)', cover: 'img/dragonball.jpg', qty: '5 cuốn', price: '140.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Ví điện tử Momo' },
+      { id: 'DH-TEO004', date: '15/10/2024', book: 'Thám Tử Lừng Danh Conan (Tập 1)', cover: 'img/conan.jpg', qty: '4 cuốn', price: '128.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'COD • Thanh toán khi nhận hàng' },
+      { id: 'DH-TEO003', date: '12/10/2024', book: 'Thanh Gươm Diệt Quỷ (Tập 1)', cover: 'img/demonslayer.jpg', qty: '5 cuốn', price: '175.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Chuyển khoản QR' },
+      { id: 'DH-TEO002', date: '08/10/2024', book: 'Kaguya-sama: Love Is War (Tập 1)', cover: 'img/loveiswar.jpg', qty: '5 cuốn', price: '175.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'COD • Thanh toán khi nhận hàng' },
+      { id: 'DH-TEO001', date: '02/10/2024', book: 'Doraemon (Tập 1)', cover: 'img/doraemon.jpg', qty: '8 cuốn', price: '160.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Chuyển khoản QR' }
+    ]
+  },
+  lan: {
+    id: 'KH047',
+    name: 'Trần Thị Lan (Lan)',
+    shortName: 'Lan',
+    rank: '2',
+    rankBadgeClass: 'ranking-badge--2',
+    tag: 'VIP Vàng',
+    tagClass: 'ranking-tag--gold',
+    avatar: 'https://i.pravatar.cc/44?img=47',
+    phone: '0918 234 567',
+    email: 'lan.tran@gmail.com',
+    address: '45 Lê Duẩn, Quận 1, TP. Hồ Chí Minh',
+    orderCount: '8 đơn',
+    totalSpend: '920.000 đ',
+    frequency: '67%',
+    orders: [
+      { id: 'DH-LAN008', date: 'Hôm nay, 11:05', book: 'Doraemon (Tập 1)', cover: 'img/doraemon.jpg', qty: '3 cuốn', price: '60.000 đ', status: 'Đang giao', statusClass: 'badge--shipping', payment: 'Chuyển khoản QR' },
+      { id: 'DH-LAN007', date: '29/10/2024', book: 'Kaguya-sama: Love Is War (Tập 1)', cover: 'img/loveiswar.jpg', qty: '4 cuốn', price: '140.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Ví điện tử ZaloPay' },
+      { id: 'DH-LAN006', date: '27/10/2024', book: 'One Piece (Tập 1: Romance Dawn)', cover: 'img/onepiece.jpg', qty: '2 cuốn', price: '60.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'COD • Thanh toán khi nhận hàng' },
+      { id: 'DH-LAN005', date: '25/10/2024', book: 'Thanh Gươm Diệt Quỷ (Tập 1)', cover: 'img/demonslayer.jpg', qty: '3 cuốn', price: '105.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'COD • Thanh toán khi nhận hàng' },
+      { id: 'DH-LAN004', date: '22/10/2024', book: 'Thám Tử Lừng Danh Conan (Tập 1)', cover: 'img/conan.jpg', qty: '3 cuốn', price: '96.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Chuyển khoản QR' },
+      { id: 'DH-LAN003', date: '18/10/2024', book: 'Dragon Ball - 7 Viên Ngọc Rồng (Tập 1)', cover: 'img/dragonball.jpg', qty: '5 cuốn', price: '140.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'COD • Thanh toán khi nhận hàng' },
+      { id: 'DH-LAN002', date: '12/10/2024', book: 'Doraemon (Tập 1)', cover: 'img/doraemon.jpg', qty: '7 cuốn', price: '140.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Chuyển khoản QR' },
+      { id: 'DH-LAN001', date: '05/10/2024', book: 'One Piece (Tập 1: Romance Dawn)', cover: 'img/onepiece.jpg', qty: '6 cuốn', price: '180.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Ví điện tử ZaloPay' }
+    ]
+  },
+  nam: {
+    id: 'KH033',
+    name: 'Lê Hoàng Nam (Nam)',
+    shortName: 'Nam',
+    rank: '3',
+    rankBadgeClass: 'ranking-badge--3',
+    tag: 'VIP Bạc',
+    tagClass: 'ranking-tag--silver',
+    avatar: 'https://i.pravatar.cc/44?img=33',
+    phone: '0977 345 678',
+    email: 'nam.le@gmail.com',
+    address: '88 Nguyễn Văn Linh, Hải Châu, Đà Nẵng',
+    orderCount: '5 đơn',
+    totalSpend: '560.000 đ',
+    frequency: '42%',
+    orders: [
+      { id: 'DH-NAM005', date: 'Hôm qua, 16:45', book: 'Dragon Ball - 7 Viên Ngọc Rồng (Tập 1)', cover: 'img/dragonball.jpg', qty: '5 cuốn', price: '140.000 đ', status: 'Đang giao', statusClass: 'badge--shipping', payment: 'Chuyển khoản QR' },
+      { id: 'DH-NAM004', date: '28/10/2024', book: 'One Piece (Tập 1: Romance Dawn)', cover: 'img/onepiece.jpg', qty: '4 cuốn', price: '120.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'COD • Thanh toán khi nhận hàng' },
+      { id: 'DH-NAM003', date: '24/10/2024', book: 'Doraemon (Tập 1)', cover: 'img/doraemon.jpg', qty: '3 cuốn', price: '60.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'COD • Thanh toán khi nhận hàng' },
+      { id: 'DH-NAM002', date: '19/10/2024', book: 'Thanh Gươm Diệt Quỷ (Tập 1)', cover: 'img/demonslayer.jpg', qty: '2 cuốn', price: '70.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Ví điện tử Momo' },
+      { id: 'DH-NAM001', date: '11/10/2024', book: 'Thám Tử Lừng Danh Conan (Tập 1)', cover: 'img/conan.jpg', qty: '5 cuốn', price: '160.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Chuyển khoản QR' }
+    ]
+  },
+  hoa: {
+    id: 'KH068',
+    name: 'Phạm Quỳnh Hoa (Hoa)',
+    shortName: 'Hoa',
+    rank: '4',
+    rankBadgeClass: 'ranking-badge--default',
+    tag: 'Thành viên thân thiết',
+    tagClass: 'ranking-tag--member',
+    avatar: 'https://i.pravatar.cc/44?img=68',
+    phone: '0982 456 789',
+    email: 'hoa.pham@gmail.com',
+    address: '12 Lạch Tray, Ngô Quyền, Hải Phòng',
+    orderCount: '3 đơn',
+    totalSpend: '340.000 đ',
+    frequency: '25%',
+    orders: [
+      { id: 'DH-HOA003', date: 'Hôm nay, 08:30', book: 'Kaguya-sama: Love Is War (Tập 1)', cover: 'img/loveiswar.jpg', qty: '3 cuốn', price: '105.000 đ', status: 'Đang giao', statusClass: 'badge--shipping', payment: 'Chuyển khoản QR' },
+      { id: 'DH-HOA002', date: '26/10/2024', book: 'Doraemon (Tập 1)', cover: 'img/doraemon.jpg', qty: '4 cuốn', price: '80.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'COD • Thanh toán khi nhận hàng' },
+      { id: 'DH-HOA001', date: '17/10/2024', book: 'One Piece (Tập 1: Romance Dawn)', cover: 'img/onepiece.jpg', qty: '5 cuốn', price: '155.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Ví điện tử Momo' }
+    ]
+  },
+  tuan: {
+    id: 'KH053',
+    name: 'Đỗ Anh Tuấn (Tuấn)',
+    shortName: 'Tuấn',
+    rank: '5',
+    rankBadgeClass: 'ranking-badge--default',
+    tag: 'Thành viên thân thiết',
+    tagClass: 'ranking-tag--member',
+    avatar: 'https://i.pravatar.cc/44?img=53',
+    phone: '0935 567 890',
+    email: 'tuan.do@gmail.com',
+    address: '24 Đại Lộ Hòa Bình, Ninh Kiều, Cần Thơ',
+    orderCount: '2 đơn',
+    totalSpend: '190.000 đ',
+    frequency: '17%',
+    orders: [
+      { id: 'DH-TUAN002', date: 'Hôm qua, 15:10', book: 'Thám Tử Lừng Danh Conan (Tập 1)', cover: 'img/conan.jpg', qty: '3 cuốn', price: '96.000 đ', status: 'Đang giao', statusClass: 'badge--shipping', payment: 'COD • Thanh toán khi nhận hàng' },
+      { id: 'DH-TUAN001', date: '23/10/2024', book: 'Dragon Ball - 7 Viên Ngọc Rồng (Tập 1)', cover: 'img/dragonball.jpg', qty: '3 cuốn', price: '84.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Chuyển khoản QR' }
+    ]
+  }
+};
+
+function showCustomerOrders(key) {
+  const cust = TOP_CUSTOMERS_DATA[key];
+  if (!cust) return;
+
+  const modal = document.getElementById('modal-customer-orders');
+  if (!modal) return;
+
+  const avatarElem = document.getElementById('cust-modal-avatar');
+  const rankBadgeElem = document.getElementById('cust-modal-rank-badge');
+  const nameElem = document.getElementById('cust-modal-name');
+  const tagElem = document.getElementById('cust-modal-tag');
+  const phoneElem = document.getElementById('cust-modal-phone');
+  const emailElem = document.getElementById('cust-modal-email');
+  const addressElem = document.getElementById('cust-modal-address');
+  const orderCountElem = document.getElementById('cust-modal-order-count');
+  const totalSpendElem = document.getElementById('cust-modal-total-spend');
+  const countLabelElem = document.getElementById('cust-modal-orders-count-label');
+  const listElem = document.getElementById('cust-modal-orders-list');
+
+  if (avatarElem) avatarElem.src = cust.avatar;
+  if (rankBadgeElem) {
+    rankBadgeElem.textContent = cust.rank;
+    rankBadgeElem.className = 'cust-orders-rank-badge ' + (cust.rankBadgeClass || '');
+  }
+  if (nameElem) nameElem.textContent = cust.name;
+  if (tagElem) {
+    tagElem.textContent = cust.tag;
+    tagElem.className = 'ranking-tag ' + (cust.tagClass || '');
+  }
+  if (phoneElem) phoneElem.textContent = cust.phone;
+  if (emailElem) emailElem.textContent = cust.email;
+  if (addressElem) addressElem.textContent = cust.address;
+  if (orderCountElem) orderCountElem.textContent = cust.orderCount;
+  if (totalSpendElem) totalSpendElem.textContent = cust.totalSpend;
+  if (countLabelElem) countLabelElem.textContent = cust.orders.length;
+
+  if (listElem) {
+    listElem.innerHTML = cust.orders.map(order => `
+      <div class="cust-order-card">
+        <img src="${order.cover}" class="cust-order-thumb" alt="${order.book}" />
+        <div class="cust-order-main">
+          <div class="cust-order-top-row">
+            <span class="cust-order-id">${order.id}</span>
+            <span class="cust-order-date">${order.date}</span>
+            <span class="badge ${order.statusClass}">${order.status}</span>
+          </div>
+          <h4 class="cust-order-book-title">${order.book}</h4>
+          <div class="cust-order-specs">
+            <span class="product-meta-badge">SL: ${order.qty}</span>
+            <span class="cust-order-pay-method">${order.payment}</span>
+          </div>
+        </div>
+        <div class="cust-order-price-wrap">
+          <span class="cust-order-price-label">Tổng tiền</span>
+          <span class="cust-order-price">${order.price}</span>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  modal.classList.add('active');
+}
+
+function callCustomerFromRanking() {
+  const phone = document.getElementById('cust-modal-phone')?.textContent || '';
+  const name = document.getElementById('cust-modal-name')?.textContent || 'khách hàng';
+  if (phone) {
+    showToast(`Đang kết nối gọi điện tới ${name} (${phone})...`);
+  }
+}
+
