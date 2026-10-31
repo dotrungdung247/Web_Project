@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manga House - Đơn Hàng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <img src="img/anime.jpg" alt="Logo" class="sidebar-logo-icon" />
+        <span class="sidebar-brand"><strong>Manga</strong> <span class="brand-house">House</span></span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="sidebar-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" />
+            <rect x="14" y="3" width="7" height="7" />
+            <rect x="14" y="14" width="7" height="7" />
+            <rect x="3" y="14" width="7" height="7" />
+          </svg>
+          <span class="nav-label">Tổng quan</span>
+        </a>
+        <a href="SanPham.html" class="sidebar-item sidebar-item--has-child" id="nav-products">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span class="nav-label">Sản phẩm</span>
+          <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </a>
+        <a href="DonHang.html" class="sidebar-item sidebar-item--active sidebar-item--has-child" id="nav-orders">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 16v1a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v1"></path>
+            <path d="M18 8h4a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-4"></path>
+            <circle cx="8" cy="18" r="2"></circle>
+            <circle cx="18" cy="18" r="2"></circle>
+          </svg>
+          <span class="nav-label">Đơn hàng</span>
+          <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </a>
+        <a href="SanPham.html" class="sidebar-item sidebar-item--has-child" id="nav-customers">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+          <span class="nav-label">Khách hàng</span>
+          <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </a>
+
+        <a href="#" class="sidebar-item sidebar-item--has-child">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.5-1.5 2-2.5 2.5v1.5" />
+            <circle cx="12" cy="17" r="1" fill="currentColor" stroke="none" />
+          </svg>
+          <span class="nav-label">Hỗ trợ</span>
+          <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </a>
+      </nav>
+
+      <!-- User profile & popup menu -->
+      <div class="sidebar-user-wrapper" id="sidebar-user-wrapper">
+        <div class="user-popup-menu" id="user-popup-menu">
+          <div class="user-popup-header">
+            <img src="img/Avatar.png" alt="Admin" class="user-popup-avatar" />
+            <div class="user-popup-meta">
+              <span class="user-popup-name">Admin</span>
+              <span class="user-popup-badge">Quản trị viên</span>
+            </div>
+          </div>
+          <div class="user-popup-divider"></div>
+          <button class="user-popup-item" onclick="openProfileModal(event)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span>Thông tin tài khoản</span>
+          </button>
+
+          <button class="user-popup-item" onclick="openSettingsModal(event)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            <span>Cài đặt</span>
+          </button>
+        </div>
+
+        <div class="sidebar-user" id="sidebar-user-btn" onclick="toggleUserPopup(event)">
+          <img src="img/Avatar.png" alt="Admin" class="sidebar-user-avatar" />
+          <div class="sidebar-user-info">
+            <span class="sidebar-user-name">Admin</span>
+          </div>
+          <svg class="sidebar-user-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main">
+      <header class="topbar">
+        <h1 class="topbar-greeting">Xin chào Admin <span>&#x1F44B;</span>,</h1>
+        <div class="topbar-search">
+          <svg class="topbar-search-icon" onclick="handleTopbarSearch()" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" title="Tìm kiếm">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input type="text" placeholder="Tìm kiếm" id="topbar-search-input" onkeydown="if(event.key === 'Enter') handleTopbarSearch()" />
+        </div>
+      </header>
+
+      <!-- SECTION: ĐƠN HÀNG -->
+      <div id="section-orders" class="view-section">
+        <section class="stats-row">
+          <div class="stat-card">
+            <div class="stat-icon stat-icon--green" style="background: #eef2ff;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 16v1a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v1"></path>
+                <path d="M18 8h4a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-4"></path>
+                <circle cx="8" cy="18" r="2"></circle>
+                <circle cx="18" cy="18" r="2"></circle>
+              </svg>
+            </div>
+            <div class="stat-info">
+              <p class="stat-label">Tổng đơn hàng</p>
+              <p class="stat-value" id="stat-order-count">48</p>
+              <p class="stat-change stat-change--up">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#3CB371" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="18 15 12 9 6 15" />
+                </svg>
+                +12% tuần này
+              </p>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon stat-icon--green" style="background: #fffbeb;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <div class="stat-info">
+              <p class="stat-label">Chờ giao hàng</p>
+              <p class="stat-value" id="stat-pending-count">6</p>
+              <p class="stat-change stat-change--up">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#3CB371" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="18 15 12 9 6 15" />
+                </svg>
+                Cần đóng gói trong ngày
+              </p>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon stat-icon--green" style="background: #ecfdf5;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+            </div>
+            <div class="stat-info">
+              <p class="stat-label">Doanh thu hoàn tất</p>
+              <p class="stat-value" id="stat-revenue-count">3.450K</p>
+              <p class="stat-change stat-change--up">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#3CB371" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="18 15 12 9 6 15" />
+                </svg>
+                Tăng 18% so với tuần trước
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Order List Card -->
+        <section class="products-panel">
+          <div class="products-panel-header">
+            <div>
+              <h2 class="table-title">Danh sách đơn hàng</h2>
+              <p class="table-subtitle">Quản lý trạng thái & vận chuyển sách</p>
+            </div>
+            <button class="btn-add-product" onclick="openAddOrderModal()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+              Tạo đơn hàng
+            </button>
+          </div>
+
+
+          <div class="product-row-list" id="order-list">
+            <!-- Order 1: One Piece -->
+            <div class="product-row-item order-row-item" id="order-item-1" data-status="shipping"
+              data-id="DH001"
+              data-customer="Jane Cooper"
+              data-phone="0225 555 0118"
+              data-email="jane@microsoft.com"
+              data-company="Microsoft"
+              data-address="Phòng 402, Tòa nhà Landmark 72, Phạm Hùng, Nam Từ Liêm, Hà Nội"
+              data-book="One Piece (Tập 1: Romance Dawn)"
+              data-cover="img/onepiece.jpg"
+              data-qty="3 cuốn"
+              data-price="90.000 đ"
+              data-status-text="Đang giao"
+              data-status-class="badge--shipping"
+              data-payment="Thanh toán khi nhận hàng (COD)"
+              data-note="Giao trong giờ hành chính, gọi trước khi đến 15 phút."
+              onclick="showBuyerInfo('order-item-1')">
+              <div class="product-row-left">
+                <img src="img/onepiece.jpg" alt="One Piece" class="product-thumb" />
+                <div>
+                  <h4 class="product-title">One Piece (Tập 1: Romance Dawn)</h4>
+                  <span style="font-size: 12px; color: #94a3b8;">Mã đơn: DH001 • Khách: Jane Cooper • 0225 555 0118</span>
+                </div>
+              </div>
+              <div class="product-row-right">
+                <span class="product-meta-badge">SL: 3</span>
+                <span class="badge badge--shipping">Đang giao</span>
+                <span class="product-price">90.000 đ</span>
+                <button class="btn-delete-product" onclick="event.stopPropagation(); deleteOrder('order-item-1')">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6" />
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                  </svg>
+                  Hủy đơn
+                </button>
+              </div>
+            </div>
+
+            <!-- Order 2: Doraemon -->
+            <div class="product-row-item order-row-item" id="order-item-2" data-status="completed"
+              data-id="DH002"
+              data-customer="Floyd Miles"
+              data-phone="0205 555 0100"
+              data-email="floyd@yahoo.com"
+              data-company="Yahoo"
+              data-address="45 Lê Duẩn, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh"
+              data-book="Doraemon (Tập 1)"
+              data-cover="img/doraemon.jpg"
+              data-qty="1 cuốn"
+              data-price="25.000 đ"
+              data-status-text="Đã giao"
+              data-status-class="badge--completed"
+              data-payment="Chuyển khoản ngân hàng (Đã thanh toán)"
+              data-note="Gửi bảo vệ tòa nhà nếu người nhận không có nhà."
+              onclick="showBuyerInfo('order-item-2')">
+              <div class="product-row-left">
+                <img src="img/doraemon.jpg" alt="Doraemon" class="product-thumb" />
+                <div>
+                  <h4 class="product-title">Doraemon (Tập 1)</h4>
+                  <span style="font-size: 12px; color: #94a3b8;">Mã đơn: DH002 • Khách: Floyd Miles • 0205 555 0100</span>
+                </div>
+              </div>
+              <div class="product-row-right">
+                <span class="product-meta-badge">SL: 1</span>
+                <span class="badge badge--completed">Đã giao</span>
+                <span class="product-price">25.000 đ</span>
+                <button class="btn-delete-product" onclick="event.stopPropagation(); deleteOrder('order-item-2')">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6" />
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                  </svg>
+                  Hủy đơn
+                </button>
+              </div>
+            </div>
+
+            <!-- Order 3: Dragon Ball -->
+            <div class="product-row-item order-row-item" id="order-item-3" data-status="pending"
+              data-id="DH003"
+              data-customer="Ronald Richards"
+              data-phone="0302 555 0107"
+              data-email="ronald@adobe.com"
+              data-company="Adobe"
+              data-address="88 Trần Hưng Đạo, Phường Cửa Nam, Hoàn Kiếm, Hà Nội"
+              data-book="Dragon Ball - 7 Viên Ngọc Rồng (Tập 1)"
+              data-cover="img/dragonball.jpg"
+              data-qty="2 cuốn"
+              data-price="56.000 đ"
+              data-status-text="Chờ xử lý"
+              data-status-class="badge--pending"
+              data-payment="Ví điện tử ZaloPay (Đã thanh toán)"
+              data-note="Đóng gói chống sốc kỹ càng giúp shop nhé."
+              onclick="showBuyerInfo('order-item-3')">
+              <div class="product-row-left">
+                <img src="img/dragonball.jpg" alt="Dragon Ball" class="product-thumb" />
+                <div>
+                  <h4 class="product-title">Dragon Ball - 7 Viên Ngọc Rồng (Tập 1)</h4>
+                  <span style="font-size: 12px; color: #94a3b8;">Mã đơn: DH003 • Khách: Ronald Richards • 0302 555 0107</span>
+                </div>
+              </div>
+              <div class="product-row-right">
+                <span class="product-meta-badge">SL: 2</span>
+                <span class="badge badge--pending">Chờ xử lý</span>
+                <span class="product-price">56.000 đ</span>
+                <button class="btn-delete-product" onclick="event.stopPropagation(); deleteOrder('order-item-3')">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6" />
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                  </svg>
+                  Hủy đơn
+                </button>
+              </div>
+            </div>
+
+            <!-- Order 4: Conan -->
+            <div class="product-row-item order-row-item" id="order-item-4" data-status="completed"
+              data-id="DH004"
+              data-customer="Marvin McKinney"
+              data-phone="0252 555 0126"
+              data-email="marvin@tesla.com"
+              data-company="Tesla"
+              data-address="12 Nguyễn Thị Minh Khai, Phường Đa Kao, Quận 1, TP. Hồ Chí Minh"
+              data-book="Thám Tử Lừng Danh Conan (Tập 1)"
+              data-cover="img/conan.jpg"
+              data-qty="1 cuốn"
+              data-price="32.000 đ"
+              data-status-text="Đã giao"
+              data-status-class="badge--completed"
+              data-payment="Thanh toán khi nhận hàng (COD)"
+              data-note="Giao buổi chiều sau 14h00."
+              onclick="showBuyerInfo('order-item-4')">
+              <div class="product-row-left">
+                <img src="img/conan.jpg" alt="Conan" class="product-thumb" />
+                <div>
+                  <h4 class="product-title">Thám Tử Lừng Danh Conan (Tập 1)</h4>
+                  <span style="font-size: 12px; color: #94a3b8;">Mã đơn: DH004 • Khách: Marvin McKinney • 0252 555 0126</span>
+                </div>
+              </div>
+              <div class="product-row-right">
+                <span class="product-meta-badge">SL: 1</span>
+                <span class="badge badge--completed">Đã giao</span>
+                <span class="product-price">32.000 đ</span>
+                <button class="btn-delete-product" onclick="event.stopPropagation(); deleteOrder('order-item-4')">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6" />
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                  </svg>
+                  Hủy đơn
+                </button>
+              </div>
+            </div>
+
+            <!-- Order 5: Demon Slayer -->
+            <div class="product-row-item order-row-item" id="order-item-5" data-status="pending"
+              data-id="DH005"
+              data-customer="Kathryn Murphy"
+              data-phone="0406 555 0120"
+              data-email="kathryn@microsoft.com"
+              data-company="Microsoft"
+              data-address="247 Đường Cầu Giấy, Phường Dịch Vọng, Cầu Giấy, Hà Nội"
+              data-book="Thanh Gươm Diệt Quỷ (Tập 1)"
+              data-cover="img/demonslayer.jpg"
+              data-qty="1 cuốn"
+              data-price="35.000 đ"
+              data-status-text="Chờ xử lý"
+              data-status-class="badge--pending"
+              data-payment="Chuyển khoản ngân hàng (QR Code)"
+              data-note="Giao hàng vào thứ Bảy hoặc Chủ Nhật."
+              onclick="showBuyerInfo('order-item-5')">
+              <div class="product-row-left">
+                <img src="img/demonslayer.jpg" alt="Kimetsu no Yaiba" class="product-thumb" />
+                <div>
+                  <h4 class="product-title">Thanh Gươm Diệt Quỷ (Tập 1)</h4>
+                  <span style="font-size: 12px; color: #94a3b8;">Mã đơn: DH005 • Khách: Kathryn Murphy • 0406 555 0120</span>
+                </div>
+              </div>
+              <div class="product-row-right">
+                <span class="product-meta-badge">SL: 1</span>
+                <span class="badge badge--pending">Chờ xử lý</span>
+                <span class="product-price">35.000 đ</span>
+                <button class="btn-delete-product" onclick="event.stopPropagation(); deleteOrder('order-item-5')">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6" />
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                  </svg>
+                  Hủy đơn
+                </button>
+              </div>
+            </div>
+
+            <!-- Order 6: Kaguya-sama -->
+            <div class="product-row-item order-row-item" id="order-item-6" data-status="completed"
+              data-id="DH006"
+              data-customer="Jerome Bell"
+              data-phone="0629 555 0129"
+              data-email="jerome@google.com"
+              data-company="Google"
+              data-address="Tầng 18, Tòa Bitexco, Bến Nghé, Quận 1, TP. Hồ Chí Minh"
+              data-book="Kaguya-sama: Love Is War (Tập 1)"
+              data-cover="img/loveiswar.jpg"
+              data-qty="1 cuốn"
+              data-price="35.000 đ"
+              data-status-text="Đã giao"
+              data-status-class="badge--completed"
+              data-payment="Ví điện tử Momo (Đã thanh toán)"
+              data-note="Giao vào buổi sáng trước 11h."
+              onclick="showBuyerInfo('order-item-6')">
+              <div class="product-row-left">
+                <img src="img/loveiswar.jpg" alt="Kaguya-sama" class="product-thumb" />
+                <div>
+                  <h4 class="product-title">Kaguya-sama: Love Is War (Tập 1)</h4>
+                  <span style="font-size: 12px; color: #94a3b8;">Mã đơn: DH006 • Khách: Jerome Bell • 0629 555 0129</span>
+                </div>
+              </div>
+              <div class="product-row-right">
+                <span class="product-meta-badge">SL: 1</span>
+                <span class="badge badge--completed">Đã giao</span>
+                <span class="product-price">35.000 đ</span>
+                <button class="btn-delete-product" onclick="event.stopPropagation(); deleteOrder('order-item-6')">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6" />
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                  </svg>
+                  Hủy đơn
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal: Thông tin người mua & Chi tiết đơn hàng -->
+  <div class="custom-modal-overlay" id="modal-buyer-info" onclick="closeAllCustomModals(event)">
+    <div class="custom-modal-card buyer-modal-card" onclick="event.stopPropagation()">
+      <div class="custom-modal-header">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <h3>Thông tin người mua</h3>
+        </div>
+        <button class="custom-modal-close" onclick="closeAllCustomModals()">&times;</button>
+      </div>
+      <div class="custom-modal-body">
+        <!-- Buyer Profile Summary -->
+        <div class="buyer-profile-card">
+          <div class="buyer-avatar-wrap">
+            <div class="buyer-avatar-circle" id="buyer-modal-avatar">JC</div>
+          </div>
+          <div class="buyer-profile-info">
+            <h4 class="buyer-profile-name" id="buyer-modal-name">Jane Cooper</h4>
+            <div class="buyer-badges-row">
+              <span class="buyer-company-badge" id="buyer-modal-company">Microsoft</span>
+              <span class="badge badge--shipping" id="buyer-modal-status-badge">Đang giao</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Thông tin liên hệ -->
+        <div class="buyer-section">
+          <h5 class="buyer-section-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            Liên hệ người nhận
+          </h5>
+          <div class="profile-detail-list">
+            <div class="profile-detail-row">
+              <span class="detail-label">Số điện thoại:</span>
+              <span class="detail-value" id="buyer-modal-phone">0225 555 0118</span>
+            </div>
+            <div class="profile-detail-row">
+              <span class="detail-label">Email:</span>
+              <span class="detail-value" id="buyer-modal-email">jane@microsoft.com</span>
+            </div>
+            <div class="profile-detail-row">
+              <span class="detail-label">Địa chỉ nhận hàng:</span>
+              <span class="detail-value" id="buyer-modal-address">Phòng 402, Landmark 72, Nam Từ Liêm, Hà Nội</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Thông tin sách & đơn hàng -->
+        <div class="buyer-section" style="margin-top: 18px;">
+          <h5 class="buyer-section-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+            Sách đặt mua & Đơn hàng
+          </h5>
+          <div class="buyer-book-card">
+            <img src="img/onepiece.jpg" id="buyer-modal-book-cover" class="buyer-book-cover" alt="Bìa sách" />
+            <div class="buyer-book-meta">
+              <h4 class="buyer-book-title" id="buyer-modal-book-title">One Piece (Tập 1: Romance Dawn)</h4>
+              <div class="buyer-book-specs">
+                <span class="buyer-order-id-tag" id="buyer-modal-order-id">Mã đơn: DH001</span>
+                <span class="product-meta-badge" id="buyer-modal-book-qty">SL: 3 cuốn</span>
+              </div>
+              <div class="buyer-book-price-row">
+                <span class="detail-label">Tổng tiền đơn:</span>
+                <span class="buyer-book-price" id="buyer-modal-book-price">90.000 đ</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-detail-list" style="margin-top: 14px;">
+            <div class="profile-detail-row">
+              <span class="detail-label">Phương thức thanh toán:</span>
+              <span class="detail-value" id="buyer-modal-payment">Thanh toán khi nhận hàng (COD)</span>
+            </div>
+            <div class="profile-detail-row">
+              <span class="detail-label">Ghi chú giao hàng:</span>
+              <span class="detail-value" id="buyer-modal-note" style="font-weight: 500; color: #475569;">Giao giờ hành chính, gọi trước 15 phút.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="custom-modal-footer">
+        <button type="button" class="custom-modal-btn custom-modal-btn--cancel" onclick="closeAllCustomModals()">Đóng</button>
+        <button type="button" class="custom-modal-btn" onclick="callCustomer()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px; vertical-align: -2px;">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          Liên hệ người mua
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Tạo đơn hàng mới -->
+  <div class="custom-modal-overlay" id="modal-add-order" onclick="closeAllCustomModals(event)">
+    <div class="custom-modal-card" onclick="event.stopPropagation()">
+      <div class="custom-modal-header">
+        <h3>Tạo đơn hàng mới</h3>
+        <button class="custom-modal-close" onclick="closeAllCustomModals()">&times;</button>
+      </div>
+      <div class="custom-modal-body">
+        <div class="modal-form-group">
+          <label class="modal-label" for="add-order-customer">Tên người nhận <span style="color: #ef4444;">*</span></label>
+          <input type="text" id="add-order-customer" class="modal-input" placeholder="Ví dụ: Nguyễn Văn A..." />
+        </div>
+        <div class="modal-form-group">
+          <label class="modal-label" for="add-order-phone">Số điện thoại <span style="color: #ef4444;">*</span></label>
+          <input type="text" id="add-order-phone" class="modal-input" placeholder="Ví dụ: 0912 345 678..." />
+        </div>
+        <div class="modal-form-group">
+          <label class="modal-label" for="add-order-product">Tên sách / truyện đặt mua <span style="color: #ef4444;">*</span></label>
+          <input type="text" id="add-order-product" class="modal-input" placeholder="Ví dụ: Doraemon tập 1, 2..." />
+        </div>
+        <div class="modal-form-group">
+          <label class="modal-label" for="add-order-total">Tổng tiền đơn hàng (VNĐ) <span style="color: #ef4444;">*</span></label>
+          <input type="text" id="add-order-total" class="modal-input" placeholder="Ví dụ: 85.000 đ hoặc 85000" oninput="formatCurrencyInput(this)" onkeydown="handleCurrencyKeydown(event); if(event.key === 'Enter') submitAddOrder()" autocomplete="off" />
+        </div>
+        <div class="modal-form-group">
+          <label class="modal-label">Hình thức thanh toán</label>
+          <select class="settings-select" id="add-order-payment">
+            <option>Thanh toán khi nhận hàng (COD)</option>
+            <option>Chuyển khoản ngân hàng (QR Code)</option>
+            <option>Ví điện tử Momo / ZaloPay</option>
+          </select>
+        </div>
+      </div>
+      <div class="custom-modal-footer">
+        <button type="button" class="custom-modal-btn custom-modal-btn--cancel" onclick="closeAllCustomModals()">Hủy</button>
+        <button type="button" class="custom-modal-btn" onclick="submitAddOrder()">Tạo đơn hàng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Xác nhận hủy đơn hàng -->
+  <div class="custom-modal-overlay" id="modal-confirm-delete-order" onclick="closeAllCustomModals(event)">
+    <div class="custom-modal-card custom-modal-card--danger" onclick="event.stopPropagation()">
+      <div class="confirm-delete-body">
+        <div class="confirm-delete-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+            <line x1="10" y1="11" x2="10" y2="17"></line>
+            <line x1="14" y1="11" x2="14" y2="17"></line>
+          </svg>
+        </div>
+        <h3 class="confirm-delete-title">Xác nhận hủy đơn</h3>
+        <p class="confirm-delete-msg">Bạn có chắc chắn muốn hủy đơn hàng này?</p>
+      </div>
+      <div class="custom-modal-footer confirm-delete-footer">
+        <button type="button" class="custom-modal-btn custom-modal-btn--cancel" onclick="closeAllCustomModals()">Đóng</button>
+        <button type="button" class="custom-modal-btn custom-modal-btn--danger" onclick="confirmDeleteOrder()">Xác nhận hủy</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Thông tin tài khoản -->
+  <div class="custom-modal-overlay" id="modal-account-profile" onclick="closeAllCustomModals(event)">
+    <div class="custom-modal-card" onclick="event.stopPropagation()">
+      <div class="custom-modal-header">
+        <h3>Thông tin tài khoản</h3>
+        <button class="custom-modal-close" onclick="closeAllCustomModals()">&times;</button>
+      </div>
+      <div class="custom-modal-body">
+        <div class="profile-info-header">
+          <img src="img/Avatar.png" alt="Admin" class="profile-large-avatar" />
+          <div>
+            <h4>Admin</h4>
+            <span class="profile-badge">Quản trị viên cấp cao</span>
+          </div>
+        </div>
+        <div class="profile-detail-list">
+          <div class="profile-detail-row">
+            <span class="detail-label">Email:</span>
+            <span class="detail-value">admin@doanweb.vn</span>
+          </div>
+          <div class="profile-detail-row">
+            <span class="detail-label">Vai trò:</span>
+            <span class="detail-value">Toàn quyền hệ thống</span>
+          </div>
+          <div class="profile-detail-row">
+            <span class="detail-label">Trạng thái:</span>
+            <span class="detail-value" style="color: #10b981; font-weight: 600;">Đang hoạt động</span>
+          </div>
+        </div>
+      </div>
+      <div class="custom-modal-footer">
+        <button class="custom-modal-btn" onclick="closeAllCustomModals()">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Cài đặt -->
+  <div class="custom-modal-overlay" id="modal-settings" onclick="closeAllCustomModals(event)">
+    <div class="custom-modal-card" onclick="event.stopPropagation()">
+      <div class="custom-modal-header">
+        <h3>Cài đặt hệ thống</h3>
+        <button class="custom-modal-close" onclick="closeAllCustomModals()">&times;</button>
+      </div>
+      <div class="custom-modal-body">
+        <div class="settings-group">
+          <label class="settings-label">Ngôn ngữ hiển thị</label>
+          <select class="settings-select">
+            <option>Tiếng Việt (Mặc định)</option>
+            <option>English</option>
+          </select>
+        </div>
+        <div class="settings-group">
+          <label class="settings-label">Thông báo hệ thống</label>
+          <p style="font-size: 13px; color: #64748b; margin-top: 4px;">Tự động gửi thông báo khi có đơn hàng hoặc sản phẩm mới</p>
+        </div>
+      </div>
+      <div class="custom-modal-footer">
+        <button class="custom-modal-btn" onclick="closeAllCustomModals()">Lưu & Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
+
