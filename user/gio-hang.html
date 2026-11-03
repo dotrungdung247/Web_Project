@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giỏ hàng | Manga House</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-top">
+            <a href="index.html" class="logo">
+                MANGA <span>HOUSE</span>
+            </a>
+
+            <div class="search-box">
+                <input type="text" placeholder="Tìm tên truyện tranh...">
+                <button type="button">Tìm kiếm</button>
+            </div>
+
+            <div class="header-actions">
+                <div class="account-dropdown">
+                    <button id="accountButton" class="account-button">
+                        <img src="img/avatar.jpg" alt="Avatar" class="account-avatar">
+                        <span>Tài khoản</span>
+                        <span class="dropdown-arrow">▼</span>
+                    </button>
+
+                    <div id="accountMenu" class="account-menu">
+                        <a href="profile.html" class="account-menu-item">
+                            <span>👤</span>
+                            Hồ sơ người dùng
+                        </a>
+
+                        <a href="gio-hang.html" id="cartButton" class="account-menu-item">
+                            <span>🛒</span>
+                            Giỏ hàng
+                            <span id="cartCount">2</span>
+                        </a>
+
+                        <a href="history.html" class="account-menu-item">
+                            <span>📋</span>
+                            Lịch sử mua hàng
+                        </a>
+
+                        <div class="account-menu-divider"></div>
+
+                        <button id="logoutButton" class="account-menu-item logout-item">
+                            <span>↪</span>
+                            Đăng xuất
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <nav class="navbar">
+            <a href="index.html">Trang chủ</a>
+            <a href="index.html#categories">Thể loại</a>
+            <a href="index.html#products">Truyện nổi bật</a>
+            <a href="index.html#footer">Liên hệ</a>
+        </nav>
+    </header>
+
+    <!-- MAIN CART PAGE -->
+    <main class="cart-page">
+
+        <div class="breadcrumb">
+            <a href="index.html">Trang chủ</a>
+            <span>/</span>
+            <span>Giỏ hàng</span>
+        </div>
+
+        <div class="cart-container">
+            <h1 class="cart-title">Giỏ hàng của bạn</h1>
+
+            <!-- BẢNG GIỎ HÀNG (THEO MẪU BẢN VẼ) -->
+            <section class="cart-table-wrapper">
+                <div class="cart-table-header">
+                    <div class="col-checkbox-product">
+                        <label class="custom-checkbox-container">
+                            <input type="checkbox" id="selectAllCheckbox" checked>
+                            <span class="checkmark"></span>
+                            <span class="header-text">Sản phẩm (tích vào chọn tất cả sp)</span>
+                        </label>
+                    </div>
+                    <div class="col-unit-price">Đơn giá</div>
+                    <div class="col-quantity">Số lượng</div>
+                    <div class="col-total-price">Thành tiền</div>
+                    <div class="col-actions">Thao tác</div>
+                </div>
+
+                <div class="cart-items-list" id="cartItemsList">
+                    <!-- SẢN PHẨM 1: DORAEMON (Bấm vào ảnh chuyển qua chi-tiet.html) -->
+                    <article class="cart-item-row" data-id="2" data-price="20000">
+                        <div class="col-checkbox-product">
+                            <label class="custom-checkbox-container">
+                                <input type="checkbox" class="item-checkbox" checked>
+                                <span class="checkmark"></span>
+                            </label>
+
+                            <!-- Bấm vào ảnh thì qua thông tin chi tiết -->
+                            <a href="chi-tiet.html" class="cart-item-img-link" title="Xem chi tiết truyện Doraemon">
+                                <img src="img/doraemon.jpg" alt="Doraemon và những người bạn" class="cart-item-thumb">
+                            </a>
+
+                            <div class="cart-item-info">
+                                <h4 class="cart-item-name">
+                                    <a href="chi-tiet.html" title="Xem chi tiết">Doraemon và những người bạn</a>
+                                </h4>
+                                <p class="cart-item-meta">Thể loại: Hài hước · NXB Kim Đồng</p>
+                            </div>
+                        </div>
+
+                        <div class="col-unit-price">
+                            <span class="unit-price-val">20.000 đ</span>
+                        </div>
+
+                        <div class="col-quantity">
+                            <div class="qty-control">
+                                <button type="button" class="qty-btn btn-minus" aria-label="Giảm">-</button>
+                                <input type="number" class="qty-input" value="1" min="1" max="99">
+                                <button type="button" class="qty-btn btn-plus" aria-label="Tăng">+</button>
+                            </div>
+                        </div>
+
+                        <div class="col-total-price">
+                            <span class="row-total-val">20.000 đ</span>
+                        </div>
+
+                        <div class="col-actions">
+                            <button type="button" class="btn-delete-item">Xóa</button>
+                        </div>
+                    </article>
+
+                    <!-- SẢN PHẨM 2: ONE PIECE -->
+                    <article class="cart-item-row" data-id="1" data-price="25000">
+                        <div class="col-checkbox-product">
+                            <label class="custom-checkbox-container">
+                                <input type="checkbox" class="item-checkbox" checked>
+                                <span class="checkmark"></span>
+                            </label>
+
+                            <!-- Bấm vào ảnh thì qua thông tin chi tiết -->
+                            <a href="chi-tiet.html" class="cart-item-img-link" title="Xem chi tiết truyện One Piece">
+                                <img src="img/one-piece.jpg" alt="One Piece - Romance Dawn" class="cart-item-thumb">
+                            </a>
+
+                            <div class="cart-item-info">
+                                <h4 class="cart-item-name">
+                                    <a href="chi-tiet.html" title="Xem chi tiết">One Piece - Kỷ nguyên hải tặc</a>
+                                </h4>
+                                <p class="cart-item-meta">Thể loại: Phiêu lưu · NXB Kim Đồng</p>
+                            </div>
+                        </div>
+
+                        <div class="col-unit-price">
+                            <span class="unit-price-val">25.000 đ</span>
+                        </div>
+
+                        <div class="col-quantity">
+                            <div class="qty-control">
+                                <button type="button" class="qty-btn btn-minus" aria-label="Giảm">-</button>
+                                <input type="number" class="qty-input" value="1" min="1" max="99">
+                                <button type="button" class="qty-btn btn-plus" aria-label="Tăng">+</button>
+                            </div>
+                        </div>
+
+                        <div class="col-total-price">
+                            <span class="row-total-val">25.000 đ</span>
+                        </div>
+
+                        <div class="col-actions">
+                            <button type="button" class="btn-delete-item">Xóa</button>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- THÔNG BÁO GIỎ HÀNG TRỐNG -->
+                <div class="cart-empty-state" id="cartEmptyState" style="display: none;">
+                    <p>Giỏ hàng của bạn đang trống.</p>
+                    <a href="index.html#products" class="btn-back-shopping">Tiếp tục mua sắm</a>
+                </div>
+            </section>
+
+            <!-- THANH TỔNG KẾT VÀ THANH TOÁN (THEO MẪU BẢN VẼ) -->
+            <section class="cart-checkout-bar" id="cartCheckoutBar">
+                <div class="checkout-left">
+                    <label class="custom-checkbox-container">
+                        <input type="checkbox" id="bottomSelectAllCheckbox" checked>
+                        <span class="checkmark"></span>
+                        <span class="footer-select-text">Chọn tất cả (<span id="totalItemsCount">2</span>)</span>
+                    </label>
+                    <button type="button" id="deleteSelectedBtn" class="btn-delete-selected">Xóa mục đã chọn</button>
+                </div>
+
+                <div class="checkout-right">
+                    <div class="total-info">
+                        <span class="total-label">Tổng thanh toán (<span id="selectedCount">2</span> sản phẩm):</span>
+                        <strong class="total-amount" id="finalTotalPrice">45.000 đ</strong>
+                    </div>
+                    <button type="button" id="btnCheckout" class="btn-checkout">Mua hàng</button>
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER CHÂN TRANG ĐỎ -->
+    <footer class="footer" id="footer">
+        <a href="index.html" class="logo">
+            MANGA <span>HOUSE</span>
+        </a>
+        <p>Không gian dành cho những người yêu truyện tranh.</p>
+        <p>© 2026 Manga House</p>
+    </footer>
+
+    <!-- POPUP XÁC NHẬN ĐẶT HÀNG -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content checkout-modal-content">
+            <button type="button" class="close-modal" id="closeCheckoutModal" aria-label="Đóng">&times;</button>
+            <h2>Xác nhận đặt hàng</h2>
+            <p class="modal-description">
+                Vui lòng nhập thông tin giao hàng và chọn phương thức thanh toán để hoàn tất.
+            </p>
+
+            <form id="checkoutForm">
+                <div class="form-group">
+                    <label for="checkoutName">Tên người nhận <span class="required">*</span></label>
+                    <input
+                        type="text"
+                        id="checkoutName"
+                        placeholder="Nhập họ và tên người nhận hàng..."
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="checkoutPhone">Số điện thoại <span class="required">*</span></label>
+                    <input
+                        type="tel"
+                        id="checkoutPhone"
+                        placeholder="Nhập số điện thoại nhận hàng (ví dụ: 0987654321)"
+                        pattern="[0-9]{10,11}"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="checkoutAddress">Địa chỉ nhận hàng <span class="required">*</span></label>
+                    <input
+                        type="text"
+                        id="checkoutAddress"
+                        placeholder="Số nhà, tên đường, phường/xã, quận/huyện, tỉnh/thành..."
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label class="payment-title">Phương thức thanh toán <span class="required">*</span></label>
+                    <div class="payment-options">
+                        <label class="payment-option">
+                            <input type="radio" name="paymentMethod" value="COD" checked>
+                            <span class="payment-text">
+                                <strong>Thanh toán khi nhận hàng (COD)</strong>
+                                <small>Thanh toán bằng tiền mặt khi nhận sách</small>
+                            </span>
+                        </label>
+
+                        <label class="payment-option">
+                            <input type="radio" name="paymentMethod" value="Bank">
+                            <span class="payment-text">
+                                <strong>Chuyển khoản ngân hàng (VietQR)</strong>
+                                <small>Quét mã QR chuyển khoản ngân hàng nhanh 24/7</small>
+                            </span>
+                        </label>
+
+                        <label class="payment-option">
+                            <input type="radio" name="paymentMethod" value="Wallet">
+                            <span class="payment-text">
+                                <strong>Ví điện tử (MoMo / ZaloPay)</strong>
+                                <small>Thanh toán bảo mật và tiện lợi qua ví điện tử</small>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="checkout-summary-mini">
+                    <span>Tổng thanh toán:</span>
+                    <strong id="modalFinalPrice">45.000 đ</strong>
+                </div>
+
+                <div class="modal-buttons">
+                    <button type="button" id="cancelCheckoutModal" class="btn-cancel">Hủy</button>
+                    <button type="submit" id="btnConfirmOrder" class="btn-submit">Xác nhận đặt hàng</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
