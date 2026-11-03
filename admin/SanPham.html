@@ -123,7 +123,7 @@
             <circle cx="11" cy="11" r="8" />
             <line x1="21" y1="21" x2="16.65" y2="16.65" />
           </svg>
-          <input type="text" placeholder="Tìm kiếm" id="topbar-search-input" onkeydown="if(event.key === 'Enter') handleTopbarSearch()" />
+          <input type="text" placeholder="Tìm kiếm theo tên sách, mã SP, tác giả..." id="topbar-search-input" oninput="handleTopbarSearch()" onkeydown="if(event.key === 'Enter') handleTopbarSearch()" />
         </div>
       </header>
 
@@ -142,12 +142,6 @@
             <div class="stat-info">
               <p class="stat-label">Loại SP</p>
               <p class="stat-value" id="stat-category-count">6</p>
-              <p class="stat-change stat-change--up">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#3CB371" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="18 15 12 9 6 15" />
-                </svg>
-                Danh mục truyện & manga
-              </p>
             </div>
           </div>
 
@@ -162,12 +156,6 @@
             <div class="stat-info">
               <p class="stat-label">Tồn kho</p>
               <p class="stat-value" id="stat-inventory-count">6</p>
-              <p class="stat-change stat-change--up">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#3CB371" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="18 15 12 9 6 15" />
-                </svg>
-                Còn sẵn để giao
-              </p>
             </div>
           </div>
 
@@ -182,12 +170,6 @@
             <div class="stat-info">
               <p class="stat-label">Đã bán</p>
               <p class="stat-value" id="stat-sold-count">7</p>
-              <p class="stat-change stat-change--up">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#3CB371" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="18 15 12 9 6 15" />
-                </svg>
-                Tổng đơn hoàn tất
-              </p>
             </div>
           </div>
         </section>
@@ -234,6 +216,13 @@
               <div class="product-row-right">
                 <span class="product-meta-badge">SL: 25</span>
                 <span class="product-price">30.000 đ</span>
+                <button class="btn-edit-product" onclick="event.stopPropagation(); openEditProductModal('product-item-1')">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                  </svg>
+                  Sửa
+                </button>
                 <button class="btn-delete-product" onclick="event.stopPropagation(); deleteProduct('product-item-1')">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="3 6 5 6 21 6" />
@@ -269,6 +258,13 @@
               <div class="product-row-right">
                 <span class="product-meta-badge">SL: 30</span>
                 <span class="product-price">25.000 đ</span>
+                <button class="btn-edit-product" onclick="event.stopPropagation(); openEditProductModal('product-item-2')">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                  </svg>
+                  Sửa
+                </button>
                 <button class="btn-delete-product" onclick="event.stopPropagation(); deleteProduct('product-item-2')">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="3 6 5 6 21 6" />
@@ -304,6 +300,13 @@
               <div class="product-row-right">
                 <span class="product-meta-badge">SL: 18</span>
                 <span class="product-price">28.000 đ</span>
+                <button class="btn-edit-product" onclick="event.stopPropagation(); openEditProductModal('product-item-3')">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                  </svg>
+                  Sửa
+                </button>
                 <button class="btn-delete-product" onclick="event.stopPropagation(); deleteProduct('product-item-3')">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="3 6 5 6 21 6" />
@@ -339,6 +342,13 @@
               <div class="product-row-right">
                 <span class="product-meta-badge">SL: 20</span>
                 <span class="product-price">32.000 đ</span>
+                <button class="btn-edit-product" onclick="event.stopPropagation(); openEditProductModal('product-item-4')">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                  </svg>
+                  Sửa
+                </button>
                 <button class="btn-delete-product" onclick="event.stopPropagation(); deleteProduct('product-item-4')">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="3 6 5 6 21 6" />
@@ -374,6 +384,13 @@
               <div class="product-row-right">
                 <span class="product-meta-badge">SL: 15</span>
                 <span class="product-price">35.000 đ</span>
+                <button class="btn-edit-product" onclick="event.stopPropagation(); openEditProductModal('product-item-5')">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                  </svg>
+                  Sửa
+                </button>
                 <button class="btn-delete-product" onclick="event.stopPropagation(); deleteProduct('product-item-5')">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="3 6 5 6 21 6" />
@@ -409,6 +426,13 @@
               <div class="product-row-right">
                 <span class="product-meta-badge">SL: 12</span>
                 <span class="product-price">35.000 đ</span>
+                <button class="btn-edit-product" onclick="event.stopPropagation(); openEditProductModal('product-item-6')">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                  </svg>
+                  Sửa
+                </button>
                 <button class="btn-delete-product" onclick="event.stopPropagation(); deleteProduct('product-item-6')">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="3 6 5 6 21 6" />
@@ -1036,6 +1060,103 @@
       <div class="custom-modal-footer">
         <button type="button" class="custom-modal-btn custom-modal-btn--cancel" onclick="closeAllCustomModals()">Hủy</button>
         <button type="button" class="custom-modal-btn" onclick="submitAddProduct()">Thêm sản phẩm</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Modal: Chỉnh sửa thông tin sản phẩm -->
+  <div class="custom-modal-overlay" id="modal-edit-product" onclick="closeAllCustomModals(event)">
+    <div class="custom-modal-card custom-modal-card--lg" onclick="event.stopPropagation()">
+      <div class="custom-modal-header">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+          </svg>
+          <h3>Chỉnh sửa thông tin sản phẩm</h3>
+        </div>
+        <button class="custom-modal-close" onclick="closeAllCustomModals()">&times;</button>
+      </div>
+
+      <div class="custom-modal-body">
+        <!-- Ảnh bìa sách -->
+        <div class="modal-form-group">
+          <label class="modal-label">Ảnh bìa sách / truyện</label>
+          <div class="book-cover-upload-area" onclick="document.getElementById('edit-product-cover').click()">
+            <input type="file" id="edit-product-cover" accept="image/*" style="display: none;" onchange="previewEditBookCover(event)" />
+            <div class="cover-upload-preview" id="edit-cover-preview" style="display: flex;">
+              <img id="edit-cover-img" class="cover-preview-img" src="" alt="Bìa sách" />
+              <div class="cover-preview-meta">
+                <span class="cover-preview-name" id="edit-cover-name">Ảnh bìa hiện tại</span>
+                <span class="cover-preview-hint">Nhấn để thay đổi ảnh khác</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tên sản phẩm -->
+        <div class="modal-form-group">
+          <label class="modal-label" for="edit-product-name">Tên sản phẩm <span style="color: #ef4444;">*</span></label>
+          <input type="text" id="edit-product-name" class="modal-input" placeholder="Tên sản phẩm..." />
+        </div>
+
+        <!-- Hàng: Tác giả & Nhà xuất bản -->
+        <div class="modal-form-row">
+          <div class="modal-form-group">
+            <label class="modal-label" for="edit-product-author">Tác giả</label>
+            <input type="text" id="edit-product-author" class="modal-input" placeholder="Tên tác giả..." />
+          </div>
+          <div class="modal-form-group">
+            <label class="modal-label" for="edit-product-publisher">Nhà xuất bản</label>
+            <input type="text" id="edit-product-publisher" class="modal-input" placeholder="NXB..." />
+          </div>
+        </div>
+
+        <!-- Hàng: Thể loại & Tình trạng -->
+        <div class="modal-form-row">
+          <div class="modal-form-group">
+            <label class="modal-label" for="edit-product-genre">Thể loại</label>
+            <input type="text" id="edit-product-genre" class="modal-input" placeholder="Thể loại..." />
+          </div>
+          <div class="modal-form-group">
+            <label class="modal-label" for="edit-product-status">Tình trạng</label>
+            <select id="edit-product-status" class="settings-select modal-input">
+              <option value="Còn hàng">Còn hàng</option>
+              <option value="Hết hàng">Hết hàng</option>
+              <option value="Sắp phát hành">Sắp phát hành</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Hàng: Giá bán & Số lượng -->
+        <div class="modal-form-row">
+          <div class="modal-form-group">
+            <label class="modal-label" for="edit-product-price">Giá bán (VNĐ) <span style="color: #ef4444;">*</span></label>
+            <input type="text" id="edit-product-price" class="modal-input" placeholder="Giá bán..." oninput="formatCurrencyInput(this)" onkeydown="handleCurrencyKeydown(event)" autocomplete="off" />
+          </div>
+          <div class="modal-form-group">
+            <label class="modal-label" for="edit-product-stock">Số lượng kho</label>
+            <input type="number" id="edit-product-stock" class="modal-input" placeholder="10" min="1" />
+          </div>
+        </div>
+
+        <!-- Thông tin sản phẩm -->
+        <div class="modal-form-group">
+          <label class="modal-label" for="edit-product-info">Thông tin sản phẩm</label>
+          <textarea id="edit-product-info" class="modal-input modal-textarea" rows="2" placeholder="Số trang, khổ sách, năm xuất bản..."></textarea>
+        </div>
+
+        <!-- Mô tả sản phẩm -->
+        <div class="modal-form-group">
+          <label class="modal-label" for="edit-product-desc">Mô tả sản phẩm</label>
+          <textarea id="edit-product-desc" class="modal-input modal-textarea" rows="3" placeholder="Tóm tắt nội dung..."></textarea>
+        </div>
+      </div>
+
+      <div class="custom-modal-footer">
+        <button type="button" class="custom-modal-btn custom-modal-btn--cancel" onclick="closeAllCustomModals()">Hủy</button>
+        <button type="button" class="custom-modal-btn" onclick="submitEditProduct()">Lưu thay đổi</button>
       </div>
     </div>
   </div>

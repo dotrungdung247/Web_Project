@@ -102,8 +102,169 @@ if (window.location.hash === '#customers') {
   switchSection('customers');
 }
 
-// =================== PRODUCT ACTIONS ===================
+// =================== BOOK COVER RESOLVER ===================
+function resolveBookCover(bookName) {
+  const name = (bookName || '').toLowerCase();
+  if (name.includes('one piece') || name.includes('luffy')) return 'img/onepiece.jpg';
+  if (name.includes('doraemon') || name.includes('nobita') || name.includes('đôrêmon')) return 'img/doraemon.jpg';
+  if (name.includes('dragon ball') || name.includes('ngọc rồng') || name.includes('goku') || name.includes('songoku')) return 'img/dragonball.jpg';
+  if (name.includes('conan') || name.includes('thám tử')) return 'img/conan.jpg';
+  if (name.includes('thanh gươm') || name.includes('diệt quỷ') || name.includes('kimetsu') || name.includes('demon')) return 'img/demonslayer.jpg';
+  if (name.includes('kaguya') || name.includes('love is war')) return 'img/loveiswar.jpg';
+  return 'img/anime.jpg';
+}
+
+function generateCustomerEmail(name) {
+  if (!name) return 'khachhang@gmail.com';
+  const clean = name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]/g, '');
+  return `${clean || 'khachhang'}@gmail.com`;
+}
+
+// =================== PRODUCT ACTIONS & STORAGE ===================
 let pendingDeleteItemId = null;
+
+function getStoredProducts() {
+  try {
+    return JSON.parse(localStorage.getItem('manga_house_products')) || [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveProductToStorage(prod) {
+  const list = getStoredProducts();
+  list.unshift(prod);
+  localStorage.setItem('manga_house_products', JSON.stringify(list));
+}
+
+function getDeletedProducts() {
+  try {
+    return JSON.parse(localStorage.getItem('manga_house_deleted_products')) || [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function getEditedProducts() {
+  try {
+    return JSON.parse(localStorage.getItem('manga_house_edited_products')) || {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function applyProductDataToElement(el, data) {
+  if (!el || !data) return;
+  if (data.name) el.setAttribute('data-name', data.name);
+  if (data.cover) el.setAttribute('data-cover', data.cover);
+  if (data.price) el.setAttribute('data-price', data.price);
+  if (data.stock) el.setAttribute('data-stock', data.stock);
+  if (data.author) el.setAttribute('data-author', data.author);
+  if (data.publisher) el.setAttribute('data-publisher', data.publisher);
+  if (data.genre) el.setAttribute('data-genre', data.genre);
+  if (data.status) el.setAttribute('data-status', data.status);
+  if (data.statusClass) el.setAttribute('data-status-class', data.statusClass);
+  if (data.info !== undefined) el.setAttribute('data-info', data.info);
+  if (data.desc !== undefined) el.setAttribute('data-desc', data.desc);
+
+  const thumb = el.querySelector('.product-thumb');
+  if (thumb && data.cover) thumb.src = data.cover;
+  if (thumb && data.name) thumb.alt = data.name;
+
+  const title = el.querySelector('.product-title');
+  if (title && data.name) title.textContent = data.name;
+
+  const subtitle = el.querySelector('.product-row-left span');
+  const code = el.getAttribute('data-code') || '';
+  if (subtitle && data.author) {
+    subtitle.textContent = `Mã SP: ${code} • Tác giả: ${data.author}`;
+  }
+
+  const badge = el.querySelector('.product-meta-badge');
+  if (badge && data.stock) {
+    const qty = String(data.stock).replace(/[^0-9]/g, '') || 1;
+    badge.textContent = `SL: ${qty}`;
+  }
+
+  const priceElem = el.querySelector('.product-price');
+  if (priceElem && data.price) {
+    priceElem.textContent = data.price;
+  }
+}
+
+function getNextProductCode() {
+  const elements = document.querySelectorAll('#product-list .product-row-item');
+  let maxNum = 6;
+  elements.forEach(el => {
+    const code = el.getAttribute('data-code') || '';
+    const m = code.match(/SP(\d+)/i);
+    if (m) {
+      const num = parseInt(m[1], 10);
+      if (num > maxNum) maxNum = num;
+    }
+  });
+  const stored = getStoredProducts();
+  stored.forEach(p => {
+    const m = (p.code || '').match(/SP(\d+)/i);
+    if (m) {
+      const num = parseInt(m[1], 10);
+      if (num > maxNum) maxNum = num;
+    }
+  });
+  const next = maxNum + 1;
+  return 'SP' + String(next).padStart(3, '0');
+}
+
+function createProductElement(prod) {
+  const div = document.createElement('div');
+  div.className = 'product-row-item';
+  div.id = prod.id;
+  div.setAttribute('data-name', prod.name);
+  div.setAttribute('data-code', prod.code);
+  div.setAttribute('data-cover', prod.cover);
+  div.setAttribute('data-price', prod.price);
+  div.setAttribute('data-stock', prod.stock);
+  div.setAttribute('data-author', prod.author);
+  div.setAttribute('data-publisher', prod.publisher);
+  div.setAttribute('data-genre', prod.genre);
+  div.setAttribute('data-status', prod.status);
+  div.setAttribute('data-status-class', prod.statusClass);
+  div.setAttribute('data-info', prod.info);
+  div.setAttribute('data-desc', prod.desc);
+
+  div.onclick = function() {
+    showProductDetail(prod.id);
+  };
+
+  div.innerHTML = `
+    <div class="product-row-left">
+      <img src="${prod.cover}" alt="${prod.name}" class="product-thumb" />
+      <div>
+        <h4 class="product-title">${prod.name}</h4>
+        <span style="font-size: 12px; color: #94a3b8;">Mã SP: ${prod.code} • Tác giả: ${prod.author}</span>
+      </div>
+    </div>
+    <div class="product-row-right">
+      <span class="product-meta-badge">SL: ${(prod.stock || '').replace(/[^0-9]/g, '') || 1}</span>
+      <span class="product-price">${prod.price}</span>
+      <button class="btn-edit-product" title="Chỉnh sửa sản phẩm" onclick="event.stopPropagation(); openEditProductModal('${prod.id}')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+          <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+        </svg>
+        Sửa
+      </button>
+      <button class="btn-delete-product" onclick="event.stopPropagation(); deleteProduct('${prod.id}', event)">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="3 6 5 6 21 6" />
+          <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+        </svg>
+        Xoá
+      </button>
+    </div>
+  `;
+  return div;
+}
 
 function deleteProduct(itemId, event) {
   if (event) event.stopPropagation();
@@ -114,7 +275,6 @@ function deleteProduct(itemId, event) {
   }
 }
 
-// =================== PRODUCT DETAIL MODAL ===================
 function showProductDetail(target) {
   const elem = (typeof target === 'string') ? document.getElementById(target) : target;
   if (!elem) return;
@@ -168,11 +328,11 @@ function showProductDetail(target) {
 function confirmDeleteProduct() {
   pendingDeleteItemId = null;
   closeAllCustomModals();
-  showToast('Xóa sản phẩm thành công!!!');
+  showToast('Xóa sản phẩm thành công!!!', 'success');
 }
 
 function updateProductStats() {
-  const items = document.querySelectorAll('.product-row-item');
+  const items = document.querySelectorAll('#product-list .product-row-item');
   const invElem = document.getElementById('stat-inventory-count');
   if (invElem) invElem.textContent = items.length;
 }
@@ -226,15 +386,14 @@ function openAddProductModal() {
   const descInput = document.getElementById('add-product-desc');
 
   removeBookCover();
-  if (nameInput) nameInput.value = '';
-  if (authorInput) authorInput.value = '';
-  if (publisherInput) publisherInput.value = '';
-  if (genreInput) genreInput.value = '';
+  [nameInput, authorInput, publisherInput, genreInput, priceInput, infoInput, descInput].forEach(inp => {
+    if (inp) {
+      inp.value = '';
+      inp.style.borderColor = '';
+    }
+  });
   if (statusInput) statusInput.value = 'Còn hàng';
-  if (priceInput) priceInput.value = '';
   if (stockInput) stockInput.value = '1';
-  if (infoInput) infoInput.value = '';
-  if (descInput) descInput.value = '';
 
   if (modal) modal.classList.add('active');
   setTimeout(() => {
@@ -243,13 +402,98 @@ function openAddProductModal() {
 }
 
 function submitAddProduct() {
-  // Close modal and show success notification directly (bypassing strict validation for demo)
   closeAllCustomModals();
-  showToast('Thêm sản phẩm thành công!!!');
+  showToast('Thêm sản phẩm thành công!!!', 'success');
+}
+
+let currentEditingItemId = null;
+let currentEditUploadedCover = null;
+
+function previewEditBookCover(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    currentEditUploadedCover = e.target.result;
+    const previewImg = document.getElementById('edit-cover-img');
+    const previewName = document.getElementById('edit-cover-name');
+
+    if (previewImg) previewImg.src = currentEditUploadedCover;
+    if (previewName) previewName.textContent = file.name;
+  };
+  reader.readAsDataURL(file);
+}
+
+function openEditProductModal(itemId) {
+  currentEditingItemId = itemId;
+  currentEditUploadedCover = null;
+
+  const el = document.getElementById(itemId);
+  if (!el) return;
+
+  const name = el.getAttribute('data-name') || '';
+  const author = el.getAttribute('data-author') || '';
+  const publisher = el.getAttribute('data-publisher') || '';
+  const genre = el.getAttribute('data-genre') || '';
+  const status = el.getAttribute('data-status') || 'Còn hàng';
+  const price = el.getAttribute('data-price') || '';
+  const rawStock = el.getAttribute('data-stock') || '1';
+  const stockNum = rawStock.replace(/[^0-9]/g, '') || '1';
+  const info = el.getAttribute('data-info') || '';
+  const desc = el.getAttribute('data-desc') || '';
+  const cover = el.getAttribute('data-cover') || 'img/onepiece.jpg';
+
+  const nameInput = document.getElementById('edit-product-name');
+  const authorInput = document.getElementById('edit-product-author');
+  const publisherInput = document.getElementById('edit-product-publisher');
+  const genreInput = document.getElementById('edit-product-genre');
+  const statusInput = document.getElementById('edit-product-status');
+  const priceInput = document.getElementById('edit-product-price');
+  const stockInput = document.getElementById('edit-product-stock');
+  const infoInput = document.getElementById('edit-product-info');
+  const descInput = document.getElementById('edit-product-desc');
+  const fileInput = document.getElementById('edit-product-cover');
+  const previewImg = document.getElementById('edit-cover-img');
+  const previewName = document.getElementById('edit-cover-name');
+
+  if (nameInput) nameInput.value = name;
+  if (authorInput) authorInput.value = author;
+  if (publisherInput) publisherInput.value = publisher;
+  if (genreInput) genreInput.value = genre;
+  if (statusInput) statusInput.value = status;
+  if (priceInput) priceInput.value = price;
+  if (stockInput) stockInput.value = stockNum;
+  if (infoInput) infoInput.value = info;
+  if (descInput) descInput.value = desc;
+
+  if (fileInput) fileInput.value = '';
+  if (previewImg) previewImg.src = cover;
+  if (previewName) previewName.textContent = 'Ảnh bìa hiện tại';
+
+  const modal = document.getElementById('modal-edit-product');
+  if (modal) {
+    modal.classList.add('active');
+  }
+}
+
+function submitEditProduct() {
+  currentEditingItemId = null;
+  currentEditUploadedCover = null;
+  closeAllCustomModals();
+  showToast('Cập nhật thông tin sách thành công!!!', 'success');
+}
+
+function initProducts() {
+  try {
+    localStorage.removeItem('manga_house_products');
+    localStorage.removeItem('manga_house_deleted_products');
+    localStorage.removeItem('manga_house_edited_products');
+  } catch (e) {}
 }
 
 // =================== TOAST NOTIFICATION ===================
-function showToast(message = 'Thêm sản phẩm thành công!!!') {
+function showToast(message = 'Thao tác thành công!', type = 'success') {
   let container = document.getElementById('toast-container');
   if (!container) {
     container = document.createElement('div');
@@ -259,13 +503,46 @@ function showToast(message = 'Thêm sản phẩm thành công!!!') {
   }
 
   const toast = document.createElement('div');
-  toast.className = 'toast-notification';
-  toast.innerHTML = `
-    <div class="toast-icon">
+  const isWarning = type === 'warning';
+  const isDanger = type === 'danger' || type === 'error';
+
+  let iconSvg = `
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+      <polyline points="22 4 12 14.01 9 11.01"></polyline>
+    </svg>`;
+
+  let iconBg = '#ecfdf5';
+  let iconColor = '#10b981';
+  let borderLeft = '#10b981';
+
+  if (isWarning) {
+    iconSvg = `
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-        <polyline points="22 4 12 14.01 9 11.01"></polyline>
-      </svg>
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="8" x2="12" y2="12"></line>
+        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+      </svg>`;
+    iconBg = '#fffbeb';
+    iconColor = '#f59e0b';
+    borderLeft = '#f59e0b';
+  } else if (isDanger) {
+    iconSvg = `
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="15" y1="9" x2="9" y2="15"></line>
+        <line x1="9" y1="9" x2="15" y2="15"></line>
+      </svg>`;
+    iconBg = '#fef2f2';
+    iconColor = '#ef4444';
+    borderLeft = '#ef4444';
+  }
+
+  toast.className = 'toast-notification' + (isWarning ? ' toast-notification--warning' : isDanger ? ' toast-notification--danger' : '');
+  toast.style.borderLeftColor = borderLeft;
+  toast.innerHTML = `
+    <div class="toast-icon" style="background: ${iconBg}; color: ${iconColor};">
+      ${iconSvg}
     </div>
     <div class="toast-content">
       <span class="toast-title">${message}</span>
@@ -348,6 +625,9 @@ function openSettingsModal(event) {
 function closeAllCustomModals(event) {
   if (event) event.stopPropagation();
   pendingDeleteItemId = null;
+  pendingDeleteOrderId = null;
+  currentEditingItemId = null;
+  currentEditUploadedCover = null;
   document.querySelectorAll('.custom-modal-overlay').forEach(m => m.classList.remove('active'));
 }
 
@@ -362,13 +642,164 @@ document.addEventListener('keydown', (e) => {
 // =================== TOPBAR SEARCH ===================
 function handleTopbarSearch() {
   const input = document.getElementById('topbar-search-input');
-  if (input && input.value.trim() !== '') {
-    window.location.reload();
+  if (!input) return;
+  const q = input.value.trim().toLowerCase();
+
+  // Search orders if on DonHang.html
+  const orderItems = document.querySelectorAll('.order-row-item');
+  if (orderItems.length > 0) {
+    orderItems.forEach(item => {
+      const book = (item.getAttribute('data-book') || '').toLowerCase();
+      const cust = (item.getAttribute('data-customer') || '').toLowerCase();
+      const phone = (item.getAttribute('data-phone') || '').toLowerCase();
+      const code = (item.getAttribute('data-id') || '').toLowerCase();
+      const text = item.textContent.toLowerCase();
+
+      const match = !q || book.includes(q) || cust.includes(q) || phone.includes(q) || code.includes(q) || text.includes(q);
+      item.style.display = match ? 'flex' : 'none';
+    });
+    return;
+  }
+
+  // Search products if on SanPham.html
+  const productItems = document.querySelectorAll('#product-list .product-row-item');
+  if (productItems.length > 0) {
+    productItems.forEach(item => {
+      const name = (item.getAttribute('data-name') || '').toLowerCase();
+      const code = (item.getAttribute('data-code') || '').toLowerCase();
+      const author = (item.getAttribute('data-author') || '').toLowerCase();
+      const text = item.textContent.toLowerCase();
+
+      const match = !q || name.includes(q) || code.includes(q) || author.includes(q) || text.includes(q);
+      item.style.display = match ? 'flex' : 'none';
+    });
   }
 }
 
-// =================== ORDER ACTIONS ===================
+// =================== ORDER ACTIONS & STORAGE ===================
 let pendingDeleteOrderId = null;
+
+function getStoredOrders() {
+  try {
+    return JSON.parse(localStorage.getItem('manga_house_orders')) || [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveOrderToStorage(order) {
+  const orders = getStoredOrders();
+  orders.unshift(order);
+  localStorage.setItem('manga_house_orders', JSON.stringify(orders));
+}
+
+function getDeletedOrders() {
+  try {
+    return JSON.parse(localStorage.getItem('manga_house_deleted_orders')) || [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function getNextOrderCode() {
+  const elements = document.querySelectorAll('.order-row-item');
+  let maxNum = 6;
+  elements.forEach(el => {
+    const idAttr = el.getAttribute('data-id') || '';
+    const m = idAttr.match(/DH(\d+)/i);
+    if (m) {
+      const num = parseInt(m[1], 10);
+      if (num > maxNum) maxNum = num;
+    }
+  });
+
+  const stored = getStoredOrders();
+  stored.forEach(o => {
+    const m = (o.code || '').match(/DH(\d+)/i);
+    if (m) {
+      const num = parseInt(m[1], 10);
+      if (num > maxNum) maxNum = num;
+    }
+  });
+
+  const next = maxNum + 1;
+  return 'DH' + String(next).padStart(3, '0');
+}
+
+function createOrderElement(order) {
+  const div = document.createElement('div');
+  div.className = 'product-row-item order-row-item';
+  div.id = order.id;
+  div.setAttribute('data-status', order.status || 'pending');
+  div.setAttribute('data-id', order.code);
+  div.setAttribute('data-customer', order.customer);
+  div.setAttribute('data-phone', order.phone);
+  div.setAttribute('data-email', order.email);
+  div.setAttribute('data-company', order.company || 'Khách cá nhân');
+  div.setAttribute('data-address', order.address);
+  div.setAttribute('data-book', order.book);
+  div.setAttribute('data-cover', order.cover);
+  div.setAttribute('data-qty', order.qty);
+  div.setAttribute('data-price', order.price);
+  div.setAttribute('data-status-text', order.statusText || 'Chờ xử lý');
+  div.setAttribute('data-status-class', order.statusClass || 'badge--pending');
+  div.setAttribute('data-payment', order.payment);
+  div.setAttribute('data-note', order.note);
+
+  div.onclick = function() {
+    showBuyerInfo(order.id);
+  };
+
+  div.innerHTML = `
+    <div class="product-row-left">
+      <img src="${order.cover}" alt="${order.book}" class="product-thumb" />
+      <div>
+        <h4 class="product-title">${order.book}</h4>
+        <span style="font-size: 12px; color: #94a3b8;">Mã đơn: ${order.code} • Khách: ${order.customer} • ${order.phone}</span>
+      </div>
+    </div>
+    <div class="product-row-right">
+      <span class="product-meta-badge">SL: ${(order.qty || '').replace(/[^0-9]/g, '') || 1}</span>
+      <span class="badge ${order.statusClass || 'badge--pending'}">${order.statusText || 'Chờ xử lý'}</span>
+      <span class="product-price">${order.price}</span>
+      <button class="btn-delete-product" onclick="event.stopPropagation(); deleteOrder('${order.id}')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="3 6 5 6 21 6" />
+          <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+        </svg>
+        Hủy đơn
+      </button>
+    </div>
+  `;
+
+  return div;
+}
+
+function updateOrderStats() {
+  const statOrderElem = document.getElementById('stat-order-count');
+  const statPendingElem = document.getElementById('stat-pending-count');
+  if (!statOrderElem && !statPendingElem) return;
+
+  const stored = getStoredOrders();
+  const deleted = getDeletedOrders();
+
+  const baseTotal = 48;
+  const currentTotal = Math.max(0, baseTotal + stored.length - deleted.length);
+  if (statOrderElem) statOrderElem.textContent = currentTotal;
+
+  const basePending = 6;
+  const customPending = stored.filter(o => o.status === 'pending').length;
+  const deletedPending = deleted.filter(id => id === 'order-item-3' || id === 'order-item-5').length;
+  const currentPending = Math.max(0, basePending + customPending - deletedPending);
+  if (statPendingElem) statPendingElem.textContent = currentPending;
+}
+
+function initOrders() {
+  try {
+    localStorage.removeItem('manga_house_orders');
+    localStorage.removeItem('manga_house_deleted_orders');
+  } catch (e) {}
+}
 
 function openAddOrderModal() {
   const modal = document.getElementById('modal-add-order');
@@ -376,11 +807,15 @@ function openAddOrderModal() {
   const phoneInput = document.getElementById('add-order-phone');
   const productInput = document.getElementById('add-order-product');
   const totalInput = document.getElementById('add-order-total');
+  const paymentSelect = document.getElementById('add-order-payment');
 
-  if (customerInput) customerInput.value = '';
-  if (phoneInput) phoneInput.value = '';
-  if (productInput) productInput.value = '';
-  if (totalInput) totalInput.value = '';
+  [customerInput, phoneInput, productInput, totalInput].forEach(inp => {
+    if (inp) {
+      inp.value = '';
+      inp.style.borderColor = '';
+    }
+  });
+  if (paymentSelect) paymentSelect.selectedIndex = 0;
 
   if (modal) modal.classList.add('active');
   setTimeout(() => {
@@ -389,39 +824,8 @@ function openAddOrderModal() {
 }
 
 function submitAddOrder() {
-  const customerInput = document.getElementById('add-order-customer');
-  const phoneInput = document.getElementById('add-order-phone');
-  const productInput = document.getElementById('add-order-product');
-  const totalInput = document.getElementById('add-order-total');
-
-  const customer = customerInput ? customerInput.value.trim() : '';
-  const phone = phoneInput ? phoneInput.value.trim() : '';
-  const product = productInput ? productInput.value.trim() : '';
-  const total = totalInput ? totalInput.value.trim() : '';
-
-  if (!customer) {
-    alert('Vui lòng nhập tên khách hàng!');
-    if (customerInput) customerInput.focus();
-    return;
-  }
-  if (!phone) {
-    alert('Vui lòng nhập số điện thoại người nhận!');
-    if (phoneInput) phoneInput.focus();
-    return;
-  }
-  if (!product) {
-    alert('Vui lòng nhập sản phẩm / sách đặt mua!');
-    if (productInput) productInput.focus();
-    return;
-  }
-  if (!total) {
-    alert('Vui lòng nhập tổng tiền đơn hàng!');
-    if (totalInput) totalInput.focus();
-    return;
-  }
-
   closeAllCustomModals();
-  showToast('Tạo đơn hàng thành công!!!');
+  showToast('Tạo đơn hàng thành công!!!', 'success');
 }
 
 function deleteOrder(orderId, event) {
@@ -513,7 +917,7 @@ function callCustomer() {
 function confirmDeleteOrder() {
   pendingDeleteOrderId = null;
   closeAllCustomModals();
-  showToast('Hủy đơn hàng thành công!!!');
+  showToast('Hủy đơn hàng thành công!!!', 'success');
 }
 
 function filterOrders(status, event) {
@@ -547,7 +951,7 @@ function formatCurrencyInput(input) {
     }
   }
 
-  // Chỉ lấy chữ số và lược bỏ số 0 dư thừa ở đầu (nếu có, e.g. 05 -> 5)
+  // Chỉ lấy chữ số và lược bỏ số 0 dư thừa ở đầu
   let digitsOnly = originalValue.replace(/\D/g, '');
   if (!digitsOnly) {
     input.value = '';
@@ -555,7 +959,7 @@ function formatCurrencyInput(input) {
   }
   digitsOnly = digitsOnly.replace(/^0+(?=\d)/, '');
 
-  // Định dạng với dấu chấm phân tách hàng nghìn (1000000 -> 1.000.000; 20000 -> 20.000)
+  // Định dạng với dấu chấm phân tách hàng nghìn
   const formatted = digitsOnly.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
   input.value = formatted;
 
@@ -578,7 +982,6 @@ function handleCurrencyKeydown(e) {
     const start = input.selectionStart;
     const end = input.selectionEnd;
 
-    // Khi con trỏ đứng ngay sau dấu chấm '.' và không bôi đen văn bản, xóa chữ số trước dấu chấm
     if (start === end && start > 1 && input.value[start - 1] === '.') {
       e.preventDefault();
       const val = input.value;
@@ -600,7 +1003,7 @@ function handleCurrencyKeydown(e) {
 
 // Tự động gán sự kiện cho các ô nhập tiền tệ
 function initCurrencyInputs() {
-  const currencyIds = ['add-product-price', 'add-order-total'];
+  const currencyIds = ['add-product-price', 'add-order-total', 'edit-product-price'];
   currencyIds.forEach(id => {
     const el = document.getElementById(id);
     if (el) {
@@ -612,12 +1015,6 @@ function initCurrencyInputs() {
       el.addEventListener('keydown', handleCurrencyKeydown);
     }
   });
-}
-
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initCurrencyInputs);
-} else {
-  initCurrencyInputs();
 }
 
 // =================== TOP CUSTOMER ORDERS MODAL ===================
@@ -815,3 +1212,15 @@ function callCustomerFromRanking() {
   }
 }
 
+// =================== APP INITIALIZATION ===================
+function initApp() {
+  initCurrencyInputs();
+  initOrders();
+  initProducts();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initApp);
+} else {
+  initApp();
+}

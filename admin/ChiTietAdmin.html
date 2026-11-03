@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doraemon | Manga House</title>
+    <link rel="stylesheet" href="chi-tiet.css">
+</head>
+<body>
+
+    <!-- =================== HEADER =================== -->
+    <header class="header">
+        <div class="header-top">
+            <a href="SanPham.html" class="logo">
+                MANGA <span>HOUSE</span>
+            </a>
+
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Tìm tên truyện tranh (Doraemon, One Piece, Conan...)" />
+                <button type="button" id="searchButton">Tìm kiếm</button>
+            </div>
+
+            <div class="header-actions">
+                <button type="button" id="cartButton" class="cart-button">
+                    <span>🛒</span>
+                    <span>Giỏ hàng</span>
+                    <span id="cartCount">0</span>
+                </button>
+
+                <div class="account-dropdown">
+                    <button id="accountButton" class="account-button">
+                        <img src="img/Avatar.png" alt="Avatar" class="account-avatar" onerror="this.onerror=null; this.src='https://media.baoquangninh.vn/dataimages/201911/original/images1344871_ca_si_dam_vinh_hung_bi_khoi_kien_doi_boi_thuong_200_trieu_dong_1_0658096.jpg';" />
+                        <span>Tài khoản</span>
+                        <span class="dropdown-arrow">▼</span>
+                    </button>
+
+                    <div id="accountMenu" class="account-menu">
+                        <a href="SanPham.html" class="account-menu-item">
+                            <span>📦</span>
+                            Quản lý Sản phẩm
+                        </a>
+                        <a href="DonHang.html" class="account-menu-item">
+                            <span>📋</span>
+                            Quản lý Đơn hàng
+                        </a>
+                        <a href="javascript:void(0)" class="account-menu-item" onclick="showToast('Chức năng hồ sơ người dùng đang ở chế độ xem.')">
+                            <span>👤</span>
+                            Hồ sơ người dùng
+                        </a>
+                        <div class="account-menu-divider"></div>
+                        <button id="logoutButton" class="account-menu-item logout-item">
+                            <span>↪</span>
+                            Đăng xuất
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <nav class="navbar">
+            <a href="SanPham.html" class="active">Trang chủ</a>
+            <a href="SanPham.html">Danh mục truyện</a>
+            <a href="SanPham.html">Sản phẩm quản trị</a>
+            <a href="DonHang.html">Đơn hàng quản trị</a>
+            <a href="#footer">Liên hệ hỗ trợ</a>
+        </nav>
+    </header>
+
+    <!-- =================== CHI TIẾT SẢN PHẨM =================== -->
+    <main class="detail-page">
+
+        <!-- Khung chính sản phẩm -->
+        <section class="detail-container">
+
+            <!-- ẢNH TRUYỆN -->
+            <div class="detail-image">
+                <img
+                    id="detail-image"
+                    src="img/doraemon.jpg"
+                    alt="Truyện tranh Doraemon"
+                />
+            </div>
+
+            <!-- THÔNG TIN TRUYỆN -->
+            <div class="detail-info">
+
+                <p class="detail-category" id="detail-category">TRUYỆN TRANH · HÀI HƯỚC</p>
+
+                <h1 id="detail-title">Doraemon</h1>
+
+                <div class="detail-rating">
+                    <span class="rating-stars">★★★★★</span>
+                    <span class="rating-score" id="rating-score">5.0/5</span>
+                    <span id="rating-count">| 248 đánh giá từ độc giả</span>
+                </div>
+
+                <div class="detail-meta">
+                    <p><strong>Mã sản phẩm:</strong> <span id="meta-code">SP004</span></p>
+                    <p><strong>Tác giả:</strong> <span id="meta-author">Fujiko F. Fujio</span></p>
+                    <p><strong>Nhà xuất bản:</strong> <span id="meta-publisher">NXB Kim Đồng</span></p>
+                    <p><strong>Thể loại:</strong> <span id="meta-genre">Hài hước, Phiêu lưu</span></p>
+                    <p><strong>Tình trạng:</strong> <span class="status-badge" id="meta-status">Còn hàng</span></p>
+                </div>
+
+                <div class="detail-price">
+                    <span>Giá bán:</span>
+                    <strong id="detail-price">20.000 đ</strong>
+                </div>
+
+                <div class="detail-quantity">
+                    <label for="quantity">Số lượng:</label>
+                    <div class="qty-control">
+                        <button type="button" class="qty-btn" id="qty-minus">−</button>
+                        <input
+                            type="number"
+                            id="quantity"
+                            value="1"
+                            min="1"
+                        />
+                        <button type="button" class="qty-btn" id="qty-plus">+</button>
+                    </div>
+                </div>
+
+                <div class="detail-buttons">
+                    <button type="button" id="detail-add-cart">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                        Thêm vào giỏ hàng
+                    </button>
+
+                    <button type="button" id="detail-buy-now">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                        </svg>
+                        Mua ngay
+                    </button>
+                </div>
+
+                <div class="detail-policy">
+                    <div class="policy-item">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="1" y="3" width="15" height="13"></rect>
+                            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                            <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                            <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                        </svg>
+                        <span>Giao hàng tận nơi trên toàn quốc, đóng gói cẩn thận</span>
+                    </div>
+                    <div class="policy-item">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        </svg>
+                        <span>Sách chính hãng 100%, bảo hành chất lượng in ấn</span>
+                    </div>
+                    <div class="policy-item">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 14 14"></polyline>
+                        </svg>
+                        <span>Hỗ trợ khách hàng và đổi trả trong vòng 7 ngày</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- MÔ TẢ VÀ THÔNG SỐ SẢN PHẨM -->
+        <section class="detail-description">
+            <h2>Mô tả sản phẩm</h2>
+
+            <div class="description-content">
+                <h3 id="desc-heading">Giới thiệu truyện Doraemon</h3>
+
+                <div id="desc-body">
+                    <p>
+                        Doraemon là bộ truyện tranh nổi tiếng của tác giả
+                        Fujiko F. Fujio, kể về chú mèo máy Doraemon đến từ
+                        thế kỷ 22 để giúp đỡ cậu bé Nobita.
+                    </p>
+                    <p>
+                        Với chiếc túi thần kỳ chứa vô số bảo bối tương lai,
+                        Doraemon cùng Nobita và những người bạn trải qua
+                        nhiều cuộc phiêu lưu thú vị, hài hước và đầy ý nghĩa.
+                    </p>
+                    <p>
+                        Bộ truyện mang đến những câu chuyện về tình bạn,
+                        gia đình, lòng dũng cảm và những bài học cuộc sống
+                        gần gũi với độc giả ở mọi lứa tuổi.
+                    </p>
+                </div>
+
+                <h3>Thông tin chi tiết</h3>
+                <table class="spec-table">
+                    <tbody id="specs-table-body">
+                        <tr>
+                            <th>Tên truyện</th>
+                            <td>Doraemon</td>
+                        </tr>
+                        <tr>
+                            <th>Tác giả</th>
+                            <td>Fujiko F. Fujio</td>
+                        </tr>
+                        <tr>
+                            <th>Nhà xuất bản</th>
+                            <td>NXB Kim Đồng</td>
+                        </tr>
+                        <tr>
+                            <th>Thể loại</th>
+                            <td>Truyện tranh thiếu nhi</td>
+                        </tr>
+                        <tr>
+                            <th>Khổ sách</th>
+                            <td>11.3 x 17.6 cm</td>
+                        </tr>
+                        <tr>
+                            <th>Số trang</th>
+                            <td>192 trang</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =================== FOOTER =================== -->
+    <footer class="footer" id="footer">
+        <a href="SanPham.html" class="logo">
+            MANGA <span>HOUSE</span>
+        </a>
+        <p>Không gian dành cho những người yêu truyện tranh manga đỉnh cao.</p>
+        <p>© 2026 Manga House. All rights reserved.</p>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="chi-tiet.js"></script>
+</body>
+</html>
+

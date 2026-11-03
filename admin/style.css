@@ -2410,6 +2410,7 @@ body {
     font-size: 11.5px;
   }
 
+  .btn-edit-product,
   .btn-delete-product {
     padding: 5px 10px;
     font-size: 12px;
@@ -2506,4 +2507,100 @@ body {
     padding-top: 8px;
     border-top: 1px dashed rgba(0, 0, 0, 0.08);
   }
+}
+
+
+/* =================== MODAL ENHANCEMENTS & SCROLL =================== */
+.custom-modal-card {
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.custom-modal-header {
+  flex-shrink: 0;
+}
+
+.custom-modal-body {
+  overflow-y: auto;
+  max-height: calc(90vh - 140px);
+}
+
+.custom-modal-footer {
+  flex-shrink: 0;
+}
+
+/* =================== TOAST VARIANTS =================== */
+.toast-notification--warning {
+  border-left-color: #f59e0b !important;
+}
+
+.toast-notification--warning .toast-icon {
+  background: #fffbeb !important;
+  color: #f59e0b !important;
+}
+
+.toast-notification--danger,
+.toast-notification--error {
+  border-left-color: #ef4444 !important;
+}
+
+.toast-notification--danger .toast-icon,
+.toast-notification--error .toast-icon {
+  background: #fef2f2 !important;
+  color: #ef4444 !important;
+}
+
+/* =================== NEW ROW HIGHLIGHT ANIMATION =================== */
+@keyframes highlightRow {
+  0% {
+    background-color: #ecfdf5;
+    border-color: #10b981;
+    transform: translateY(-4px);
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.2);
+  }
+  50% {
+    background-color: #f0fdf4;
+    border-color: #34d399;
+  }
+  100% {
+    background-color: #ffffff;
+    border-color: #e2e8f0;
+    transform: translateY(0);
+    box-shadow: none;
+  }
+}
+
+/* Stat card value spacing when no sub-text */
+.stat-value {
+  margin-bottom: 0 !important;
+}
+
+.stat-info .stat-value:not(:last-child) {
+  margin-bottom: 6px !important;
+}
+
+/* =================== EDIT PRODUCT BUTTON =================== */
+.btn-edit-product {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #eff6ff;
+  color: #2563eb;
+  border: 1px solid #bfdbfe;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.btn-edit-product:hover {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
 }
