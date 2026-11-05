@@ -1,6 +1,6 @@
 // ===== DU LIEU HO SO NGUOI DUNG (GLOBAL - dung chung cho tat ca trang) =====
 const defaultProfile = {
-    fullName: "Đàm Vinh Hưng",
+    fullName: "Đàm Vĩnh Hưng",
     email: "damvinhhung@mangahouse.vn",
     phone: "0987.654.321",
     address: "Số 12, Ngõ 45, Đường Cầu Giấy, Phường Quan Hoa, Quận Cầu Giấy, Hà Nội",
@@ -103,7 +103,7 @@ const products = [
         name: "Doraemon",
         category: "Hài hước",
         price: 20000,
-        image:  "img/doraemon.jpg"
+        image: "img/doraemon.jpg"
     },
     {
         id: 3,
@@ -153,7 +153,7 @@ function showToast(message) {
 // Xóa dữ liệu giỏ hàng đã lưu trước đó (nếu có) để số lượng không bị tăng
 try {
     localStorage.removeItem("cartQuantity");
-} catch (e) {}
+} catch (e) { }
 
 // Đảm bảo số lượng hiển thị trên icon giỏ hàng giữ nguyên 0
 document.querySelectorAll("#cartCount").forEach(function (elem) {
@@ -169,6 +169,14 @@ if (detailAddCart) {
     });
 }
 
+// --- XỬ LÝ NÚT MUA NGAY TRÊN TRANG CHI TIẾT ---
+const detailBuyNow = document.getElementById("detail-buy-now");
+if (detailBuyNow) {
+    detailBuyNow.addEventListener("click", function () {
+        window.location.href = "gio-hang.html";
+    });
+}
+
 // --- DANH SÁCH SẢN PHẨM & BỘ LỌC (TRANG CHỦ) ---
 const productGrid = document.getElementById("productGrid");
 
@@ -180,7 +188,7 @@ if (productGrid) {
     const categoryFilter = document.getElementById("filter-category");
     const minPriceInput = document.getElementById("min-price");
     const maxPriceInput = document.getElementById("max-price");
-    
+
     function formatPriceInput(input) {
         if (!input) return;
 
@@ -337,7 +345,7 @@ if (productGrid) {
     });
 
     renderProducts();
-    
+
     // Lọc theo thể loại
     categoryFilter.addEventListener("change", renderProducts);
 
@@ -438,6 +446,7 @@ if (cartTableWrapper) {
 
         rows.forEach(function (row) {
             const checkbox = row.querySelector(".item-checkbox");
+            // Thành tiền = đơn giá của từng bộ truyện (lấy từ data-price), không phụ thuộc số lượng
             const price = Number(row.dataset.price) || 0;
             const qtyInput = row.querySelector(".qty-input");
             let qty = parseInt(qtyInput.value, 10);
@@ -446,7 +455,7 @@ if (cartTableWrapper) {
                 qtyInput.value = 1;
             }
 
-            const rowTotal = price * qty;
+            const rowTotal = price; // thành tiền = đơn giá, bất kể số lượng
             const rowTotalElem = row.querySelector(".row-total-val");
             if (rowTotalElem) {
                 rowTotalElem.textContent = formatCurrency(rowTotal);
@@ -464,12 +473,12 @@ if (cartTableWrapper) {
         // Cập nhật số lượng hiển thị ở thanh tổng kết
         if (totalItemsCountElem) totalItemsCountElem.textContent = totalQuantity;
         if (selectedCountElem) selectedCountElem.textContent = selectedQuantity;
+        // Tổng thanh toán = tổng đơn giá các sản phẩm được chọn
         if (finalTotalPriceElem) finalTotalPriceElem.textContent = formatCurrency(totalPrice);
-
         // Cập nhật số lượng trên badge giỏ hàng header
         const cartCounts = document.querySelectorAll("#cartCount");
         cartCounts.forEach(function (elem) {
-            elem.textContent = totalQuantity;
+            elem.textContent = "0";
         });
 
         // Kiểm tra trạng thái checkbox chọn tất cả
@@ -477,7 +486,7 @@ if (cartTableWrapper) {
         if (selectAllCheckbox) selectAllCheckbox.checked = isAllSelected;
         if (bottomSelectAllCheckbox) bottomSelectAllCheckbox.checked = isAllSelected;
 
-        if (totalItems === 0) {
+        if (totalQuantity === 0) {
             if (cartItemsList) cartItemsList.style.display = "none";
             if (cartCheckoutBar) cartCheckoutBar.style.display = "none";
             if (cartEmptyState) cartEmptyState.style.display = "block";
@@ -559,7 +568,7 @@ if (cartTableWrapper) {
 
     if (deleteSelectedBtn) {
         deleteSelectedBtn.addEventListener("click", function () {
-            const checkedRows = Array.from(cartItemsList.querySelectorAll(".cart-item-row")).filter(function(row) {
+            const checkedRows = Array.from(cartItemsList.querySelectorAll(".cart-item-row")).filter(function (row) {
                 const cb = row.querySelector(".item-checkbox");
                 return cb && cb.checked;
             });
@@ -648,37 +657,30 @@ if (cartTableWrapper) {
         checkoutForm.addEventListener("submit", function (event) {
             event.preventDefault();
 
-            const name = checkoutName ? checkoutName.value.trim() : "";
-            const phone = checkoutPhone ? checkoutPhone.value.trim() : "";
-            const address = checkoutAddress ? checkoutAddress.value.trim() : "";
-
-            if (!name || !phone || !address) {
-                alert("Vui lòng điền đầy đủ Tên người nhận, Số điện thoại và Địa chỉ nhận hàng!");
-                return;
-            }
-
-            // Đóng popup
+            // Đóng modal
             closeCheckout();
 
-            // Xóa các sản phẩm đã mua khỏi giỏ hàng
-            const checkedRows = Array.from(cartItemsList.querySelectorAll(".cart-item-row")).filter(function(row) {
+            // Xóa các sản phẩm đã mua (các dòng đã chọn)
+            const checkedRows = Array.from(cartItemsList.querySelectorAll(".cart-item-row")).filter(function (row) {
                 const cb = row.querySelector(".item-checkbox");
                 return cb && cb.checked;
             });
             checkedRows.forEach(function (row) {
                 row.remove();
             });
+
+            // Cập nhật lại tổng
             updateCartTotals();
 
-            // CHỈ HIỆN THÔNG BÁO NHỎ LÀ ĐÃ ĐẶT HÀNG THÀNH CÔNG SAU KHI ẤN NÚT XÁC NHẬN ĐẶT HÀNG
-            showToast("Đã đặt hàng thành công!");
+            // Thông báo ngắn góc phải
+            showToast("Đặt hàng thành công!");
 
             // Reset form
             checkoutForm.reset();
         });
-    }
+}
 
-    updateCartTotals();
+updateCartTotals();
 }
 
 
@@ -727,7 +729,7 @@ if (profileForm) {
     // Xóa dữ liệu lưu trước đó để luôn giữ thông tin cũ
     try {
         localStorage.removeItem("userProfile");
-    } catch (e) {}
+    } catch (e) { }
 
     resetToDefaultProfile();
 
