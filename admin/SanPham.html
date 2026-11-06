@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 
 <body>
@@ -17,7 +17,7 @@
     <!-- Sidebar -->
     <aside class="sidebar">
       <div class="sidebar-header">
-        <img src="img/anime.jpg" alt="Logo" class="sidebar-logo-icon" />
+        <span class="sidebar-mark" aria-hidden="true"><span>M<i>H</i></span></span>
         <span class="sidebar-brand"><strong>Manga</strong> <span class="brand-house">House</span></span>
       </div>
 
@@ -47,7 +47,7 @@
             <polyline points="9 18 15 12 9 6" />
           </svg>
         </a>
-        <a href="#" class="sidebar-item sidebar-item--has-child" id="nav-customers" onclick="switchSection('customers', event)">
+        <a href="KhachHang.html" class="sidebar-item sidebar-item--has-child" id="nav-customers">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
             <circle cx="9" cy="7" r="4" />
@@ -205,7 +205,7 @@
               data-status-class="badge--active"
               data-info="Số trang: 216 trang • Khổ sách: 11.3 x 17.6 cm • Năm xuất bản: 2024 • Ngôn ngữ: Tiếng Việt"
               data-desc="Khởi đầu chuyến hải trình vĩ đại của cậu bé Monkey D. Luffy với ước mơ trở thành Vua Hải Tặc và tìm kiếm kho báu huyền thoại One Piece cùng chiếc mũ rơm biểu tượng."
-              onclick="showProductDetail('product-item-1')">
+              onclick="openProductDetailPage()">
               <div class="product-row-left">
                 <img src="img/onepiece.jpg" alt="One Piece" class="product-thumb" />
                 <div>
@@ -247,7 +247,7 @@
               data-status-class="badge--active"
               data-info="Số trang: 192 trang • Khổ sách: 11.3 x 17.6 cm • Năm xuất bản: 2024 • Ngôn ngữ: Tiếng Việt"
               data-desc="Chú mèo máy thông minh Doraemon đến từ thế kỷ 22 cùng chiếc túi không đáy chứa vô vàn bảo bối kỳ diệu, giúp đỡ cậu bạn Nobita hậu đậu và nhóm bạn quen thuộc."
-              onclick="showProductDetail('product-item-2')">
+              onclick="openProductDetailPage()">
               <div class="product-row-left">
                 <img src="img/doraemon.jpg" alt="Doraemon" class="product-thumb" />
                 <div>
@@ -289,7 +289,7 @@
               data-status-class="badge--active"
               data-info="Số trang: 196 trang • Khổ sách: 11.3 x 17.6 cm • Năm xuất bản: 2024 • Ngôn ngữ: Tiếng Việt"
               data-desc="Cuộc gặp gỡ định mệnh giữa cậu bé đuôi khỉ ngây thơ Son Goku sở hữu gậy như ý và cô bạn Bulma, mở ra hành trình phiêu lưu tìm kiếm 7 viên ngọc rồng thiêng liêng."
-              onclick="showProductDetail('product-item-3')">
+              onclick="openProductDetailPage()">
               <div class="product-row-left">
                 <img src="img/dragonball.jpg" alt="Dragon Ball" class="product-thumb" />
                 <div>
@@ -331,7 +331,7 @@
               data-status-class="badge--active"
               data-info="Số trang: 184 trang • Khổ sách: 11.3 x 17.6 cm • Năm xuất bản: 2024 • Ngôn ngữ: Tiếng Việt"
               data-desc="Chàng thám tử trung học lừng danh Kudo Shinichi bị Tổ chức Áo đen bí ẩn hạ độc khiến cơ thể teo nhỏ thành học sinh tiểu học, lấy tên mới là Edogawa Conan và bước vào chuỗi vụ án chấn động."
-              onclick="showProductDetail('product-item-4')">
+              onclick="openProductDetailPage()">
               <div class="product-row-left">
                 <img src="img/conan.jpg" alt="Conan" class="product-thumb" />
                 <div>
@@ -373,7 +373,7 @@
               data-status-class="badge--active"
               data-info="Số trang: 192 trang • Khổ sách: 11.3 x 17.6 cm • Năm xuất bản: 2024 • Ngôn ngữ: Tiếng Việt"
               data-desc="Thời kỳ Taisho tại Nhật Bản, cậu thiếu niên Kamado Tanjiro trải qua biến cố gia đình bi thảm, dấn thân vào con đường Sát Quỷ Đoàn gian nan để tìm cách cứu em gái Nezuko trở lại làm người."
-              onclick="showProductDetail('product-item-5')">
+              onclick="openProductDetailPage()">
               <div class="product-row-left">
                 <img src="img/demonslayer.jpg" alt="Kimetsu no Yaiba" class="product-thumb" />
                 <div>
@@ -415,7 +415,7 @@
               data-status-class="badge--active"
               data-info="Số trang: 210 trang • Khổ sách: 13 x 18 cm • Năm xuất bản: 2024 • Ngôn ngữ: Tiếng Việt"
               data-desc="Trận chiến cân não hài hước giữa hai thiên tài tại hội học sinh học viện Shuchiin: Hội trưởng Shirogane Miyuki và Phó hội trưởng Shinomiya Kaguya với phương châm 'Ai tỏ tình trước là kẻ thua cuộc!'."
-              onclick="showProductDetail('product-item-6')">
+              onclick="openProductDetailPage()">
               <div class="product-row-left">
                 <img src="img/loveiswar.jpg" alt="Kaguya-sama" class="product-thumb" />
                 <div>
@@ -1144,13 +1144,13 @@
         <!-- Thông tin sản phẩm -->
         <div class="modal-form-group">
           <label class="modal-label" for="edit-product-info">Thông tin sản phẩm</label>
-          <textarea id="edit-product-info" class="modal-input modal-textarea" rows="2" placeholder="Số trang, khổ sách, năm xuất bản..."></textarea>
+          <textarea id="edit-product-info" class="modal-input modal-textarea" rows="6" placeholder="Số trang, khổ sách, năm xuất bản..."></textarea>
         </div>
 
         <!-- Mô tả sản phẩm -->
         <div class="modal-form-group">
           <label class="modal-label" for="edit-product-desc">Mô tả sản phẩm</label>
-          <textarea id="edit-product-desc" class="modal-input modal-textarea" rows="3" placeholder="Tóm tắt nội dung..."></textarea>
+          <textarea id="edit-product-desc" class="modal-input modal-textarea" rows="9" placeholder="Tóm tắt nội dung..."></textarea>
         </div>
       </div>
 
@@ -1340,7 +1340,7 @@
   <!-- Toast Container -->
   <div class="toast-container" id="toast-container"></div>
 
-  <script src="app.js"></script>
+  <script src="js/app.js"></script>
 </body>
 
 </html>

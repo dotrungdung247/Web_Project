@@ -1,0 +1,144 @@
+/* Bổ sung cho css/style.css - dùng chung cho các trang Sản phẩm, Khách hàng, Đơn hàng */
+
+/* ===== Header: bỏ lời chào, thanh tìm kiếm luôn nằm bên phải, cùng một vị trí ở mọi trang ===== */
+.topbar { justify-content: flex-end; }
+
+/* ===== Thẻ bảng: giãn rộng hơn ===== */
+.table-section { padding: 28px 32px; }
+.table-header { flex-wrap: wrap; gap: 16px; margin-bottom: 24px; }
+.table-controls { flex-wrap: wrap; }
+.table-footer { justify-content: flex-end; margin-top: 20px; padding-top: 18px; }
+.order-tabs { margin-bottom: 18px; }
+#search-info { margin-bottom: 20px; }
+
+/* ===== Bảng dùng chung (Khách hàng, Đơn hàng, Lịch sử, Chi tiết đơn, Top khách hàng) ===== */
+#customers-table, .mh-table { width: 100%; border-collapse: collapse; table-layout: fixed; min-width: 760px; }
+#customers-table thead th, .mh-table thead th {
+  padding: 14px 20px; text-align: left; font-size: 12.5px; font-weight: 600; color: #8a94a6;
+  border-bottom: 1px solid #eceef5; white-space: nowrap;
+}
+#customers-table tbody td, .mh-table tbody td {
+  padding: 15px 20px; text-align: left; font-size: 14px; color: #374151;
+  border-bottom: 1px solid #f1f3f9; vertical-align: middle; white-space: nowrap;
+}
+#customers-table tbody tr:last-child td, .mh-table tbody tr:last-child td { border-bottom: none; }
+#customers-table tbody tr:hover, .mh-table tbody tr:hover { background: #fafbff; }
+
+/* Căn giữa các cột phụ để cả bảng cân đối (cột đầu luôn căn trái) */
+.tbl-cust th:nth-child(n+2), .tbl-cust td:nth-child(n+2),
+#customers-table.tbl-cust thead th:nth-child(n+2), #customers-table.tbl-cust tbody td:nth-child(n+2),
+.tbl-orders th:nth-child(n+3), .tbl-orders td:nth-child(n+3),
+.tbl-detail th:nth-child(n+3), .tbl-detail td:nth-child(n+3),
+.tbl-top5 th:nth-child(n+3), .tbl-top5 td:nth-child(n+3),
+.tbl-hist th:nth-child(2), .tbl-hist td:nth-child(2),
+.tbl-hist th:nth-child(n+4), .tbl-hist td:nth-child(n+4) { text-align: center; }
+.tbl-orders tbody td { padding-top: 19px; padding-bottom: 19px; }
+
+/* Ô có avatar + tên */
+.cell-user { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.cell-user-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.cell-user-text b { font-weight: 600; color: #1e293b; }
+.cell-user-text span { font-size: 12.5px; color: #94a3b8; }
+.cell-user-name { font-weight: 500; color: #1e293b; }
+.avatar-c {
+  width: 36px; height: 36px; border-radius: 50%; flex: none; display: grid; place-items: center;
+  color: #fff; font-size: 14px; font-weight: 700;
+}
+.avatar-c--lg { width: 56px; height: 56px; font-size: 20px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12); }
+
+/* Top khách hàng */
+.top5-no { font-weight: 700; color: #64748b; }
+.tbl-top5 tbody tr { cursor: pointer; }
+
+/* ===== Nút nhỏ + liên kết ===== */
+.btn-link {
+  display: inline-flex; align-items: center; justify-content: center; height: 34px; padding: 0 16px;
+  border-radius: 8px; border: 1px solid #dbeafe; background: #eff6ff; color: #2563eb;
+  font-family: 'Inter', sans-serif; font-size: 12.5px; font-weight: 600; cursor: pointer;
+  text-decoration: none; white-space: nowrap; transition: background .15s;
+}
+.btn-link:hover { background: #dbeafe; }
+.btn-link--lock { background: #fff7ed; border-color: #fed7aa; color: #c2410c; }
+.btn-link--lock:hover { background: #ffedd5; }
+.cust-link { color: #2563eb; font-weight: 600; text-decoration: none; }
+.cust-link:hover { text-decoration: underline; }
+
+/* ===== Thẻ thông tin (Chi tiết đơn hàng, kết quả tìm kiếm) ===== */
+.mh-card { border: 1px solid #eef0f6; border-radius: 14px; padding: 20px 24px; background: #fafbff; }
+.mh-card h3 { margin: 0 0 10px; font-size: 14px; font-weight: 700; color: #1e293b; }
+.mh-card .profile-detail-row { align-items: center; }
+.detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-bottom: 24px; }
+.sum-row { display: flex; justify-content: flex-end; align-items: baseline; gap: 16px; margin-top: 16px; padding-top: 16px; border-top: 1px solid #f0f0f5; font-size: 14px; color: #64748b; }
+.sum-row strong { font-size: 18px; color: #2563eb; }
+
+/* ===== Lịch sử mua hàng ===== */
+.hist-pills { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+.hist-pill { display: flex; flex-direction: column; gap: 3px; padding: 14px 22px; border-radius: 12px; background: #f8f9fc; border: 1px solid #eee; }
+.hist-pill span { font-size: 12.5px; color: #6b7280; }
+.hist-pill strong { font-size: 17px; color: #1e293b; }
+.tbl-hist tbody td { padding-top: 16px; padding-bottom: 16px; }
+.hl { display: flex; align-items: center; gap: 14px; padding: 2px 0; }
+.hl + .hl { margin-top: 10px; padding-top: 12px; border-top: 1px dashed #e8eaf2; }
+.hl-img { width: 44px; height: 62px; flex: none; border-radius: 6px; object-fit: cover; border: 1px solid #e2e8f0; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08); background: #eef2ff; }
+.hl-text { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.hl-text b { color: #1e293b; font-weight: 600; font-size: 14px; overflow: hidden; text-overflow: ellipsis; }
+.hl-text span { font-size: 12.5px; color: #6b7280; }
+
+/* ===== Pop up Cài đặt (chỉnh sửa thông tin admin) ===== */
+.settings-section-title { margin: 0 0 16px; font-size: 14px; font-weight: 700; color: #1e293b; }
+
+/* ===== Pop up lịch sử đơn hàng của khách (Top khách hàng) ===== */
+.co-head { display: flex; align-items: center; gap: 12px; }
+.co-head-icon { width: 38px; height: 38px; }
+.co-head-title { margin: 0; font-size: 16px; font-weight: 700; color: #1e293b; }
+.co-head-sub { font-size: 12px; color: #94a3b8; }
+.cust-orders-profile { padding: 18px 20px; gap: 18px; margin-bottom: 22px; }
+.cust-orders-profile-left { gap: 16px; }
+.cust-orders-name { font-size: 16px; }
+.cust-orders-contact-row { margin-top: 4px; }
+.cust-orders-address-row { margin-top: 3px; }
+.cust-orders-section-header { margin-bottom: 14px; }
+.cust-orders-list { gap: 12px; }
+.cust-order-card { gap: 16px; padding: 14px 18px; }
+.cust-order-thumb { width: 48px; height: 68px; border-radius: 6px; }
+.custom-modal-footer { align-items: center; }
+
+@media (max-width: 1100px) { .detail-grid { grid-template-columns: 1fr; } }
+
+/* Top khách hàng: cùng lề với khung Danh sách sản phẩm */
+.top5-section { padding: 24px; }
+.tbl-top5 tbody td { padding-top: 17px; padding-bottom: 17px; }
+.cust-orders-contact-row { display: flex; flex-direction: column; gap: 2px; }
+.cust-orders-section-title { display: block; }
+
+
+/* ===== Thanh tìm kiếm: nằm giữa header, hình chữ nhật bo góc, có nút xóa ===== */
+.topbar { justify-content: center; }
+.topbar-search {
+  width: min(560px, 100%); padding: 0 14px 0 16px; height: 46px; border-radius: 12px;
+  border: 1px solid #e3e6f0; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.topbar-search:focus-within { border-color: #93b4f5; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+.topbar-search-clear {
+  flex: none; width: 24px; height: 24px; border: none; border-radius: 50%; background: #eef0f6; color: #64748b;
+  font-family: inherit; font-size: 17px; line-height: 1; cursor: pointer; display: grid; place-items: center;
+  transition: background .15s ease, color .15s ease;
+}
+.topbar-search-clear:hover { background: #dbe2f3; color: #1e293b; }
+.topbar-search-clear[hidden] { display: none; }
+
+/* ===== Chi tiết sản phẩm: hiển thị đúng xuống dòng của thông tin / mô tả ===== */
+.product-detail-box { white-space: pre-line; }
+
+
+[hidden] { display: none !important; }
+
+/* ===== Chi tiết sản phẩm kiểu trang người dùng (Doraemon) ===== */
+.product-story-box { white-space: normal; padding: 18px 20px; }
+.story-block + .story-block { margin-top: 18px; padding-top: 16px; border-top: 1px solid #e2e8f0; }
+.story-sub { font-size: 15px; font-weight: 700; color: #1e293b; margin: 0 0 10px; }
+.story-para, .story-row { margin: 0 0 8px; font-size: 13.5px; line-height: 1.65; color: #475569; }
+.story-para:last-child, .story-row:last-child { margin-bottom: 0; }
+.story-row strong { color: #334155; font-weight: 700; }
+

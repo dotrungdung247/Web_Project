@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Manga House - Đăng nhập admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/login.css" />
+</head>
+<body>
+<main class="auth">
+  <div class="auth-card">
+    <div class="auth-brand"><div class="wm"><strong>MANGA</strong><span class="wm-house">HOUSE</span></div></div>
+
+    <section class="view on" id="v-login">
+      <h2>Đăng nhập admin</h2>
+      <p class="sub">Vui lòng đăng nhập để tiếp tục</p>
+      <form id="f-login" novalidate>
+        <div class="f"><label>Email</label><input type="text" placeholder="Nhập email" /></div>
+        <div class="f"><label>Mật khẩu</label><input type="password" placeholder="Nhập mật khẩu" /></div>
+        <div class="row-end"><button type="button" class="auth-link" data-view="v-forgot">Quên mật khẩu?</button></div>
+        <button class="auth-btn" type="submit">Đăng nhập</button>
+      </form>
+      <p class="switch">Chưa có tài khoản? <button type="button" class="auth-link" data-view="v-reg">Đăng ký</button></p>
+    </section>
+
+    <section class="view" id="v-reg">
+      <h2>Đăng ký tài khoản</h2>
+      <p class="sub">Tạo tài khoản mới để sử dụng hệ thống</p>
+      <form id="f-reg" novalidate>
+        <div class="f"><label>Họ và tên</label><input type="text" placeholder="Nhập họ và tên" /></div>
+        <div class="f"><label>Email</label><input type="text" placeholder="Nhập email" /></div>
+        <div class="f"><label>Mật khẩu</label><input type="password" placeholder="Nhập mật khẩu" /></div>
+        <div class="f"><label>Nhập lại mật khẩu</label><input type="password" placeholder="Nhập lại mật khẩu" /></div>
+        <button class="auth-btn" type="submit">Đăng ký</button>
+      </form>
+      <p class="switch">Đã có tài khoản? <button type="button" class="auth-link" data-view="v-login">Đăng nhập</button></p>
+    </section>
+
+    <section class="view" id="v-forgot">
+      <h2>Quên mật khẩu</h2>
+      <p class="sub">Nhập email và mật khẩu mới của bạn</p>
+      <form id="f-forgot" novalidate>
+        <div class="f"><label>Email</label><input type="text" placeholder="Nhập email" /></div>
+        <div class="f"><label>Mật khẩu mới</label><input type="password" placeholder="Nhập mật khẩu mới" /></div>
+        <div class="f"><label>Nhập lại mật khẩu mới</label><input type="password" placeholder="Nhập lại mật khẩu mới" /></div>
+        <button class="auth-btn" type="submit">Đổi mật khẩu</button>
+      </form>
+      <p class="switch"><button type="button" class="auth-link" data-view="v-login">← Quay lại đăng nhập</button></p>
+    </section>
+  </div>
+</main>
+<script src="js/common.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>

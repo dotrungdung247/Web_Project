@@ -54,14 +54,8 @@ document.querySelectorAll('.sidebar-item--has-child').forEach(item => {
       } else {
         window.location.href = 'SanPham.html';
       }
-    } else if (item.id === 'nav-customers') {
-      const secCustomers = document.getElementById('section-customers');
-      if (secCustomers) {
-        switchSection('customers', e);
-      } else {
-        window.location.href = 'SanPham.html#customers';
-      }
     }
+    // nav-customers: thẻ <a href="KhachHang.html"> tự chuyển trang, không cần xử lý thêm
   });
 });
 
@@ -233,7 +227,7 @@ function createProductElement(prod) {
   div.setAttribute('data-desc', prod.desc);
 
   div.onclick = function() {
-    showProductDetail(prod.id);
+    openProductDetailPage();
   };
 
   div.innerHTML = `
@@ -273,6 +267,49 @@ function deleteProduct(itemId, event) {
   if (modal) {
     modal.classList.add('active');
   }
+}
+
+// Dựng phần "Thông tin sản phẩm" cho trang chi tiết kiểu người dùng
+function renderStoryDetail(name, info, desc) {
+  const title = document.getElementById('story-intro-title');
+  const introBody = document.getElementById('story-intro-body');
+  const infoBody = document.getElementById('story-info-body');
+  if (title) title.textContent = 'Giới thiệu truyện ' + name;
+  if (introBody) {
+    introBody.innerHTML = '';
+    desc.split(/\n\s*\n/).forEach(function (para) {
+      const text = para.trim();
+      if (!text) return;
+      const p = document.createElement('p');
+      p.className = 'story-para';
+      p.textContent = text;
+      introBody.appendChild(p);
+    });
+  }
+  if (infoBody) {
+    infoBody.innerHTML = '';
+    info.split('\n').forEach(function (line) {
+      const text = line.trim();
+      if (!text) return;
+      const row = document.createElement('p');
+      row.className = 'story-row';
+      const i = text.indexOf(':');
+      if (i > 0) {
+        const b = document.createElement('strong');
+        b.textContent = text.slice(0, i + 1);
+        row.appendChild(b);
+        row.appendChild(document.createTextNode(' ' + text.slice(i + 1).trim()));
+      } else {
+        row.textContent = text;
+      }
+      infoBody.appendChild(row);
+    });
+  }
+}
+
+// Bấm vào bất kỳ sản phẩm nào đều mở trang chi tiết ChiTietAdmin.html
+function openProductDetailPage() {
+  window.location.href = 'ChiTietAdmin.html';
 }
 
 function showProductDetail(target) {
@@ -318,6 +355,14 @@ function showProductDetail(target) {
   if (stockElem) stockElem.textContent = stock;
   if (infoElem) infoElem.textContent = info;
   if (descElem) descElem.textContent = desc;
+
+  // Bố cục kiểu trang người dùng (Doraemon): Thông tin sản phẩm gồm Giới thiệu + Thông tin
+  const isStory = elem.getAttribute('data-layout') === 'intro';
+  const stdBox = document.getElementById('product-detail-standard');
+  const storyBox = document.getElementById('product-detail-story');
+  if (stdBox) stdBox.hidden = isStory;
+  if (storyBox) storyBox.hidden = !isStory;
+  if (isStory) renderStoryDetail(name, info, desc);
 
   const modal = document.getElementById('modal-product-detail');
   if (modal) {
@@ -409,6 +454,24 @@ function submitAddProduct() {
 let currentEditingItemId = null;
 let currentEditUploadedCover = null;
 
+// Nội dung "Giới thiệu" và "Thông tin chi tiết" lấy từ trang ChiTietAdmin.html,
+// dùng chung cho phần Sửa của mọi sản phẩm (đổi ở ChiTietAdmin.html thì cập nhật lại ở đây).
+const ADMIN_DETAIL_CONTENT = {
+  desc: [
+    'Doraemon là bộ truyện tranh nổi tiếng của tác giả Fujiko F. Fujio, kể về chú mèo máy Doraemon đến từ thế kỷ 22 để giúp đỡ cậu bé Nobita.',
+    'Với chiếc túi thần kỳ chứa vô số bảo bối tương lai, Doraemon cùng Nobita và những người bạn trải qua nhiều cuộc phiêu lưu thú vị, hài hước và đầy ý nghĩa.',
+    'Bộ truyện mang đến những câu chuyện về tình bạn, gia đình, lòng dũng cảm và những bài học cuộc sống gần gũi với độc giả ở mọi lứa tuổi.'
+  ].join('\n\n'),
+  info: [
+    'Tên truyện: Doraemon',
+    'Tác giả: Fujiko F. Fujio',
+    'Nhà xuất bản: NXB Kim Đồng',
+    'Thể loại: Truyện tranh thiếu nhi',
+    'Khổ sách: 11.3 x 17.6 cm',
+    'Số trang: 192 trang'
+  ].join('\n')
+};
+
 function previewEditBookCover(event) {
   const file = event.target.files && event.target.files[0];
   if (!file) return;
@@ -440,8 +503,8 @@ function openEditProductModal(itemId) {
   const price = el.getAttribute('data-price') || '';
   const rawStock = el.getAttribute('data-stock') || '1';
   const stockNum = rawStock.replace(/[^0-9]/g, '') || '1';
-  const info = el.getAttribute('data-info') || '';
-  const desc = el.getAttribute('data-desc') || '';
+  const info = ADMIN_DETAIL_CONTENT.info;
+  const desc = ADMIN_DETAIL_CONTENT.desc;
   const cover = el.getAttribute('data-cover') || 'img/onepiece.jpg';
 
   const nameInput = document.getElementById('edit-product-name');
@@ -466,6 +529,22 @@ function openEditProductModal(itemId) {
   if (stockInput) stockInput.value = stockNum;
   if (infoInput) infoInput.value = info;
   if (descInput) descInput.value = desc;
+
+  // Doraemon: form sửa theo đúng thứ tự trang chi tiết (Giới thiệu -> Thông tin)
+  const gInfo = document.getElementById('edit-group-info');
+  const gDesc = document.getElementById('edit-group-desc');
+  const lInfo = document.getElementById('edit-label-info');
+  const lDesc = document.getElementById('edit-label-desc');
+  const story = el.getAttribute('data-layout') === 'intro';
+  if (gInfo && gDesc && lInfo && lDesc) {
+    if (story) {
+      gInfo.parentNode.insertBefore(gDesc, gInfo);
+      lDesc.textContent = 'Giới thiệu truyện';
+    } else {
+      gInfo.parentNode.insertBefore(gDesc, gInfo.nextSibling);
+      lDesc.textContent = 'Mô tả sản phẩm';
+    }
+  }
 
   if (fileInput) fileInput.value = '';
   if (previewImg) previewImg.src = cover;
