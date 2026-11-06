@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doraemon | Manga House</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-top">
+            <a href="index.html" class="logo">
+                MANGA <span>HOUSE</span>
+            </a>
+
+            <div class="search-box">
+                <input type="text" placeholder="Tìm tên truyện tranh...">
+                <button type="button">Tìm kiếm</button>
+            </div>
+
+            <div class="header-actions">
+
+                <div class="account-dropdown">
+
+                    <button id="accountButton" class="account-button">
+                        <img src="img/avatar.jpg"
+                            alt="Đàm Vĩnh Hưng" class="account-avatar">
+                        <span>Tài khoản</span>
+                        <span class="dropdown-arrow">▼</span>
+                    </button>
+
+                    <div id="accountMenu" class="account-menu">
+
+                        <a href="profile.html" class="account-menu-item">
+                            <span>👤</span>
+                            Hồ sơ người dùng
+                        </a>
+
+                        <a href="gio-hang.html" id="cartButton" class="account-menu-item">
+                            <span>🛒</span>
+                            Giỏ hàng
+                            <span id="cartCount">0</span>
+                        </a>
+
+                        <a href="history.html" class="account-menu-item">
+                            <span>📋</span>
+                            Lịch sử mua hàng
+                        </a>
+
+                        <div class="account-menu-divider"></div>
+
+                        <button id="logoutButton" class="account-menu-item logout-item">
+                            <span>↪</span>
+                            Đăng xuất
+                        </button>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <nav class="navbar">
+            <a href="index.html">Trang chủ</a>
+            <a href="index.html#categories">Thể loại</a>
+            <a href="index.html#products">Truyện nổi bật</a>
+            <a href="index.html#footer">Liên hệ</a>
+        </nav>
+    </header>
+
+    <!-- CHI TIẾT SẢN PHẨM -->
+    <main class="detail-page">
+
+        <div class="breadcrumb">
+            <a href="index.html">Trang chủ</a>
+            <span>/</span>
+            <a href="index.html#products">Truyện tranh</a>
+            <span>/</span>
+            <span>Doraemon</span>
+        </div>
+
+        <section class="detail-container">
+
+            <!-- ẢNH TRUYỆN -->
+            <div class="detail-image">
+                <img src="img/doraemon.jpg"
+                    alt="Truyện tranh Doraemon">
+            </div>
+
+            <!-- THÔNG TIN TRUYỆN -->
+            <div class="detail-info">
+
+                <p class="detail-category">TRUYỆN TRANH · HÀI HƯỚC</p>
+
+                <h1>Doraemon</h1>
+
+                <div class="detail-rating">
+                    <span>★★★★★</span>
+                    <span>5.0/5</span>
+                    <span>|</span>
+                    <span>Đánh giá từ độc giả</span>
+                </div>
+
+                <div class="detail-meta">
+                    <p><strong>Tác giả:</strong> Fujiko F. Fujio</p>
+                    <p><strong>Nhà xuất bản:</strong> NXB Kim Đồng</p>
+                    <p><strong>Thể loại:</strong> Hài hước, Phiêu lưu</p>
+                    <p><strong>Tình trạng:</strong> Còn hàng</p>
+                </div>
+
+                <div class="detail-price">
+                    <span>Giá bán:</span>
+                    <strong>20.000 đ</strong>
+                </div>
+
+                <div class="detail-quantity">
+                    <label for="quantity">Số lượng:</label>
+                    <input type="number" id="quantity" value="1" min="1">
+                </div>
+
+                <div class="detail-buttons">
+                    <button type="button" id="detail-add-cart">
+                        Thêm vào giỏ hàng
+                    </button>
+
+                    <button type="button" id="detail-buy-now">
+                        Mua ngay
+                    </button>
+                </div>
+
+                <div class="detail-policy">
+                    <p>Giao hàng trên toàn quốc</p>
+                    <p>Sản phẩm chính hãng</p>
+                    <p>Hỗ trợ khách hàng khi cần thiết</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- MÔ TẢ SẢN PHẨM -->
+        <section class="detail-description">
+
+            <h2>Mô tả sản phẩm</h2>
+
+            <div class="description-content">
+                <h3>Giới thiệu truyện Doraemon</h3>
+
+                <p>
+                    Doraemon là bộ truyện tranh nổi tiếng của tác giả
+                    Fujiko F. Fujio, kể về chú mèo máy Doraemon đến từ
+                    thế kỷ 22 để giúp đỡ cậu bé Nobita.
+                </p>
+
+                <p>
+                    Với chiếc túi thần kỳ chứa vô số bảo bối tương lai,
+                    Doraemon cùng Nobita và những người bạn trải qua
+                    nhiều cuộc phiêu lưu thú vị, hài hước và đầy ý nghĩa.
+                </p>
+
+                <p>
+                    Bộ truyện mang đến những câu chuyện về tình bạn,
+                    gia đình, lòng dũng cảm và những bài học cuộc sống
+                    gần gũi với độc giả ở mọi lứa tuổi.
+                </p>
+
+                <h3>Thông tin sản phẩm</h3>
+
+                <p><strong>Tên truyện:</strong> Doraemon</p>
+                <p><strong>Tác giả:</strong> Fujiko F. Fujio</p>
+                <p><strong>Nhà xuất bản:</strong> Kim Đồng</p>
+                <p><strong>Thể loại:</strong> Truyện tranh thiếu nhi</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <a href="index.html" class="logo">
+            MANGA <span>HOUSE</span>
+        </a>
+        <p>Không gian dành cho những người yêu truyện tranh.</p>
+        <p>© 2026 Manga House</p>
+    </footer>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

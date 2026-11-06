@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hồ sơ người dùng | Manga House</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-top">
+            <a href="index.html" class="logo">
+                MANGA <span>HOUSE</span>
+            </a>
+
+            <div class="search-box">
+                <input type="text" placeholder="Tìm tên truyện tranh...">
+                <button type="button">Tìm kiếm</button>
+            </div>
+
+            <div class="header-actions">
+                <div class="account-dropdown">
+                    <button id="accountButton" class="account-button">
+                        <img src="img/avatar.jpg" alt="Avatar" class="account-avatar user-avatar-sync">
+                        <span>Tài khoản</span>
+                        <span class="dropdown-arrow">▼</span>
+                    </button>
+
+                    <div id="accountMenu" class="account-menu">
+                        <a href="profile.html" class="account-menu-item active">
+                            <span>👤</span>
+                            Hồ sơ người dùng
+                        </a>
+
+                        <a href="gio-hang.html" id="cartButton" class="account-menu-item">
+                            <span>🛒</span>
+                            Giỏ hàng
+                            <span id="cartCount">0</span>
+                        </a>
+
+                        <a href="history.html" class="account-menu-item">
+                            <span>📋</span>
+                            Lịch sử mua hàng
+                        </a>
+
+                        <div class="account-menu-divider"></div>
+
+                        <button id="logoutButton" class="account-menu-item logout-item">
+                            <span>↪</span>
+                            Đăng xuất
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <nav class="navbar">
+            <a href="index.html">Trang chủ</a>
+            <a href="index.html#categories">Thể loại</a>
+            <a href="index.html#products">Truyện nổi bật</a>
+            <a href="index.html#footer">Liên hệ</a>
+        </nav>
+    </header>
+
+    <!-- MAIN PROFILE PAGE -->
+    <main class="profile-page">
+
+        <div class="breadcrumb">
+            <a href="index.html">Trang chủ</a>
+            <span>/</span>
+            <span>Tài khoản</span>
+            <span>/</span>
+            <span>Hồ sơ người dùng</span>
+        </div>
+
+        <div class="profile-layout">
+            <!-- SIDEBAR TRÁI -->
+            <aside class="profile-sidebar">
+                <div class="sidebar-user-card">
+                    <div class="sidebar-avatar-wrapper">
+                        <img src="img/avatar.jpg" alt="Avatar" class="sidebar-avatar user-avatar-sync" id="sidebarAvatarPreview">
+                    </div>
+                    <div class="sidebar-user-info">
+                        <h3 class="sidebar-username" id="sidebarDisplayName">Đàm Vĩnh Hưng</h3>
+                        <span class="sidebar-badge">⭐ Độc giả thân thiết</span>
+                    </div>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <a href="profile.html" class="sidebar-link active">
+                        <span class="sidebar-icon">👤</span>
+                        Hồ sơ cá nhân
+                    </a>
+                    <a href="gio-hang.html" class="sidebar-link">
+                        <span class="sidebar-icon">🛒</span>
+                        Giỏ hàng của tôi
+                    </a>
+                    <a href="history.html" class="sidebar-link">
+                        <span class="sidebar-icon">📋</span>
+                        Đơn mua
+                    </a>
+                    <a href="javascript:void(0)" class="sidebar-link" onclick="showToast('Chức năng Đổi mật khẩu đang được cập nhật.')">
+                        <span class="sidebar-icon">🔒</span>
+                        Đổi mật khẩu
+                    </a>
+                    <a href="dang-nhap.html" class="sidebar-link sidebar-logout">
+                        <span class="sidebar-icon">↪</span>
+                        Đăng xuất
+                    </a>
+                </nav>
+            </aside>
+
+            <!-- NỘI DUNG CHÍNH HỒ SƠ -->
+            <section class="profile-content-card">
+                <div class="profile-card-header">
+                    <div class="header-text">
+                        <h2>Hồ sơ của tôi</h2>
+                        <p>Quản lý thông tin hồ sơ để bảo mật tài khoản và giao nhận hàng thuận tiện</p>
+                    </div>
+                    <button type="button" id="btnToggleEdit" class="btn-toggle-edit">
+                        <span class="btn-icon">✏️</span> Sửa hồ sơ
+                    </button>
+                </div>
+
+                <form id="profileForm" class="profile-form view-mode">
+                    <div class="profile-form-body">
+                        <!-- CỘT THÔNG TIN BÊN TRÁI -->
+                        <div class="profile-fields-col">
+                            <div class="form-row">
+                                <label for="profileFullName" class="field-label">Họ và tên <span class="req">*</span></label>
+                                <div class="field-input-box">
+                                    <input type="text" id="profileFullName" value="Đàm Vĩnh Hưng" disabled required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <label for="profileEmail" class="field-label">Email <span class="req">*</span></label>
+                                <div class="field-input-box">
+                                    <input type="email" id="profileEmail" value="damvinhhung@mangahouse.vn" disabled required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <label for="profilePhone" class="field-label">Số điện thoại <span class="req">*</span></label>
+                                <div class="field-input-box">
+                                    <input type="tel" id="profilePhone" value="0987.654.321" disabled required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <label for="profileAddress" class="field-label">Địa chỉ nhận hàng <span class="req">*</span></label>
+                                <div class="field-input-box">
+                                    <textarea id="profileAddress" rows="3" disabled required>Số 12, Ngõ 45, Đường Cầu Giấy, Phường Quan Hoa, Quận Cầu Giấy, Hà Nội</textarea>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <label class="field-label">Giới tính</label>
+                                <div class="field-input-box radio-group">
+                                    <label class="radio-label">
+                                        <input type="radio" name="gender" value="male" checked disabled>
+                                        <span>Nam</span>
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="gender" value="female" disabled>
+                                        <span>Nữ</span>
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="gender" value="other" disabled>
+                                        <span>Khác</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- THANH NÚT BẤM KHI Ở CHẾ ĐỘ SỬA -->
+                            <div class="profile-actions-bar" id="profileActionsBar" style="display: none;">
+                                <button type="submit" id="btnSaveProfile" class="btn-save-profile">Lưu thay đổi</button>
+                                <button type="button" id="btnCancelEdit" class="btn-cancel-edit">Hủy</button>
+                            </div>
+                        </div>
+
+                        <!-- CỘT AVATAR BÊN PHẢI -->
+                        <div class="profile-avatar-col">
+                            <div class="avatar-uploader">
+                                <div class="avatar-preview-wrapper" id="avatarPreviewBox">
+                                    <img src="img/avatar.jpg" alt="Avatar lớn" id="mainAvatarPreview" class="main-avatar user-avatar-sync">
+                                    <div class="avatar-overlay" id="avatarOverlay">
+                                        <span>📷</span>
+                                    </div>
+                                </div>
+
+                                <input type="file" id="avatarFileInput" accept="image/jpeg, image/png, image/webp" style="display: none;">
+                                <button type="button" id="btnChangeAvatar" class="btn-change-avatar" disabled>Chọn ảnh</button>
+
+                                <div class="avatar-specs">
+                                    <p>Dung lượng file tối đa: 2 MB</p>
+                                    <p>Định dạng: .JPEG, .PNG, .WEBP</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- FOOTER CHÂN TRANG ĐỎ -->
+    <footer class="footer" id="footer">
+        <a href="index.html" class="logo">
+            MANGA <span>HOUSE</span>
+        </a>
+        <p>Không gian dành cho những người yêu truyện tranh.</p>
+        <p>© 2026 Manga House</p>
+    </footer>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
