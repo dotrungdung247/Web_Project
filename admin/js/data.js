@@ -41,13 +41,13 @@ const badgeOf = k => `<span class="badge ${STATUS[k][0]}">${STATUS[k][1]}</span>
 // Danh sách đơn hàng (mục Đơn hàng): cust = vị trí trong CUSTOMERS
 const ORDER_LIST = [
   { id: 'DH001', date: '04/11/2026', cust: 0, items: [[1, 2]], status: 'ship', pay: 'Thanh toán khi nhận hàng (COD)', note: 'Giao trong giờ hành chính, gọi trước 15 phút.' },
-  { id: 'DH002', date: '03/11/2026', cust: 1, items: [[2, 1]], status: 'done', pay: 'Chuyển khoản ngân hàng', note: 'Không có ghi chú.' },
-  { id: 'DH003', date: '03/11/2026', cust: 3, items: [[3, 2], [2, 1]], status: 'pending', pay: 'Ví điện tử ZaloPay', note: 'Đóng gói chống sốc giúp shop.' },
+  { id: 'DH002', date: '03/11/2026', cust: 1, items: [[2, 1]], status: 'done', pay: 'Chuyển khoản ngân hàng (VietQR)', note: 'Không có ghi chú.' },
+  { id: 'DH003', date: '03/11/2026', cust: 3, items: [[3, 2], [2, 1]], status: 'pending', pay: 'Ví điện tử (MoMo / ZaloPay)', note: 'Đóng gói chống sốc giúp shop.' },
   { id: 'DH004', date: '02/11/2026', cust: 5, items: [[4, 1], [5, 2]], status: 'done', pay: 'Thanh toán khi nhận hàng (COD)', note: 'Giao buổi chiều sau 14h00.' },
-  { id: 'DH005', date: '01/11/2026', cust: 6, items: [[6, 3]], status: 'pending', pay: 'Chuyển khoản ngân hàng', note: 'Không có ghi chú.' },
-  { id: 'DH006', date: '31/10/2026', cust: 7, items: [[1, 1], [4, 1]], status: 'ship', pay: 'Ví điện tử MoMo', note: 'Gửi bảo vệ nếu không có nhà.' },
+  { id: 'DH005', date: '01/11/2026', cust: 6, items: [[6, 3]], status: 'pending', pay: 'Chuyển khoản ngân hàng (VietQR)', note: 'Không có ghi chú.' },
+  { id: 'DH006', date: '31/10/2026', cust: 7, items: [[1, 1], [4, 1]], status: 'ship', pay: 'Ví điện tử (MoMo / ZaloPay)', note: 'Gửi bảo vệ nếu không có nhà.' },
   { id: 'DH007', date: '29/10/2026', cust: 5, items: [[2, 3]], status: 'ship', pay: 'Thanh toán khi nhận hàng (COD)', note: 'Gọi điện trước khi giao.' },
-  { id: 'DH008', date: '27/10/2026', cust: 8, items: [[5, 1]], status: 'cancel', pay: 'Chuyển khoản ngân hàng', note: 'Khách yêu cầu hủy đơn.' }
+  { id: 'DH008', date: '27/10/2026', cust: 8, items: [[5, 1]], status: 'cancel', pay: 'Chuyển khoản ngân hàng (VietQR)', note: 'Khách yêu cầu hủy đơn.' }
 ];
 
 // Avatar tròn theo chữ cái cuối của tên, mỗi khách một màu

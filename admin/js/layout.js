@@ -34,6 +34,14 @@ function openSettingsModal(event) {
   const m = document.getElementById('modal-settings');
   if (m) m.classList.add('active');
 }
+function logoutAdmin(event) {
+  if (event) {
+    event.preventDefault();
+    event.stopPropagation();
+  }
+  try { sessionStorage.setItem('flash', 'Đã đăng xuất thành công'); } catch (e) {}
+  window.location.href = 'login.html';
+}
 function closeAllCustomModals(event) {
   if (event) event.stopPropagation();
   document.querySelectorAll('.custom-modal-overlay').forEach(function (m) {

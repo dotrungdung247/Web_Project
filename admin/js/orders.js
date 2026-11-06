@@ -24,15 +24,9 @@ $('#order-tabs').addEventListener('click', e => {
   draw();
 });
 
-// Tìm kiếm: nhấn Enter mới ra kết quả, luôn là đơn của Huỳnh Văn F kèm thông tin khách
-$('#topbar-search-input').addEventListener('keydown', e => {
-  if (e.key !== 'Enter') return;
-  searching = !!e.target.value.trim();
-  const box = $('#search-info');
-  box.hidden = !searching;
-  if (searching) {
-    const c = CUSTOMERS[SEARCH_CUST];
-    box.innerHTML = `<h3>Kết quả tìm kiếm: ${c[0]}</h3><div class="profile-detail-list">${detailRow('Email', c[1])}${detailRow('Số điện thoại', c[2])}${detailRow('Địa chỉ', c[3])}${detailRow('Số đơn hàng', ORDER_LIST.filter(o => o.cust === SEARCH_CUST).length + ' đơn')}</div>`;
-  }
-  draw();
-});
+const searchInput = $('#topbar-search-input');
+if (searchInput) {
+  searchInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter') location.reload();
+  });
+}

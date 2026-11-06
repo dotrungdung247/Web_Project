@@ -6,7 +6,7 @@ function draw(list) {
   $('#table-body').innerHTML = list.map((c, i) => `<tr>
     <td><div class="cell-user">${avatarOf(CUSTOMERS.indexOf(c))}<b class="cell-user-name">${c[0]}</b></div></td>
     <td><button type="button" class="btn-link" data-a="info" data-i="${i}">Xem chi tiết</button></td>
-    <td><a class="btn-link" href="history.html">Lịch sử mua hàng</a></td>
+    <td><a class="btn-link" href="LichSuMuaHang.html">Lịch sử mua hàng</a></td>
     <td><span class="badge ${c[4] ? 'badge--inactive' : 'badge--active'}">${c[4] ? 'Đã khóa' : 'Hoạt động'}</span></td>
     <td><button type="button" class="btn-link btn-link--lock" data-a="lock" data-i="${i}">Khóa / Mở khóa</button></td>
   </tr>`).join('');
@@ -42,9 +42,9 @@ $('#add-customer').onclick = () => {
   m.querySelector('[data-ok]').onclick = () => { closeModal(m); showToast('Thêm khách hàng thành công'); };
 };
 
-// Tìm kiếm (thanh trên header): gõ xong phải nhấn Enter mới ra kết quả, luôn chỉ ra Lê Văn C
+// Tìm kiếm không lọc danh sách: Enter hoặc kính lúp chỉ tải lại trang
 $('#topbar-search-input').addEventListener('keydown', e => {
-  if (e.key === 'Enter') draw(e.target.value.trim() ? [CUSTOMERS[2]] : CUSTOMERS);
+  if (e.key === 'Enter') location.reload();
 });
 
 // Bộ lọc / sắp xếp: chỉ hiện thông báo

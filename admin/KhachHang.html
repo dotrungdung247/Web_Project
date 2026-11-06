@@ -66,7 +66,7 @@
       <div class="sidebar-user-wrapper" id="sidebar-user-wrapper">
         <div class="user-popup-menu" id="user-popup-menu">
           <div class="user-popup-header">
-            <img src="img/avatar.svg" alt="Admin" class="user-popup-avatar" />
+            <img src="img/Avatar.png" alt="Admin" class="user-popup-avatar" />
             <div class="user-popup-meta">
               <span class="user-popup-name">Admin</span>
               <span class="user-popup-badge">Quản trị viên</span>
@@ -91,7 +91,7 @@
 
           <div class="user-popup-divider"></div>
 
-          <button class="user-popup-item user-popup-item--logout" type="button" onclick="sessionStorage.setItem('flash','Đã đăng xuất thành công');location.href='login.html'">
+          <button class="user-popup-item user-popup-item--logout" type="button" onclick="logoutAdmin(event)">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
               <polyline points="16 17 21 12 16 7"></polyline>
@@ -102,7 +102,7 @@
         </div>
 
         <div class="sidebar-user" id="sidebar-user-btn" onclick="toggleUserPopup(event)">
-          <img src="img/avatar.svg" alt="Admin" class="sidebar-user-avatar" />
+          <img src="img/Avatar.png" alt="Admin" class="sidebar-user-avatar" />
           <div class="sidebar-user-info">
             <span class="sidebar-user-name">Admin</span>
           </div>
@@ -118,8 +118,8 @@
     <main class="main">
       <header class="topbar">
         <div class="topbar-search">
-          <svg class="topbar-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
-          <input type="text" placeholder="Tìm kiếm khách hàng..." id="topbar-search-input" />
+          <svg class="topbar-search-icon" onclick="location.reload()" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" title="Tìm kiếm"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
+          <input type="text" placeholder="Tìm kiếm khách hàng..." id="topbar-search-input" onkeydown="if(event.key === 'Enter') location.reload()" />
         </div>
       </header>
 
@@ -162,7 +162,15 @@
             </table>
           </div>
           <div class="table-footer">
-            <div class="pagination" data-pager></div>
+            <div class="pagination pagination--decor">
+              <button type="button" class="page-btn">&#8249;</button>
+              <button type="button" class="page-btn page-btn--active">1</button>
+              <button type="button" class="page-btn">2</button>
+              <button type="button" class="page-btn">3</button>
+              <button type="button" class="page-btn">4</button>
+              <button type="button" class="page-btn">5</button>
+              <button type="button" class="page-btn">&#8250;</button>
+            </div>
           </div>
         </section>
       </div>
@@ -177,19 +185,20 @@
       </div>
       <div class="custom-modal-body">
         <div class="profile-info-header">
-          <img src="img/avatar.svg" alt="Admin" class="profile-large-avatar" />
+          <img src="img/Avatar.png" alt="Admin" class="profile-large-avatar" />
           <div>
-            <h4>Nguyễn Văn A</h4>
+            <h4>Admin</h4>
+            <span class="profile-badge">Quản trị viên cấp cao</span>
           </div>
         </div>
         <div class="profile-detail-list">
           <div class="profile-detail-row">
             <span class="detail-label">Email:</span>
-            <span class="detail-value">admin@gmail.com</span>
+            <span class="detail-value">admin@doanweb.vn</span>
           </div>
           <div class="profile-detail-row">
-            <span class="detail-label">Số điện thoại:</span>
-            <span class="detail-value">03636363636</span>
+            <span class="detail-label">Vai trò:</span>
+            <span class="detail-value">Toàn quyền hệ thống</span>
           </div>
           <div class="profile-detail-row">
             <span class="detail-label">Trạng thái:</span>
@@ -207,27 +216,24 @@
   <div class="custom-modal-overlay" id="modal-settings" onclick="closeAllCustomModals(event)">
     <div class="custom-modal-card" onclick="event.stopPropagation()">
       <div class="custom-modal-header">
-        <h3>Cài đặt</h3>
+        <h3>Cài đặt hệ thống</h3>
         <button class="custom-modal-close" onclick="closeAllCustomModals()">&times;</button>
       </div>
       <div class="custom-modal-body">
-        <p class="settings-section-title">Chỉnh sửa thông tin admin</p>
-        <div class="modal-form-group">
-          <label class="modal-label">Họ và tên</label>
-          <input type="text" class="modal-input" value="Nguyễn Văn A" />
+        <div class="settings-group">
+          <label class="settings-label">Ngôn ngữ hiển thị</label>
+          <select class="settings-select">
+            <option>Tiếng Việt (Mặc định)</option>
+            <option>English</option>
+          </select>
         </div>
-        <div class="modal-form-group">
-          <label class="modal-label">Email</label>
-          <input type="text" class="modal-input" value="admin@gmail.com" />
-        </div>
-        <div class="modal-form-group">
-          <label class="modal-label">Số điện thoại</label>
-          <input type="text" class="modal-input" value="03636363636" />
+        <div class="settings-group">
+          <label class="settings-label">Thông báo hệ thống</label>
+          <p style="font-size: 13px; color: #64748b; margin-top: 4px;">Tự động gửi thông báo khi có đơn hàng hoặc sản phẩm mới</p>
         </div>
       </div>
       <div class="custom-modal-footer">
-        <button type="button" class="custom-modal-btn custom-modal-btn--cancel" onclick="closeAllCustomModals()">Hủy</button>
-        <button type="button" class="custom-modal-btn" onclick="saveAdminInfo()">Lưu</button>
+        <button class="custom-modal-btn" onclick="closeAllCustomModals()">Lưu & Đóng</button>
       </div>
     </div>
   </div>

@@ -9,3 +9,4 @@ document.getElementById('table-body').innerHTML = ORDERS.map(o => {
   }).join('');
   return `<tr><td><b>#${o.id}</b></td><td>${o.date}</td><td>${items}</td><td><b>${formatVND(orderTotal(o))}</b></td><td>${badgeOf(o.status)}</td></tr>`;
 }).join('');
+

@@ -61,32 +61,30 @@
     });
   });
 
-  // 3) Phân trang: bấm trang nào cũng giữ nguyên kết quả như trang 1
-  document.querySelectorAll('[data-pager]').forEach(function (el) {
-    var pg = 1;
-    function draw() {
-      var h = '<button type="button" class="page-btn" data-p="-1">&#8249;</button>';
-      for (var n = 1; n <= 5; n++) h += '<button type="button" class="page-btn' + (n === pg ? ' page-btn--active' : '') + '" data-p="' + n + '">' + n + '</button>';
-      el.innerHTML = h + '<button type="button" class="page-btn" data-p="+1">&#8250;</button>';
-    }
-    el.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-p]');
-      if (!b) return;
-      var v = b.dataset.p;
-      pg = v === '-1' ? Math.max(1, pg - 1) : v === '+1' ? Math.min(5, pg + 1) : +v;
-      draw();
-    });
-    draw();
-  });
+  window.handleTopbarSearch = function () {
+    window.location.reload();
+  };
 
-  // 4) Trang Sản phẩm: nhấn Enter mới tìm, luôn chỉ ra Doraemon
-  if (document.getElementById('product-list')) {
-    window.handleTopbarSearch = function () {
-      var i = document.getElementById('topbar-search-input');
-      var q = i ? i.value.trim() : '';
-      document.querySelectorAll('#product-list .product-row-item').forEach(function (it) {
-        it.style.display = (!q || it.id === 'product-item-2') ? '' : 'none';
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.pagination--decor').forEach(function (pager) {
+      if (pager.dataset.bound) return;
+      pager.dataset.bound = '1';
+      pager.addEventListener('click', function (e) {
+        var btn = e.target.closest('.page-btn');
+        if (!btn || !pager.contains(btn)) return;
+        var pages = Array.prototype.filter.call(pager.querySelectorAll('.page-btn'), function (b) {
+          return /^\d+$/.test(b.textContent.trim());
+        });
+        if (!pages.length) return;
+        var index = pages.findIndex(function (b) { return b.classList.contains('page-btn--active'); });
+        if (index < 0) index = 0;
+        var label = btn.textContent.trim();
+        if (label === '\u2039') index = Math.max(0, index - 1);
+        else if (label === '\u203A') index = Math.min(pages.length - 1, index + 1);
+        else if (/^\d+$/.test(label)) index = Math.max(0, pages.indexOf(btn));
+        pages.forEach(function (b) { b.classList.remove('page-btn--active'); });
+        pages[index].classList.add('page-btn--active');
       });
-    };
-  }
+    });
+  });
 })();

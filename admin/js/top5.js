@@ -2,34 +2,34 @@
 // Mỗi đơn: [mã đơn, ngày, mã sản phẩm, số lượng, trạng thái, thanh toán]
 const TOP_ORDERS = {
   5: [ // Huỳnh Văn F
-    ['DH121', '04/11/2026', 5, 2, 'ship', 'COD'],
-    ['DH114', '28/10/2026', 4, 3, 'done', 'Chuyển khoản QR'],
-    ['DH109', '21/10/2026', 1, 4, 'done', 'Ví điện tử MoMo'],
-    ['DH103', '12/10/2026', 6, 2, 'done', 'COD'],
-    ['DH098', '03/10/2026', 2, 5, 'done', 'Chuyển khoản QR']
+    ['DH121', '04/11/2026', 5, 2, 'ship', 'Thanh toán khi nhận hàng (COD)'],
+    ['DH114', '28/10/2026', 4, 3, 'done', 'Chuyển khoản ngân hàng (VietQR)'],
+    ['DH109', '21/10/2026', 1, 4, 'done', 'Ví điện tử (MoMo / ZaloPay)'],
+    ['DH103', '12/10/2026', 6, 2, 'done', 'Thanh toán khi nhận hàng (COD)'],
+    ['DH098', '03/10/2026', 2, 5, 'done', 'Chuyển khoản ngân hàng (VietQR)']
   ],
   6: [ // Vũ Văn G
-    ['DH117', '01/11/2026', 6, 3, 'ship', 'COD'],
-    ['DH111', '24/10/2026', 5, 2, 'done', 'Chuyển khoản QR'],
-    ['DH104', '13/10/2026', 1, 4, 'done', 'Ví điện tử MoMo'],
-    ['DH097', '01/10/2026', 2, 2, 'done', 'COD']
+    ['DH117', '01/11/2026', 6, 3, 'ship', 'Thanh toán khi nhận hàng (COD)'],
+    ['DH111', '24/10/2026', 5, 2, 'done', 'Chuyển khoản ngân hàng (VietQR)'],
+    ['DH104', '13/10/2026', 1, 4, 'done', 'Ví điện tử (MoMo / ZaloPay)'],
+    ['DH097', '01/10/2026', 2, 2, 'done', 'Thanh toán khi nhận hàng (COD)']
   ],
   0: [ // Nguyễn Văn A
-    ['DH119', '03/11/2026', 1, 3, 'ship', 'COD'],
-    ['DH112', '25/10/2026', 3, 2, 'done', 'Chuyển khoản QR'],
-    ['DH105', '15/10/2026', 4, 2, 'done', 'COD'],
-    ['DH096', '30/09/2026', 2, 4, 'done', 'Ví điện tử ZaloPay']
+    ['DH119', '03/11/2026', 1, 3, 'ship', 'Thanh toán khi nhận hàng (COD)'],
+    ['DH112', '25/10/2026', 3, 2, 'done', 'Chuyển khoản ngân hàng (VietQR)'],
+    ['DH105', '15/10/2026', 4, 2, 'done', 'Thanh toán khi nhận hàng (COD)'],
+    ['DH096', '30/09/2026', 2, 4, 'done', 'Ví điện tử (MoMo / ZaloPay)']
   ],
   3: [ // Phạm Thị D
-    ['DH116', '03/11/2026', 3, 2, 'pending', 'Ví điện tử ZaloPay'],
-    ['DH110', '22/10/2026', 2, 3, 'done', 'COD'],
-    ['DH102', '10/10/2026', 4, 2, 'done', 'Chuyển khoản QR'],
-    ['DH095', '28/09/2026', 6, 2, 'done', 'COD']
+    ['DH116', '03/11/2026', 3, 2, 'pending', 'Ví điện tử (MoMo / ZaloPay)'],
+    ['DH110', '22/10/2026', 2, 3, 'done', 'Thanh toán khi nhận hàng (COD)'],
+    ['DH102', '10/10/2026', 4, 2, 'done', 'Chuyển khoản ngân hàng (VietQR)'],
+    ['DH095', '28/09/2026', 6, 2, 'done', 'Thanh toán khi nhận hàng (COD)']
   ],
   7: [ // Bùi Thị H
-    ['DH113', '31/10/2026', 4, 2, 'ship', 'Ví điện tử MoMo'],
-    ['DH107', '18/10/2026', 5, 2, 'done', 'COD'],
-    ['DH100', '06/10/2026', 3, 2, 'cancel', 'Chuyển khoản QR']
+    ['DH113', '31/10/2026', 4, 2, 'ship', 'Ví điện tử (MoMo / ZaloPay)'],
+    ['DH107', '18/10/2026', 5, 2, 'done', 'Thanh toán khi nhận hàng (COD)'],
+    ['DH100', '06/10/2026', 3, 2, 'cancel', 'Chuyển khoản ngân hàng (VietQR)']
   ]
 };
 const spendOf = list => list.filter(o => o[4] !== 'cancel').reduce((s, o) => s + PRODUCTS.find(p => p.id === o[2]).price * o[3], 0);

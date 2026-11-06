@@ -38,7 +38,8 @@ function initAccountMenu() {
     const logoutBtn = document.getElementById("logoutButton");
     if (logoutBtn) {
         logoutBtn.addEventListener("click", function () {
-            showToast("Đã đăng xuất tài khoản.");
+            try { sessionStorage.setItem("flash", "Đã đăng xuất thành công"); } catch (e) {}
+            window.location.href = "login.html";
         });
     }
 }
@@ -49,10 +50,7 @@ function initSearchBar() {
     const searchBtn = document.getElementById("searchButton");
 
     function doSearch() {
-        if (!searchInput) return;
-        const q = searchInput.value.trim();
-        if (!q) return;
-        showToast(`Tìm kiếm "${q}"...`);
+        window.location.reload();
     }
 
     if (searchBtn) {

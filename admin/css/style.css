@@ -771,7 +771,7 @@ body {
 .table-footer {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   margin-top: 16px;
   padding-top: 14px;
   border-top: 1px solid #f0f0f5;
@@ -818,6 +818,12 @@ body {
   background: #6C63FF !important;
   border-color: #6C63FF !important;
   color: #fff !important;
+}
+
+.page-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+  pointer-events: none;
 }
 
 .page-ellipsis {
@@ -1103,39 +1109,39 @@ body {
   box-shadow: 0 6px 20px rgba(37, 99, 235, 0.08);
 }
 
-/* Rank 1 Highlight */
+/* Rank 1: Kim Cương */
 .ranking-item--top1 {
-  background: linear-gradient(135deg, #fffdf2 0%, #fffbeb 50%, #fefce8 100%);
-  border-color: #fde68a;
-  box-shadow: 0 2px 12px rgba(245, 158, 11, 0.08);
+  background: linear-gradient(135deg, #f8fbff 0%, #eff6ff 50%, #e0f2fe 100%);
+  border-color: #bfdbfe;
+  box-shadow: 0 2px 12px rgba(37, 99, 235, 0.08);
 }
 
 .ranking-item--top1:hover {
-  background: linear-gradient(135deg, #fef9c3 0%, #fefce8 50%, #ffffff 100%);
-  border-color: #f59e0b;
-  box-shadow: 0 6px 22px rgba(245, 158, 11, 0.18);
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 50%, #ffffff 100%);
+  border-color: #3b82f6;
+  box-shadow: 0 6px 22px rgba(37, 99, 235, 0.16);
 }
 
-/* Rank 2 Highlight */
+/* Rank 2: Vàng */
 .ranking-item--top2 {
+  background: linear-gradient(135deg, #fffdf2 0%, #fffbeb 50%, #fefce8 100%);
+  border-color: #fde68a;
+}
+
+.ranking-item--top2:hover {
+  border-color: #f59e0b;
+  box-shadow: 0 6px 18px rgba(217, 119, 6, 0.14);
+}
+
+/* Rank 3: Bạc */
+.ranking-item--top3 {
   background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
   border-color: #cbd5e1;
 }
 
-.ranking-item--top2:hover {
+.ranking-item--top3:hover {
   border-color: #94a3b8;
   box-shadow: 0 6px 18px rgba(100, 116, 139, 0.12);
-}
-
-/* Rank 3 Highlight */
-.ranking-item--top3 {
-  background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
-  border-color: #fed7aa;
-}
-
-.ranking-item--top3:hover {
-  border-color: #fb923c;
-  box-shadow: 0 6px 18px rgba(234, 88, 12, 0.12);
 }
 
 /* Left Group */
@@ -1161,9 +1167,9 @@ body {
 }
 
 .ranking-badge--1 {
-  background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+  background: linear-gradient(135deg, #60a5fa 0%, #1d4ed8 100%);
   color: #ffffff;
-  box-shadow: 0 3px 10px rgba(217, 119, 6, 0.35);
+  box-shadow: 0 3px 10px rgba(29, 78, 216, 0.35);
 }
 
 .ranking-crown {
@@ -1175,15 +1181,15 @@ body {
 }
 
 .ranking-badge--2 {
-  background: linear-gradient(135deg, #94a3b8 0%, #64748b 100%);
+  background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
   color: #ffffff;
-  box-shadow: 0 3px 8px rgba(100, 116, 139, 0.25);
+  box-shadow: 0 3px 8px rgba(217, 119, 6, 0.3);
 }
 
 .ranking-badge--3 {
-  background: linear-gradient(135deg, #fb923c 0%, #c2410c 100%);
+  background: linear-gradient(135deg, #cbd5e1 0%, #64748b 100%);
   color: #ffffff;
-  box-shadow: 0 3px 8px rgba(194, 65, 12, 0.25);
+  box-shadow: 0 3px 8px rgba(100, 116, 139, 0.25);
 }
 
 .ranking-badge--default {
@@ -1206,9 +1212,37 @@ body {
   display: block;
 }
 
+.ranking-avatar--letter {
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.cust-orders-avatar.ranking-avatar--letter {
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+}
+
 .ranking-item--top1 .ranking-avatar {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.28);
+}
+
+.ranking-item--top2 .ranking-avatar {
   border-color: #f59e0b;
-  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.3);
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.28);
+}
+
+.ranking-item--top3 .ranking-avatar {
+  border-color: #94a3b8;
+  box-shadow: 0 0 0 2px rgba(148, 163, 184, 0.35);
 }
 
 .ranking-online-dot {
@@ -1250,21 +1284,21 @@ body {
 }
 
 .ranking-tag--vip {
-  background: #fef3c7;
-  color: #b45309;
-  border: 1px solid #fde68a;
+  background: #dbeafe;
+  color: #1d4ed8;
+  border: 1px solid #93c5fd;
 }
 
 .ranking-tag--gold {
-  background: #fef9c3;
-  color: #a16207;
-  border: 1px solid #fef08a;
+  background: #fef3c7;
+  color: #b45309;
+  border: 1px solid #fcd34d;
 }
 
 .ranking-tag--silver {
   background: #f1f5f9;
   color: #475569;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #cbd5e1;
 }
 
 .ranking-tag--member {
@@ -1324,15 +1358,15 @@ body {
 }
 
 .ranking-progress-bar--1 {
-  background: linear-gradient(90deg, #f59e0b, #eab308);
+  background: linear-gradient(90deg, #2563eb, #60a5fa);
 }
 
 .ranking-progress-bar--2 {
-  background: linear-gradient(90deg, #3b82f6, #60a5fa);
+  background: linear-gradient(90deg, #d97706, #fbbf24);
 }
 
 .ranking-progress-bar--3 {
-  background: linear-gradient(90deg, #f97316, #fb923c);
+  background: linear-gradient(90deg, #64748b, #cbd5e1);
 }
 
 /* Right Section */
@@ -1378,7 +1412,15 @@ body {
 }
 
 .ranking-item--top1 .ranking-spend-amount {
-  color: #d97706;
+  color: #1d4ed8;
+}
+
+.ranking-item--top2 .ranking-spend-amount {
+  color: #b45309;
+}
+
+.ranking-item--top3 .ranking-spend-amount {
+  color: #475569;
 }
 
 .btn-view-customer-orders {
@@ -1465,6 +1507,10 @@ body {
   border: 2px solid #ffffff;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
 }
+
+.cust-orders-rank-badge.ranking-badge--1 { background: linear-gradient(135deg, #60a5fa 0%, #1d4ed8 100%); }
+.cust-orders-rank-badge.ranking-badge--2 { background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%); }
+.cust-orders-rank-badge.ranking-badge--3 { background: linear-gradient(135deg, #cbd5e1 0%, #64748b 100%); }
 
 .cust-orders-info {
   min-width: 0;
