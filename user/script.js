@@ -516,6 +516,19 @@ if (searchResultsGrid) {
     });
 }
 
+// --- XỬ LÝ RELOAD TRANG CHỦ KHI BẤM THỂ LOẠI, TRUYỆN NỔI BẬT, LIÊN HỆ, KHÁM PHÁ NGAY ---
+const reloadHomeElements = document.querySelectorAll(
+    "#categories-link, #trending-link, #contact-link, .hero-button"
+);
+
+reloadHomeElements.forEach(function (elem) {
+    elem.addEventListener("click", function (event) {
+        event.preventDefault();
+        window.location.href = "index.html";
+        window.location.reload();
+    });
+});
+
 // --- HEADER: MENU TÀI KHOẢN, GIỎ HÀNG, ĐĂNG XUẤT ---
 const accountButton = document.getElementById("accountButton");
 const accountMenu = document.getElementById("accountMenu");
