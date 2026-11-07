@@ -644,13 +644,15 @@
             border-bottom: 1px solid #f2f2f2;
         }
         .modal-info-row {
-            display: flex;
+            display: grid;
+            grid-template-columns: 11.25rem minmax(0, 1fr);
+            column-gap: 8px;
+            align-items: start;
             font-size: 13px;
             margin-bottom: 6px;
-            gap: 8px;
         }
-        .modal-info-label { color: #888; min-width: 140px; flex-shrink: 0; }
-        .modal-info-value { color: #292929; font-weight: 500; }
+        .modal-info-label { color: #888; }
+        .modal-info-value { color: #292929; font-weight: 500; text-align: left; }
 
         .modal-product-row {
             display: flex;

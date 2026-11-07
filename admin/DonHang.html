@@ -117,7 +117,6 @@
     <!-- Main content -->
     <main class="main">
       <header class="topbar">
-        <h1 class="topbar-greeting">Xin chào Admin <span>&#x1F44B;</span>,</h1>
         <div class="topbar-search">
           <svg class="topbar-search-icon" onclick="handleTopbarSearch()" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" title="Tìm kiếm">
             <circle cx="11" cy="11" r="8" />
@@ -129,49 +128,6 @@
 
       <!-- SECTION: ĐƠN HÀNG -->
       <div id="section-orders" class="view-section">
-        <section class="stats-row">
-          <div class="stat-card">
-            <div class="stat-icon stat-icon--green" style="background: #eef2ff;">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 16v1a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v1"></path>
-                <path d="M18 8h4a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-4"></path>
-                <circle cx="8" cy="18" r="2"></circle>
-                <circle cx="18" cy="18" r="2"></circle>
-              </svg>
-            </div>
-            <div class="stat-info">
-              <p class="stat-label">Tổng đơn hàng</p>
-              <p class="stat-value" id="stat-order-count">48</p>
-            </div>
-          </div>
-
-          <div class="stat-card">
-            <div class="stat-icon stat-icon--green" style="background: #fffbeb;">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"></circle>
-                <polyline points="12 6 12 12 16 14"></polyline>
-              </svg>
-            </div>
-            <div class="stat-info">
-              <p class="stat-label">Chờ giao hàng</p>
-              <p class="stat-value" id="stat-pending-count">6</p>
-            </div>
-          </div>
-
-          <div class="stat-card">
-            <div class="stat-icon stat-icon--green" style="background: #ecfdf5;">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                <polyline points="22 4 12 14.01 9 11.01"></polyline>
-              </svg>
-            </div>
-            <div class="stat-info">
-              <p class="stat-label">Doanh thu hoàn tất</p>
-              <p class="stat-value" id="stat-revenue-count">3.450K</p>
-            </div>
-          </div>
-        </section>
-
         <!-- Order List Card -->
         <section class="products-panel">
           <div class="products-panel-header">
@@ -274,7 +230,7 @@
               data-email="ronald@adobe.com"
               data-company="Adobe"
               data-address="88 Trần Hưng Đạo, Phường Cửa Nam, Hoàn Kiếm, Hà Nội"
-              data-book="Dragon Ball - 7 Viên Ngọc Rồng"
+              data-book="Dragon Ball"
               data-cover="img/dragonball.jpg"
               data-qty="2 cuốn"
               data-price="50.000 đ"
@@ -286,7 +242,7 @@
               <div class="product-row-left">
                 <img src="img/dragonball.jpg" alt="Dragon Ball" class="product-thumb" />
                 <div>
-                  <h4 class="product-title">Dragon Ball - 7 Viên Ngọc Rồng</h4>
+                  <h4 class="product-title">Dragon Ball</h4>
                   <span style="font-size: 12px; color: #94a3b8;">Mã đơn: DH003 • Khách: Ronald Richards • 0302 555 0107</span>
                 </div>
               </div>
@@ -467,7 +423,7 @@
             </svg>
             Liên hệ người nhận
           </h5>
-          <div class="profile-detail-list">
+          <div class="profile-detail-list order-detail-sync">
             <div class="profile-detail-row">
               <span class="detail-label">Số điện thoại:</span>
               <span class="detail-value" id="buyer-modal-phone">0225 555 0118</span>
@@ -507,7 +463,7 @@
             </div>
           </div>
 
-          <div class="profile-detail-list" style="margin-top: 14px;">
+          <div class="profile-detail-list order-detail-sync" style="margin-top: 14px;">
             <div class="profile-detail-row">
               <span class="detail-label">Phương thức thanh toán:</span>
               <span class="detail-value" id="buyer-modal-payment">Thanh toán khi nhận hàng (COD)</span>
