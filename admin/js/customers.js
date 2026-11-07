@@ -6,7 +6,7 @@ function draw(list) {
   $('#table-body').innerHTML = list.map((c, i) => `<tr>
     <td><div class="cell-user">${avatarOf(CUSTOMERS.indexOf(c))}<b class="cell-user-name">${c[0]}</b></div></td>
     <td><button type="button" class="btn-link" data-a="info" data-i="${i}">Xem chi tiết</button></td>
-    <td><a class="btn-link" href="LichSuMuaHang.html">Lịch sử mua hàng</a></td>
+    <td><a class="btn-link" href="LichSuMuaHang.html?buyer=${CUSTOMERS.indexOf(c)}">Lịch sử mua hàng</a></td>
     <td><span class="badge ${c[4] ? 'badge--inactive' : 'badge--active'}">${c[4] ? 'Đã khóa' : 'Hoạt động'}</span></td>
     <td><button type="button" class="btn-link btn-link--lock" data-a="lock" data-i="${i}">Khóa / Mở khóa</button></td>
   </tr>`).join('');
