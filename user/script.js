@@ -17,7 +17,9 @@ if (loginForm) {
 
     loginForm.addEventListener("submit", function (event) {
         event.preventDefault();
-        alert("Đăng nhập thành công!");
+        try {
+            sessionStorage.setItem("loginSuccess", "1");
+        } catch (e) { }
         window.location.href = "index.html";
     });
 
@@ -149,6 +151,13 @@ function showToast(message) {
         toast.classList.remove("show");
     }, 2500);
 }
+
+try {
+    if (sessionStorage.getItem("loginSuccess") === "1") {
+        sessionStorage.removeItem("loginSuccess");
+        showToast("Đăng nhập thành công!");
+    }
+} catch (e) { }
 
 // Xóa dữ liệu giỏ hàng đã lưu trước đó (nếu có) để số lượng không bị tăng
 try {
