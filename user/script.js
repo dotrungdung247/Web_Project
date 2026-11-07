@@ -1,3 +1,16 @@
+// Tắt tự động cuộn lại vị trí cũ của trình duyệt và đưa về đầu trang
+if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+}
+if (window.location.hash) {
+    history.replaceState(null, null, window.location.pathname);
+}
+window.scrollTo(0, 0);
+
+window.addEventListener("pageshow", function () {
+    window.scrollTo(0, 0);
+});
+
 // ===== DU LIEU HO SO NGUOI DUNG (GLOBAL - dung chung cho tat ca trang) =====
 const defaultProfile = {
     fullName: "Đàm Vĩnh Hưng",
@@ -516,7 +529,7 @@ if (searchResultsGrid) {
     });
 }
 
-// --- XỬ LÝ RELOAD TRANG CHỦ KHI BẤM THỂ LOẠI, TRUYỆN NỔI BẬT, LIÊN HỆ, KHÁM PHÁ NGAY ---
+// --- XỬ LÝ RELOAD VÀ CUỘN VỀ ĐẦU TRANG KHI BẤM THỂ LOẠI, TRUYỆN NỔI BẬT, LIÊN HỆ, KHÁM PHÁ NGAY ---
 const reloadHomeElements = document.querySelectorAll(
     "#categories-link, #trending-link, #contact-link, .hero-button"
 );
@@ -524,6 +537,13 @@ const reloadHomeElements = document.querySelectorAll(
 reloadHomeElements.forEach(function (elem) {
     elem.addEventListener("click", function (event) {
         event.preventDefault();
+        if ('scrollRestoration' in history) {
+            history.scrollRestoration = 'manual';
+        }
+        if (window.location.hash) {
+            history.replaceState(null, null, window.location.pathname);
+        }
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
         window.location.href = "index.html";
         window.location.reload();
     });
