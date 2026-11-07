@@ -98,16 +98,30 @@
         <h3>Tìm kiếm nâng cao</h3>
 
         <div class="filter-row">
-            <div class="filter-item">
+            <div class="filter-item filter-dropdown-item">
                 <label for="filter-category">Thể loại</label>
-                <select id="filter-category">
-                    <option value="">Tất cả thể loại</option>
-                    <option value="Phiêu lưu">Phiêu lưu</option>
-                    <option value="Hài hước">Hài hước</option>
-                    <option value="Hành động">Hành động</option>
-                    <option value="Giả tưởng">Giả tưởng</option>
-                    <option value="Lãng mạn">Lãng mạn</option>
-                </select>
+                <div class="hover-dropdown" id="dropdownCategory">
+                    <div class="hover-dropdown-toggle" tabindex="0">
+                        <span class="hover-dropdown-selected">Tất cả thể loại</span>
+                        <span class="hover-dropdown-arrow">▼</span>
+                    </div>
+                    <ul class="hover-dropdown-menu">
+                        <li class="hover-dropdown-item active" data-value="">Tất cả thể loại</li>
+                        <li class="hover-dropdown-item" data-value="Phiêu lưu">Phiêu lưu</li>
+                        <li class="hover-dropdown-item" data-value="Hài hước">Hài hước</li>
+                        <li class="hover-dropdown-item" data-value="Hành động">Hành động</li>
+                        <li class="hover-dropdown-item" data-value="Giả tưởng">Giả tưởng</li>
+                        <li class="hover-dropdown-item" data-value="Lãng mạn">Lãng mạn</li>
+                    </ul>
+                    <select id="filter-category" style="display: none;">
+                        <option value="">Tất cả thể loại</option>
+                        <option value="Phiêu lưu">Phiêu lưu</option>
+                        <option value="Hài hước">Hài hước</option>
+                        <option value="Hành động">Hành động</option>
+                        <option value="Giả tưởng">Giả tưởng</option>
+                        <option value="Lãng mạn">Lãng mạn</option>
+                    </select>
+                </div>
             </div>
 
             <div class="filter-item">
@@ -131,14 +145,26 @@
                 >
             </div>
 
-            <div class="filter-item">
+            <div class="filter-item filter-dropdown-item">
                 <label for="sort-products">Sắp xếp</label>
-                <select id="sort-products">
-                    <option value="default">Mặc định</option>
-                    <option value="price-asc">Giá thấp đến cao</option>
-                    <option value="price-desc">Giá cao đến thấp</option>
-                    <option value="name-asc">Tên A–Z</option>
-                </select>
+                <div class="hover-dropdown" id="dropdownSort">
+                    <div class="hover-dropdown-toggle" tabindex="0">
+                        <span class="hover-dropdown-selected">Mặc định</span>
+                        <span class="hover-dropdown-arrow">▼</span>
+                    </div>
+                    <ul class="hover-dropdown-menu">
+                        <li class="hover-dropdown-item active" data-value="default">Mặc định</li>
+                        <li class="hover-dropdown-item" data-value="price-asc">Giá thấp đến cao</li>
+                        <li class="hover-dropdown-item" data-value="price-desc">Giá cao đến thấp</li>
+                        <li class="hover-dropdown-item" data-value="name-asc">Tên A–Z</li>
+                    </ul>
+                    <select id="sort-products" style="display: none;">
+                        <option value="default">Mặc định</option>
+                        <option value="price-asc">Giá thấp đến cao</option>
+                        <option value="price-desc">Giá cao đến thấp</option>
+                        <option value="name-asc">Tên A–Z</option>
+                    </select>
+                </div>
             </div>
 
             <button type="button" id="reset-filters">

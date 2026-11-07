@@ -755,6 +755,130 @@ body:has(.header) {
     border-color: #c62828;
 }
 
+/* ===== HOVER DROPDOWN (THỂ LOẠI & SẮP XẾP) ===== */
+.filter-dropdown-item {
+    position: relative;
+}
+
+.hover-dropdown {
+    position: relative;
+    width: 100%;
+}
+
+.hover-dropdown-toggle {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    height: 42px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: #fff;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    user-select: none;
+    transition: border-color 0.2s, outline 0.2s, box-shadow 0.2s;
+}
+
+.filter-dropdown-item:hover .hover-dropdown-toggle,
+.hover-dropdown:hover .hover-dropdown-toggle,
+.hover-dropdown-toggle:focus {
+    border-color: #c62828;
+    outline: 2px solid #ef9a9a;
+}
+
+.hover-dropdown-selected {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #333;
+}
+
+.hover-dropdown-arrow {
+    font-size: 10px;
+    color: #777;
+    transition: transform 0.25s ease;
+    flex-shrink: 0;
+}
+
+.filter-dropdown-item:hover .hover-dropdown-arrow,
+.hover-dropdown:hover .hover-dropdown-arrow {
+    transform: rotate(180deg);
+    color: #c62828;
+}
+
+/* Menu xổ xuống tự động khi hover chuột */
+.hover-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    margin: 0;
+    padding: 6px 0;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+    list-style: none;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+    pointer-events: none;
+}
+
+/* Cầu nối vô hình chống flicker khi rê chuột giữa toggle và menu */
+.hover-dropdown-menu::before {
+    content: "";
+    position: absolute;
+    top: -8px;
+    left: 0;
+    right: 0;
+    height: 8px;
+}
+
+.filter-dropdown-item:hover .hover-dropdown-menu,
+.hover-dropdown:hover .hover-dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+/* Khi đã click chọn 1 mục và chưa rê chuột ra ngoài */
+.hover-dropdown.is-closed .hover-dropdown-menu {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transform: translateY(-8px) !important;
+    pointer-events: none !important;
+}
+
+.hover-dropdown-item {
+    padding: 9px 14px;
+    font-size: 14px;
+    color: #333;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+    white-space: nowrap;
+}
+
+.hover-dropdown-item:hover {
+    background-color: #fff1f1;
+    color: #c62828;
+}
+
+.hover-dropdown-item.active {
+    background-color: #ffebee;
+    color: #c62828;
+    font-weight: 600;
+}
+
 #reset-filters {
     padding: 11px 15px;
     border: none;
