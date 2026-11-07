@@ -1068,18 +1068,18 @@ const TOP_CUSTOMERS_DATA = {
     totalSpend: '1.450.000 đ',
     frequency: '100%',
     orders: [
-      { id: 'DH-TEO012', date: 'Hôm nay, 14:20', book: 'One Piece (Tập 1: Romance Dawn)', cover: 'img/onepiece.jpg', qty: '3 cuốn', price: '90.000 đ', status: 'Đang giao', statusClass: 'badge--shipping', payment: 'Thanh toán khi nhận hàng (COD)' },
-      { id: 'DH-TEO011', date: 'Hôm qua, 09:15', book: 'Thám Tử Lừng Danh Conan (Tập 1)', cover: 'img/conan.jpg', qty: '2 cuốn', price: '64.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Chuyển khoản ngân hàng (VietQR)' },
-      { id: 'DH-TEO010', date: '28/10/2024', book: 'Dragon Ball - 7 Viên Ngọc Rồng (Tập 1)', cover: 'img/dragonball.jpg', qty: '4 cuốn', price: '112.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Ví điện tử (MoMo / ZaloPay)' },
-      { id: 'DH-TEO009', date: '26/10/2024', book: 'Thanh Gươm Diệt Quỷ (Tập 1)', cover: 'img/demonslayer.jpg', qty: '3 cuốn', price: '105.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Thanh toán khi nhận hàng (COD)' },
-      { id: 'DH-TEO008', date: '24/10/2024', book: 'Kaguya-sama: Love Is War (Tập 1)', cover: 'img/loveiswar.jpg', qty: '2 cuốn', price: '70.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Thanh toán khi nhận hàng (COD)' },
-      { id: 'DH-TEO007', date: '22/10/2024', book: 'Doraemon (Tập 1)', cover: 'img/doraemon.jpg', qty: '5 cuốn', price: '100.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Chuyển khoản ngân hàng (VietQR)' },
-      { id: 'DH-TEO006', date: '20/10/2024', book: 'One Piece (Tập 1: Romance Dawn)', cover: 'img/onepiece.jpg', qty: '4 cuốn', price: '120.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Thanh toán khi nhận hàng (COD)' },
-      { id: 'DH-TEO005', date: '18/10/2024', book: 'Dragon Ball - 7 Viên Ngọc Rồng (Tập 1)', cover: 'img/dragonball.jpg', qty: '5 cuốn', price: '140.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Ví điện tử (MoMo / ZaloPay)' },
-      { id: 'DH-TEO004', date: '15/10/2024', book: 'Thám Tử Lừng Danh Conan (Tập 1)', cover: 'img/conan.jpg', qty: '4 cuốn', price: '128.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Thanh toán khi nhận hàng (COD)' },
-      { id: 'DH-TEO003', date: '12/10/2024', book: 'Thanh Gươm Diệt Quỷ (Tập 1)', cover: 'img/demonslayer.jpg', qty: '5 cuốn', price: '175.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Chuyển khoản ngân hàng (VietQR)' },
-      { id: 'DH-TEO002', date: '08/10/2024', book: 'Kaguya-sama: Love Is War (Tập 1)', cover: 'img/loveiswar.jpg', qty: '5 cuốn', price: '175.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Thanh toán khi nhận hàng (COD)' },
-      { id: 'DH-TEO001', date: '02/10/2024', book: 'Doraemon (Tập 1)', cover: 'img/doraemon.jpg', qty: '8 cuốn', price: '160.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Chuyển khoản ngân hàng (VietQR)' }
+      { id: 'DH-TEO012', date: 'Hôm nay, 14:20', book: 'One Piece', cover: 'img/onepiece.jpg', qty: '3 cuốn', price: '90.000 đ', status: 'Đang giao', statusClass: 'badge--shipping', payment: 'Thanh toán khi nhận hàng (COD)' },
+      { id: 'DH-TEO011', date: 'Hôm qua, 09:15', book: 'Thám Tử Lừng Danh Conan', cover: 'img/conan.jpg', qty: '2 cuốn', price: '64.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Chuyển khoản ngân hàng (VietQR)' },
+      { id: 'DH-TEO010', date: '28/10/2024', book: 'Dragon Ball', cover: 'img/dragonball.jpg', qty: '4 cuốn', price: '112.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Ví điện tử (MoMo / ZaloPay)' },
+      { id: 'DH-TEO009', date: '26/10/2024', book: 'Thanh Gươm Diệt Quỷ', cover: 'img/demonslayer.jpg', qty: '3 cuốn', price: '105.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Thanh toán khi nhận hàng (COD)' },
+      { id: 'DH-TEO008', date: '24/10/2024', book: 'Kaguya-sama: Love Is War', cover: 'img/loveiswar.jpg', qty: '2 cuốn', price: '70.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Thanh toán khi nhận hàng (COD)' },
+      { id: 'DH-TEO007', date: '22/10/2024', book: 'Doraemon', cover: 'img/doraemon.jpg', qty: '5 cuốn', price: '100.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Chuyển khoản ngân hàng (VietQR)' },
+      { id: 'DH-TEO006', date: '20/10/2024', book: 'One Piece', cover: 'img/onepiece.jpg', qty: '4 cuốn', price: '120.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Thanh toán khi nhận hàng (COD)' },
+      { id: 'DH-TEO005', date: '18/10/2024', book: 'Dragon Ball', cover: 'img/dragonball.jpg', qty: '5 cuốn', price: '140.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Ví điện tử (MoMo / ZaloPay)' },
+      { id: 'DH-TEO004', date: '15/10/2024', book: 'Thám Tử Lừng Danh Conan', cover: 'img/conan.jpg', qty: '4 cuốn', price: '128.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Thanh toán khi nhận hàng (COD)' },
+      { id: 'DH-TEO003', date: '12/10/2024', book: 'Thanh Gươm Diệt Quỷ', cover: 'img/demonslayer.jpg', qty: '5 cuốn', price: '175.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Chuyển khoản ngân hàng (VietQR)' },
+      { id: 'DH-TEO002', date: '08/10/2024', book: 'Kaguya-sama: Love Is War', cover: 'img/loveiswar.jpg', qty: '5 cuốn', price: '175.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Thanh toán khi nhận hàng (COD)' },
+      { id: 'DH-TEO001', date: '02/10/2024', book: 'Doraemon', cover: 'img/doraemon.jpg', qty: '8 cuốn', price: '160.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Chuyển khoản ngân hàng (VietQR)' }
     ]
   },
   lan: {
@@ -1098,14 +1098,14 @@ const TOP_CUSTOMERS_DATA = {
     totalSpend: '920.000 đ',
     frequency: '67%',
     orders: [
-      { id: 'DH-LAN008', date: 'Hôm nay, 11:05', book: 'Doraemon (Tập 1)', cover: 'img/doraemon.jpg', qty: '3 cuốn', price: '60.000 đ', status: 'Đang giao', statusClass: 'badge--shipping', payment: 'Chuyển khoản ngân hàng (VietQR)' },
-      { id: 'DH-LAN007', date: '29/10/2024', book: 'Kaguya-sama: Love Is War (Tập 1)', cover: 'img/loveiswar.jpg', qty: '4 cuốn', price: '140.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Ví điện tử (MoMo / ZaloPay)' },
-      { id: 'DH-LAN006', date: '27/10/2024', book: 'One Piece (Tập 1: Romance Dawn)', cover: 'img/onepiece.jpg', qty: '2 cuốn', price: '60.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Thanh toán khi nhận hàng (COD)' },
-      { id: 'DH-LAN005', date: '25/10/2024', book: 'Thanh Gươm Diệt Quỷ (Tập 1)', cover: 'img/demonslayer.jpg', qty: '3 cuốn', price: '105.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Thanh toán khi nhận hàng (COD)' },
-      { id: 'DH-LAN004', date: '22/10/2024', book: 'Thám Tử Lừng Danh Conan (Tập 1)', cover: 'img/conan.jpg', qty: '3 cuốn', price: '96.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Chuyển khoản ngân hàng (VietQR)' },
-      { id: 'DH-LAN003', date: '18/10/2024', book: 'Dragon Ball - 7 Viên Ngọc Rồng (Tập 1)', cover: 'img/dragonball.jpg', qty: '5 cuốn', price: '140.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Thanh toán khi nhận hàng (COD)' },
-      { id: 'DH-LAN002', date: '12/10/2024', book: 'Doraemon (Tập 1)', cover: 'img/doraemon.jpg', qty: '7 cuốn', price: '140.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Chuyển khoản ngân hàng (VietQR)' },
-      { id: 'DH-LAN001', date: '05/10/2024', book: 'One Piece (Tập 1: Romance Dawn)', cover: 'img/onepiece.jpg', qty: '6 cuốn', price: '180.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Ví điện tử (MoMo / ZaloPay)' }
+      { id: 'DH-LAN008', date: 'Hôm nay, 11:05', book: 'Doraemon', cover: 'img/doraemon.jpg', qty: '3 cuốn', price: '60.000 đ', status: 'Đang giao', statusClass: 'badge--shipping', payment: 'Chuyển khoản ngân hàng (VietQR)' },
+      { id: 'DH-LAN007', date: '29/10/2024', book: 'Kaguya-sama: Love Is War', cover: 'img/loveiswar.jpg', qty: '4 cuốn', price: '140.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Ví điện tử (MoMo / ZaloPay)' },
+      { id: 'DH-LAN006', date: '27/10/2024', book: 'One Piece', cover: 'img/onepiece.jpg', qty: '2 cuốn', price: '60.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Thanh toán khi nhận hàng (COD)' },
+      { id: 'DH-LAN005', date: '25/10/2024', book: 'Thanh Gươm Diệt Quỷ', cover: 'img/demonslayer.jpg', qty: '3 cuốn', price: '105.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Thanh toán khi nhận hàng (COD)' },
+      { id: 'DH-LAN004', date: '22/10/2024', book: 'Thám Tử Lừng Danh Conan', cover: 'img/conan.jpg', qty: '3 cuốn', price: '96.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Chuyển khoản ngân hàng (VietQR)' },
+      { id: 'DH-LAN003', date: '18/10/2024', book: 'Dragon Ball', cover: 'img/dragonball.jpg', qty: '5 cuốn', price: '140.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Thanh toán khi nhận hàng (COD)' },
+      { id: 'DH-LAN002', date: '12/10/2024', book: 'Doraemon', cover: 'img/doraemon.jpg', qty: '7 cuốn', price: '140.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Chuyển khoản ngân hàng (VietQR)' },
+      { id: 'DH-LAN001', date: '05/10/2024', book: 'One Piece', cover: 'img/onepiece.jpg', qty: '6 cuốn', price: '180.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Ví điện tử (MoMo / ZaloPay)' }
     ]
   },
   nam: {
@@ -1124,11 +1124,11 @@ const TOP_CUSTOMERS_DATA = {
     totalSpend: '560.000 đ',
     frequency: '42%',
     orders: [
-      { id: 'DH-NAM005', date: 'Hôm qua, 16:45', book: 'Dragon Ball - 7 Viên Ngọc Rồng (Tập 1)', cover: 'img/dragonball.jpg', qty: '5 cuốn', price: '140.000 đ', status: 'Đang giao', statusClass: 'badge--shipping', payment: 'Chuyển khoản ngân hàng (VietQR)' },
-      { id: 'DH-NAM004', date: '28/10/2024', book: 'One Piece (Tập 1: Romance Dawn)', cover: 'img/onepiece.jpg', qty: '4 cuốn', price: '120.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Thanh toán khi nhận hàng (COD)' },
-      { id: 'DH-NAM003', date: '24/10/2024', book: 'Doraemon (Tập 1)', cover: 'img/doraemon.jpg', qty: '3 cuốn', price: '60.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Thanh toán khi nhận hàng (COD)' },
-      { id: 'DH-NAM002', date: '19/10/2024', book: 'Thanh Gươm Diệt Quỷ (Tập 1)', cover: 'img/demonslayer.jpg', qty: '2 cuốn', price: '70.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Ví điện tử (MoMo / ZaloPay)' },
-      { id: 'DH-NAM001', date: '11/10/2024', book: 'Thám Tử Lừng Danh Conan (Tập 1)', cover: 'img/conan.jpg', qty: '5 cuốn', price: '160.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Chuyển khoản ngân hàng (VietQR)' }
+      { id: 'DH-NAM005', date: 'Hôm qua, 16:45', book: 'Dragon Ball', cover: 'img/dragonball.jpg', qty: '5 cuốn', price: '140.000 đ', status: 'Đang giao', statusClass: 'badge--shipping', payment: 'Chuyển khoản ngân hàng (VietQR)' },
+      { id: 'DH-NAM004', date: '28/10/2024', book: 'One Piece', cover: 'img/onepiece.jpg', qty: '4 cuốn', price: '120.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Thanh toán khi nhận hàng (COD)' },
+      { id: 'DH-NAM003', date: '24/10/2024', book: 'Doraemon', cover: 'img/doraemon.jpg', qty: '3 cuốn', price: '60.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Thanh toán khi nhận hàng (COD)' },
+      { id: 'DH-NAM002', date: '19/10/2024', book: 'Thanh Gươm Diệt Quỷ', cover: 'img/demonslayer.jpg', qty: '2 cuốn', price: '70.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Ví điện tử (MoMo / ZaloPay)' },
+      { id: 'DH-NAM001', date: '11/10/2024', book: 'Thám Tử Lừng Danh Conan', cover: 'img/conan.jpg', qty: '5 cuốn', price: '160.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Chuyển khoản ngân hàng (VietQR)' }
     ]
   },
   hoa: {
@@ -1147,9 +1147,9 @@ const TOP_CUSTOMERS_DATA = {
     totalSpend: '340.000 đ',
     frequency: '25%',
     orders: [
-      { id: 'DH-HOA003', date: 'Hôm nay, 08:30', book: 'Kaguya-sama: Love Is War (Tập 1)', cover: 'img/loveiswar.jpg', qty: '3 cuốn', price: '105.000 đ', status: 'Đang giao', statusClass: 'badge--shipping', payment: 'Chuyển khoản ngân hàng (VietQR)' },
-      { id: 'DH-HOA002', date: '26/10/2024', book: 'Doraemon (Tập 1)', cover: 'img/doraemon.jpg', qty: '4 cuốn', price: '80.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Thanh toán khi nhận hàng (COD)' },
-      { id: 'DH-HOA001', date: '17/10/2024', book: 'One Piece (Tập 1: Romance Dawn)', cover: 'img/onepiece.jpg', qty: '5 cuốn', price: '155.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Ví điện tử (MoMo / ZaloPay)' }
+      { id: 'DH-HOA003', date: 'Hôm nay, 08:30', book: 'Kaguya-sama: Love Is War', cover: 'img/loveiswar.jpg', qty: '3 cuốn', price: '105.000 đ', status: 'Đang giao', statusClass: 'badge--shipping', payment: 'Chuyển khoản ngân hàng (VietQR)' },
+      { id: 'DH-HOA002', date: '26/10/2024', book: 'Doraemon', cover: 'img/doraemon.jpg', qty: '4 cuốn', price: '80.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Thanh toán khi nhận hàng (COD)' },
+      { id: 'DH-HOA001', date: '17/10/2024', book: 'One Piece', cover: 'img/onepiece.jpg', qty: '5 cuốn', price: '155.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Ví điện tử (MoMo / ZaloPay)' }
     ]
   },
   tuan: {
@@ -1168,8 +1168,8 @@ const TOP_CUSTOMERS_DATA = {
     totalSpend: '190.000 đ',
     frequency: '17%',
     orders: [
-      { id: 'DH-TUAN002', date: 'Hôm qua, 15:10', book: 'Thám Tử Lừng Danh Conan (Tập 1)', cover: 'img/conan.jpg', qty: '3 cuốn', price: '96.000 đ', status: 'Đang giao', statusClass: 'badge--shipping', payment: 'Thanh toán khi nhận hàng (COD)' },
-      { id: 'DH-TUAN001', date: '23/10/2024', book: 'Dragon Ball - 7 Viên Ngọc Rồng (Tập 1)', cover: 'img/dragonball.jpg', qty: '3 cuốn', price: '84.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Chuyển khoản ngân hàng (VietQR)' }
+      { id: 'DH-TUAN002', date: 'Hôm qua, 15:10', book: 'Thám Tử Lừng Danh Conan', cover: 'img/conan.jpg', qty: '3 cuốn', price: '96.000 đ', status: 'Đang giao', statusClass: 'badge--shipping', payment: 'Thanh toán khi nhận hàng (COD)' },
+      { id: 'DH-TUAN001', date: '23/10/2024', book: 'Dragon Ball', cover: 'img/dragonball.jpg', qty: '3 cuốn', price: '84.000 đ', status: 'Đã giao', statusClass: 'badge--active', payment: 'Chuyển khoản ngân hàng (VietQR)' }
     ]
   }
 };
