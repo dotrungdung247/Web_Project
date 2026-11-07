@@ -669,17 +669,7 @@ if (cartTableWrapper) {
             // Đóng modal
             closeCheckout();
 
-            // Xóa các sản phẩm đã mua (các dòng đã chọn)
-            const checkedRows = Array.from(cartItemsList.querySelectorAll(".cart-item-row")).filter(function (row) {
-                const cb = row.querySelector(".item-checkbox");
-                return cb && cb.checked;
-            });
-            checkedRows.forEach(function (row) {
-                row.remove();
-            });
-
-            // Cập nhật lại tổng
-            updateCartTotals();
+            // Giữ nguyên các sản phẩm trong giỏ hàng (không xóa sản phẩm)
 
             // Thông báo ngắn góc phải
             showToast("Đặt hàng thành công!");
@@ -687,7 +677,7 @@ if (cartTableWrapper) {
             // Reset form
             checkoutForm.reset();
         });
-}
+    }
 
 updateCartTotals();
 }
