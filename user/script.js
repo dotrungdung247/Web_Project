@@ -219,8 +219,6 @@ if (productGrid) {
     let selectedCategory = "all";
 
     function renderProducts() {
-        const keyword = searchInput.value.trim().toLowerCase();
-
         const minPrice = minPriceInput.value === ""
             ? 0
             : Number(minPriceInput.value.replace(/\./g, ""));
@@ -233,9 +231,6 @@ if (productGrid) {
         const sortType = sortSelect.value;
 
         let filteredProducts = products.filter(function (product) {
-            const matchesName =
-                product.name.toLowerCase().includes(keyword);
-
             const matchesCategoryButton =
                 selectedCategory === "all" ||
                 product.category === selectedCategory;
@@ -247,8 +242,7 @@ if (productGrid) {
             const matchesMinPrice = product.price >= minPrice;
             const matchesMaxPrice = product.price <= maxPrice;
 
-            return matchesName &&
-                matchesCategoryButton &&
+            return matchesCategoryButton &&
                 matchesCategoryFilter &&
                 matchesMinPrice &&
                 matchesMaxPrice;
@@ -310,14 +304,6 @@ if (productGrid) {
 
         emptyMessage.hidden = filteredProducts.length !== 0;
     }
-
-    searchButton.addEventListener("click", renderProducts);
-
-    searchInput.addEventListener("keydown", function (event) {
-        if (event.key === "Enter") {
-            renderProducts();
-        }
-    });
 
     document.querySelectorAll(".category-item").forEach(function (button) {
         button.addEventListener("click", function () {
@@ -461,6 +447,73 @@ if (productGrid) {
         renderProducts();
     });
 
+}
+
+// --- XỬ LÝ TÌM KIẾM TOÀN BỘ WEBSITE (CHUYỂN HƯỚNG TỚI tim-kiem.html) ---
+document.querySelectorAll(".search-box").forEach(function (box) {
+    const input = box.querySelector("input");
+    const button = box.querySelector("button");
+
+    function executeSearch() {
+        const query = input ? input.value.trim() : "";
+        window.location.href = query ? `tim-kiem.html?q=${encodeURIComponent(query)}` : "tim-kiem.html";
+    }
+
+    if (button) {
+        button.addEventListener("click", function (event) {
+            event.preventDefault();
+            executeSearch();
+        });
+    }
+
+    if (input) {
+        input.addEventListener("keydown", function (event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                executeSearch();
+            }
+        });
+    }
+});
+
+// --- TRANG KẾT QUẢ TÌM KIẾM (tim-kiem.html) ---
+const searchKeywordText = document.getElementById("searchKeywordText");
+if (searchKeywordText) {
+    const urlParams = new URLSearchParams(window.location.search);
+    const q = urlParams.get("q");
+    const headerSearchInput = document.querySelector(".header .search-box input");
+
+    if (q && q.trim()) {
+        const queryStr = q.trim();
+        searchKeywordText.innerHTML = `Kết quả tìm kiếm cho: "<strong>${escapeHtml(queryStr)}</strong>" (1 sản phẩm)`;
+        if (headerSearchInput) {
+            headerSearchInput.value = queryStr;
+        }
+    } else {
+        searchKeywordText.innerHTML = `Tất cả kết quả tìm kiếm (<strong>1</strong> sản phẩm)`;
+    }
+}
+
+function escapeHtml(text) {
+    const div = document.createElement("div");
+    div.textContent = text;
+    return div.innerHTML;
+}
+
+const searchResultsGrid = document.getElementById("searchResultsGrid");
+if (searchResultsGrid) {
+    searchResultsGrid.addEventListener("click", function (event) {
+        const button = event.target.closest("button");
+        if (!button) return;
+
+        if (button.dataset.action === "add") {
+            showToast("Đã thêm vào giỏ hàng!");
+        }
+
+        if (button.dataset.action === "detail") {
+            window.location.href = "chi-tiet.html";
+        }
+    });
 }
 
 // --- HEADER: MENU TÀI KHOẢN, GIỎ HÀNG, ĐĂNG XUẤT ---

@@ -2379,3 +2379,57 @@ body:has(.header) {
         padding-left: 0;
     }
 }
+
+/* ===== TRANG KẾT QUẢ TÌM KIẾM (tim-kiem.html) ===== */
+.search-page-container {
+    max-width: 1200px;
+    margin: 30px auto 70px;
+    padding: 0 24px;
+    min-height: 55vh;
+}
+
+.search-header-box {
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.search-page-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 8px;
+}
+
+.search-keyword-text {
+    font-size: 15px;
+    color: #666;
+}
+
+.search-keyword-text strong {
+    color: #c62828;
+    font-weight: 600;
+}
+
+.search-product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+@media (max-width: 900px) {
+    .search-product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+    .search-page-container {
+        padding: 0 16px;
+        margin: 20px auto 40px;
+    }
+
+    .search-product-grid {
+        grid-template-columns: 1fr;
+    }
+}
