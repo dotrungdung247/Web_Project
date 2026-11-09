@@ -10,6 +10,180 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
+  <style>
+/* =====================================================================
+   TRANG ĐƠN HÀNG: bộ lọc + danh sách khách hàng
+   (nạp sau style.css, chỉ dùng cho DonHang.html)
+   ===================================================================== */
+
+/* ---------- Khu vực bên phải tiêu đề: bộ lọc + nút Tạo đơn hàng ---------- */
+.orders-panel-header { align-items: flex-end; }
+
+.order-head-actions {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  flex: 1;
+  min-width: 0;
+}
+
+.order-filters {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.of-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.of-field > span {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #64748b;
+  padding-left: 2px;
+}
+
+.of-field select,
+.of-field input {
+  height: 38px;
+  min-width: 132px;
+  padding: 0 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  color: #1e293b;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.of-field input[type="date"] { min-width: 130px; }
+.of-field select#f-district { min-width: 150px; }
+
+.of-field select:hover,
+.of-field input:hover { border-color: #bfdbfe; }
+
+.of-field select:focus,
+.of-field input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.of-field select:disabled {
+  background: #f8fafc;
+  color: #94a3b8;
+  cursor: not-allowed;
+  border-color: #edf0f7;
+}
+
+.of-apply {
+  height: 38px;
+  padding: 0 18px;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  background: #eff6ff;
+  color: #2563eb;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.of-apply:hover {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
+}
+
+.of-reset {
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  background: #fef2f2;
+  color: #dc2626;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.of-reset:hover { background: #dc2626; border-color: #dc2626; color: #ffffff; }
+.of-reset[hidden] { display: none; }
+
+/* Nút Tạo đơn hàng cao bằng các ô lọc để thẳng hàng */
+.order-head-actions .btn-add-product { height: 38px; padding-top: 0; padding-bottom: 0; }
+
+/* ---------- Danh sách khách hàng ---------- */
+.product-row-left .oc-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  margin-top: 0;
+  border-radius: 50%;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  overflow: visible;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+  border: 2px solid #ffffff;
+}
+
+.order-empty {
+  text-align: center;
+  padding: 44px 16px;
+  color: #94a3b8;
+  font-size: 14px;
+  background: #f8f9fc;
+  border: 1px dashed #dbe3ef;
+  border-radius: 16px;
+}
+
+/* ---------- Pop up đơn hàng của khách ---------- */
+.oc-orders-list { max-height: 420px; }
+
+.oc-line {
+  margin-top: 3px;
+  font-size: 11.5px;
+  color: #94a3b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.oc-line b { color: #64748b; font-weight: 600; }
+
+.oc-cancel-btn { margin-top: 8px; }
+
+/* Màn hình vừa: nút Tạo đơn hàng lên hàng trên, bộ lọc xuống hàng dưới */
+@media (max-width: 1360px) {
+  .order-head-actions .btn-add-product { order: 1; }
+  .order-filters { order: 2; width: 100%; justify-content: flex-end; }
+}
+
+@media (max-width: 1100px) {
+  .order-head-actions,
+  .order-filters { justify-content: flex-start; }
+}
+</style>
 </head>
 
 <body>
@@ -130,250 +304,56 @@
       <div id="section-orders" class="view-section">
         <!-- Order List Card -->
         <section class="products-panel">
-          <div class="products-panel-header">
+          <div class="products-panel-header orders-panel-header">
             <div>
               <h2 class="table-title">Danh sách đơn hàng</h2>
-              <p class="table-subtitle">Quản lý trạng thái & vận chuyển sách</p>
+              <p class="table-subtitle" id="order-summary">Quản lý trạng thái & vận chuyển sách</p>
             </div>
-            <button class="btn-add-product" onclick="openAddOrderModal()">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="12" y1="5" x2="12" y2="19" />
-                <line x1="5" y1="12" x2="19" y2="12" />
-              </svg>
-              Tạo đơn hàng
-            </button>
-          </div>
+            <div class="order-head-actions">
+              <!-- Bộ lọc đơn hàng -->
+              <div class="order-filters" id="order-filters">
+                <button type="button" class="of-reset" id="f-reset" hidden>Xóa lọc</button>
+                <label class="of-field">
+                  <span>Tình trạng</span>
+                  <select id="f-status">
+                    <option value="">Tất cả tình trạng</option>
+                    <option value="pending">Chờ xử lý</option>
+                    <option value="shipping">Đang giao</option>
+                    <option value="completed">Đã giao</option>
+                    <option value="cancelled">Đã hủy</option>
+                  </select>
+                </label>
+                <label class="of-field">
+                  <span>Từ ngày</span>
+                  <input type="date" id="f-from" />
+                </label>
+                <label class="of-field">
+                  <span>Đến ngày</span>
+                  <input type="date" id="f-to" />
+                </label>
+                <label class="of-field">
+                  <span>Thành phố</span>
+                  <select id="f-city"></select>
+                </label>
+                <label class="of-field">
+                  <span>Quận / Huyện</span>
+                  <select id="f-district" disabled></select>
+                </label>
+                <button type="button" class="of-apply" id="f-apply">Lọc</button>
+              </div>
 
-
-          <div class="product-row-list" id="order-list">
-            <!-- Order 1: One Piece -->
-            <div class="product-row-item order-row-item" id="order-item-1" data-status="shipping"
-              data-id="DH001"
-              data-customer="Jane Cooper"
-              data-phone="0225 555 0118"
-              data-email="jane@microsoft.com"
-              data-company="Microsoft"
-              data-address="Phòng 402, Tòa nhà Landmark 72, Phạm Hùng, Nam Từ Liêm, Hà Nội"
-              data-book="One Piece"
-              data-cover="img/onepiece.jpg"
-              data-qty="3 cuốn"
-              data-price="75.000 đ"
-              data-status-text="Đang giao"
-              data-status-class="badge--shipping"
-              data-payment="Thanh toán khi nhận hàng (COD)"
-              data-note="Giao trong giờ hành chính, gọi trước khi đến 15 phút."
-              onclick="showBuyerInfo('order-item-1')">
-              <div class="product-row-left">
-                <img src="img/onepiece.jpg" alt="One Piece" class="product-thumb" />
-                <div>
-                  <h4 class="product-title">One Piece</h4>
-                  <span style="font-size: 12px; color: #94a3b8;">Mã đơn: DH001 • Khách: Jane Cooper • 0225 555 0118</span>
-                </div>
-              </div>
-              <div class="product-row-right">
-                <span class="product-meta-badge">SL: 3</span>
-                <span class="badge badge--shipping">Đang giao</span>
-                <span class="product-price">75.000 đ</span>
-                <button class="btn-delete-product" onclick="event.stopPropagation(); deleteOrder('order-item-1')">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="3 6 5 6 21 6" />
-                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-                  </svg>
-                  Hủy đơn
-                </button>
-              </div>
-            </div>
-
-            <!-- Order 2: Doraemon -->
-            <div class="product-row-item order-row-item" id="order-item-2" data-status="completed"
-              data-id="DH002"
-              data-customer="Floyd Miles"
-              data-phone="0205 555 0100"
-              data-email="floyd@yahoo.com"
-              data-company="Yahoo"
-              data-address="45 Lê Duẩn, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh"
-              data-book="Doraemon"
-              data-cover="img/doraemon.jpg"
-              data-qty="1 cuốn"
-              data-price="20.000 đ"
-              data-status-text="Đã giao"
-              data-status-class="badge--completed"
-              data-payment="Chuyển khoản ngân hàng (VietQR)"
-              data-note="Gửi bảo vệ tòa nhà nếu người nhận không có nhà."
-              onclick="showBuyerInfo('order-item-2')">
-              <div class="product-row-left">
-                <img src="img/doraemon.jpg" alt="Doraemon" class="product-thumb" />
-                <div>
-                  <h4 class="product-title">Doraemon</h4>
-                  <span style="font-size: 12px; color: #94a3b8;">Mã đơn: DH002 • Khách: Floyd Miles • 0205 555 0100</span>
-                </div>
-              </div>
-              <div class="product-row-right">
-                <span class="product-meta-badge">SL: 1</span>
-                <span class="badge badge--completed">Đã giao</span>
-                <span class="product-price">20.000 đ</span>
-                <button class="btn-delete-product" onclick="event.stopPropagation(); deleteOrder('order-item-2')">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="3 6 5 6 21 6" />
-                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-                  </svg>
-                  Hủy đơn
-                </button>
-              </div>
-            </div>
-
-            <!-- Order 3: Dragon Ball -->
-            <div class="product-row-item order-row-item" id="order-item-3" data-status="pending"
-              data-id="DH003"
-              data-customer="Ronald Richards"
-              data-phone="0302 555 0107"
-              data-email="ronald@adobe.com"
-              data-company="Adobe"
-              data-address="88 Trần Hưng Đạo, Phường Cửa Nam, Hoàn Kiếm, Hà Nội"
-              data-book="Dragon Ball"
-              data-cover="img/dragonball.jpg"
-              data-qty="2 cuốn"
-              data-price="50.000 đ"
-              data-status-text="Chờ xử lý"
-              data-status-class="badge--pending"
-              data-payment="Ví điện tử (MoMo / ZaloPay)"
-              data-note="Đóng gói chống sốc kỹ càng giúp shop nhé."
-              onclick="showBuyerInfo('order-item-3')">
-              <div class="product-row-left">
-                <img src="img/dragonball.jpg" alt="Dragon Ball" class="product-thumb" />
-                <div>
-                  <h4 class="product-title">Dragon Ball</h4>
-                  <span style="font-size: 12px; color: #94a3b8;">Mã đơn: DH003 • Khách: Ronald Richards • 0302 555 0107</span>
-                </div>
-              </div>
-              <div class="product-row-right">
-                <span class="product-meta-badge">SL: 2</span>
-                <span class="badge badge--pending">Chờ xử lý</span>
-                <span class="product-price">50.000 đ</span>
-                <button class="btn-delete-product" onclick="event.stopPropagation(); deleteOrder('order-item-3')">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="3 6 5 6 21 6" />
-                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-                  </svg>
-                  Hủy đơn
-                </button>
-              </div>
-            </div>
-
-            <!-- Order 4: Conan -->
-            <div class="product-row-item order-row-item" id="order-item-4" data-status="completed"
-              data-id="DH004"
-              data-customer="Marvin McKinney"
-              data-phone="0252 555 0126"
-              data-email="marvin@tesla.com"
-              data-company="Tesla"
-              data-address="12 Nguyễn Thị Minh Khai, Phường Đa Kao, Quận 1, TP. Hồ Chí Minh"
-              data-book="Thám Tử Lừng Danh Conan"
-              data-cover="img/conan.jpg"
-              data-qty="1 cuốn"
-              data-price="30.000 đ"
-              data-status-text="Đã giao"
-              data-status-class="badge--completed"
-              data-payment="Thanh toán khi nhận hàng (COD)"
-              data-note="Giao buổi chiều sau 14h00."
-              onclick="showBuyerInfo('order-item-4')">
-              <div class="product-row-left">
-                <img src="img/conan.jpg" alt="Conan" class="product-thumb" />
-                <div>
-                  <h4 class="product-title">Thám Tử Lừng Danh Conan</h4>
-                  <span style="font-size: 12px; color: #94a3b8;">Mã đơn: DH004 • Khách: Marvin McKinney • 0252 555 0126</span>
-                </div>
-              </div>
-              <div class="product-row-right">
-                <span class="product-meta-badge">SL: 1</span>
-                <span class="badge badge--completed">Đã giao</span>
-                <span class="product-price">30.000 đ</span>
-                <button class="btn-delete-product" onclick="event.stopPropagation(); deleteOrder('order-item-4')">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="3 6 5 6 21 6" />
-                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-                  </svg>
-                  Hủy đơn
-                </button>
-              </div>
-            </div>
-
-            <!-- Order 5: Demon Slayer -->
-            <div class="product-row-item order-row-item" id="order-item-5" data-status="pending"
-              data-id="DH005"
-              data-customer="Kathryn Murphy"
-              data-phone="0406 555 0120"
-              data-email="kathryn@microsoft.com"
-              data-company="Microsoft"
-              data-address="247 Đường Cầu Giấy, Phường Dịch Vọng, Cầu Giấy, Hà Nội"
-              data-book="Thanh Gươm Diệt Quỷ"
-              data-cover="img/demonslayer.jpg"
-              data-qty="1 cuốn"
-              data-price="35.000 đ"
-              data-status-text="Chờ xử lý"
-              data-status-class="badge--pending"
-              data-payment="Chuyển khoản ngân hàng (VietQR)"
-              data-note="Giao hàng vào thứ Bảy hoặc Chủ Nhật."
-              onclick="showBuyerInfo('order-item-5')">
-              <div class="product-row-left">
-                <img src="img/demonslayer.jpg" alt="Kimetsu no Yaiba" class="product-thumb" />
-                <div>
-                  <h4 class="product-title">Thanh Gươm Diệt Quỷ</h4>
-                  <span style="font-size: 12px; color: #94a3b8;">Mã đơn: DH005 • Khách: Kathryn Murphy • 0406 555 0120</span>
-                </div>
-              </div>
-              <div class="product-row-right">
-                <span class="product-meta-badge">SL: 1</span>
-                <span class="badge badge--pending">Chờ xử lý</span>
-                <span class="product-price">35.000 đ</span>
-                <button class="btn-delete-product" onclick="event.stopPropagation(); deleteOrder('order-item-5')">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="3 6 5 6 21 6" />
-                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-                  </svg>
-                  Hủy đơn
-                </button>
-              </div>
-            </div>
-
-            <!-- Order 6: Kaguya-sama -->
-            <div class="product-row-item order-row-item" id="order-item-6" data-status="completed"
-              data-id="DH006"
-              data-customer="Jerome Bell"
-              data-phone="0629 555 0129"
-              data-email="jerome@google.com"
-              data-company="Google"
-              data-address="Tầng 18, Tòa Bitexco, Bến Nghé, Quận 1, TP. Hồ Chí Minh"
-              data-book="Kaguya-sama: Love Is War"
-              data-cover="img/loveiswar.jpg"
-              data-qty="1 cuốn"
-              data-price="32.000 đ"
-              data-status-text="Đã giao"
-              data-status-class="badge--completed"
-              data-payment="Ví điện tử (MoMo / ZaloPay)"
-              data-note="Giao vào buổi sáng trước 11h."
-              onclick="showBuyerInfo('order-item-6')">
-              <div class="product-row-left">
-                <img src="img/loveiswar.jpg" alt="Kaguya-sama" class="product-thumb" />
-                <div>
-                  <h4 class="product-title">Kaguya-sama: Love Is War</h4>
-                  <span style="font-size: 12px; color: #94a3b8;">Mã đơn: DH006 • Khách: Jerome Bell • 0629 555 0129</span>
-                </div>
-              </div>
-              <div class="product-row-right">
-                <span class="product-meta-badge">SL: 1</span>
-                <span class="badge badge--completed">Đã giao</span>
-                <span class="product-price">32.000 đ</span>
-                <button class="btn-delete-product" onclick="event.stopPropagation(); deleteOrder('order-item-6')">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="3 6 5 6 21 6" />
-                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-                  </svg>
-                  Hủy đơn
-                </button>
-              </div>
+              <button class="btn-add-product" onclick="openAddOrderModal()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+                Tạo đơn hàng
+              </button>
             </div>
           </div>
+
+          <!-- Danh sách khách hàng (script bên dưới tự đổ dữ liệu) -->
+          <div class="product-row-list" id="order-list"></div>
           <div class="table-footer">
             <div class="pagination pagination--decor">
               <button type="button" class="page-btn">&#8249;</button>
@@ -483,6 +463,81 @@
           </svg>
           Liên hệ người mua
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Các đơn hàng của một khách -->
+  <div class="custom-modal-overlay" id="modal-customer-orders" onclick="closeAllCustomModals(event)">
+    <div class="custom-modal-card custom-modal-card--lg customer-orders-modal-card" onclick="event.stopPropagation()">
+      <div class="custom-modal-header">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div class="topkh-header-icon" style="width: 36px; height: 36px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 16v1a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v1"></path>
+              <path d="M18 8h4a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-4"></path>
+              <circle cx="8" cy="18" r="2"></circle>
+              <circle cx="18" cy="18" r="2"></circle>
+            </svg>
+          </div>
+          <div>
+            <h3 style="margin: 0; font-size: 16px; font-weight: 700; color: #1e293b;">Đơn hàng của khách</h3>
+            <span style="font-size: 12px; color: #94a3b8;">Các đơn khách này đã đặt tại Manga House</span>
+          </div>
+        </div>
+        <button class="custom-modal-close" onclick="closeAllCustomModals()">&times;</button>
+      </div>
+
+      <div class="custom-modal-body">
+        <!-- Thông tin khách -->
+        <div class="cust-orders-profile">
+          <div class="cust-orders-profile-left">
+            <div class="cust-orders-avatar-wrap">
+              <span id="oc-avatar" class="cust-orders-avatar ranking-avatar--letter" aria-label="Avatar">JC</span>
+            </div>
+            <div class="cust-orders-info">
+              <div class="cust-orders-name-row">
+                <h4 id="oc-name" class="cust-orders-name">Jane Cooper</h4>
+                <span class="buyer-company-badge" id="oc-company">Microsoft</span>
+              </div>
+              <div class="cust-orders-contact-row">
+                <span id="oc-phone"></span> •
+                <span id="oc-email"></span>
+              </div>
+              <div class="cust-orders-address-row" id="oc-address"></div>
+            </div>
+          </div>
+
+          <div class="cust-orders-stats-grid">
+            <div class="cust-stat-pill">
+              <span class="cust-stat-label">Tổng đơn</span>
+              <strong class="cust-stat-val" id="oc-count"></strong>
+            </div>
+            <div class="cust-stat-pill cust-stat-pill--accent">
+              <span class="cust-stat-label">Tổng tiền</span>
+              <strong class="cust-stat-val" id="oc-spend"></strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Danh sách đơn -->
+        <div class="cust-orders-section-header">
+          <h4 class="cust-orders-section-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            <span>Chi tiết các đơn hàng (<span id="oc-count-label">0</span> đơn)</span>
+          </h4>
+          <span class="cust-orders-hint" id="oc-hint">Sắp xếp theo ngày mới nhất</span>
+        </div>
+
+        <div class="cust-orders-list oc-orders-list" id="oc-list"></div>
+      </div>
+
+      <div class="custom-modal-footer">
+        <button type="button" class="custom-modal-btn" onclick="closeAllCustomModals()">Đóng</button>
       </div>
     </div>
   </div>
@@ -615,6 +670,240 @@
   <div class="toast-container" id="toast-container"></div>
 
   <script src="js/app.js"></script>
+  <script>
+// =====================================================================
+// DỮ LIỆU ĐƠN HÀNG (trang Đơn hàng)
+// Muốn thêm / sửa / xóa đơn hàng hay khách hàng: chỉ cần sửa file này.
+// =====================================================================
+
+// Khách hàng. address/district/city là địa chỉ giao mặc định của khách.
+const ORDER_CUSTOMERS = [
+  { id: 'c1', name: 'Jane Cooper',     phone: '0225 555 0118', email: 'jane@microsoft.com',   company: 'Microsoft', address: 'Phòng 402, Tòa nhà Landmark 72, Phạm Hùng', district: 'Nam Từ Liêm', city: 'Hà Nội' },
+  { id: 'c2', name: 'Floyd Miles',     phone: '0205 555 0100', email: 'floyd@yahoo.com',      company: 'Yahoo',     address: '45 Lê Duẩn, Phường Bến Nghé',               district: 'Quận 1',      city: 'TP. Hồ Chí Minh' },
+  { id: 'c3', name: 'Ronald Richards', phone: '0302 555 0107', email: 'ronald@adobe.com',     company: 'Adobe',     address: '88 Trần Hưng Đạo, Phường Cửa Nam',          district: 'Hoàn Kiếm',   city: 'Hà Nội' },
+  { id: 'c4', name: 'Marvin McKinney', phone: '0252 555 0126', email: 'marvin@tesla.com',     company: 'Tesla',     address: '12 Nguyễn Thị Minh Khai, Phường Đa Kao',    district: 'Quận 1',      city: 'TP. Hồ Chí Minh' },
+  { id: 'c5', name: 'Kathryn Murphy',  phone: '0406 555 0120', email: 'kathryn@microsoft.com', company: 'Microsoft', address: '247 Đường Cầu Giấy, Phường Dịch Vọng',     district: 'Cầu Giấy',    city: 'Hà Nội' },
+  { id: 'c6', name: 'Jerome Bell',     phone: '0629 555 0129', email: 'jerome@google.com',    company: 'Google',    address: 'Tầng 18, Tòa Bitexco, Bến Nghé',            district: 'Quận 1',      city: 'TP. Hồ Chí Minh' },
+  { id: 'c7', name: 'Courtney Henry',  phone: '0511 555 0134', email: 'courtney@gmail.com',   company: 'Khách cá nhân', address: '72 Bạch Đằng, Phường Hải Châu 1',       district: 'Hải Châu',    city: 'Đà Nẵng' }
+];
+
+// Đơn hàng.
+//  - cust  : mã khách (khớp id ở ORDER_CUSTOMERS)
+//  - date  : ngày đặt, dạng năm-tháng-ngày (YYYY-MM-DD)
+//  - status: pending (Chờ xử lý) | shipping (Đang giao) | completed (Đã giao) | cancelled (Đã hủy)
+//  - price : tổng tiền đơn (VNĐ, số nguyên) | qty: số cuốn
+//  - Muốn giao đến nơi khác địa chỉ mặc định của khách: thêm address / district / city vào đơn.
+const ORDER_DATA = [
+  { code: 'DH001', cust: 'c1', date: '2026-11-04', book: 'One Piece',                cover: 'img/onepiece.jpg',    qty: 3, price: 75000, status: 'shipping',  payment: 'Thanh toán khi nhận hàng (COD)', note: 'Giao trong giờ hành chính, gọi trước khi đến 15 phút.' },
+  { code: 'DH002', cust: 'c2', date: '2026-11-03', book: 'Doraemon',                 cover: 'img/doraemon.jpg',    qty: 1, price: 20000, status: 'completed', payment: 'Chuyển khoản ngân hàng (VietQR)', note: 'Gửi bảo vệ tòa nhà nếu người nhận không có nhà.' },
+  { code: 'DH003', cust: 'c3', date: '2026-11-02', book: 'Dragon Ball',              cover: 'img/dragonball.jpg',  qty: 2, price: 50000, status: 'pending',   payment: 'Ví điện tử (MoMo / ZaloPay)',    note: 'Đóng gói chống sốc kỹ càng giúp shop nhé.' },
+  { code: 'DH004', cust: 'c4', date: '2026-11-01', book: 'Thám Tử Lừng Danh Conan',  cover: 'img/conan.jpg',       qty: 1, price: 30000, status: 'completed', payment: 'Thanh toán khi nhận hàng (COD)', note: 'Giao buổi chiều sau 14h00.' },
+  { code: 'DH005', cust: 'c5', date: '2026-10-30', book: 'Thanh Gươm Diệt Quỷ',      cover: 'img/demonslayer.jpg', qty: 1, price: 35000, status: 'pending',   payment: 'Chuyển khoản ngân hàng (VietQR)', note: 'Giao hàng vào thứ Bảy hoặc Chủ Nhật.' },
+  { code: 'DH006', cust: 'c6', date: '2026-10-28', book: 'Kaguya-sama: Love Is War', cover: 'img/loveiswar.jpg',   qty: 1, price: 32000, status: 'completed', payment: 'Ví điện tử (MoMo / ZaloPay)',    note: 'Giao vào buổi sáng trước 11h.' },
+
+  // --- Đơn mẫu thêm để thử bộ lọc và danh sách theo khách ---
+  { code: 'DH007', cust: 'c1', date: '2026-10-20', book: 'Doraemon',                 cover: 'img/doraemon.jpg',    qty: 2, price: 40000, status: 'completed', payment: 'Chuyển khoản ngân hàng (VietQR)', note: 'Quà tặng, không ghi giá lên hóa đơn.', address: '15 Trần Phú, Phường Thạch Thang', district: 'Hải Châu', city: 'Đà Nẵng' },
+  { code: 'DH008', cust: 'c2', date: '2026-10-15', book: 'One Piece',                cover: 'img/onepiece.jpg',    qty: 1, price: 25000, status: 'completed', payment: 'Thanh toán khi nhận hàng (COD)', note: 'Không có ghi chú.' },
+  { code: 'DH009', cust: 'c4', date: '2026-11-05', book: 'Dragon Ball',              cover: 'img/dragonball.jpg',  qty: 3, price: 75000, status: 'shipping',  payment: 'Ví điện tử (MoMo / ZaloPay)',    note: 'Gọi điện trước khi giao.' },
+  { code: 'DH010', cust: 'c3', date: '2026-09-28', book: 'Thanh Gươm Diệt Quỷ',      cover: 'img/demonslayer.jpg', qty: 2, price: 70000, status: 'completed', payment: 'Thanh toán khi nhận hàng (COD)', note: 'Giao giờ hành chính.' },
+  { code: 'DH011', cust: 'c7', date: '2026-10-10', book: 'Kaguya-sama: Love Is War', cover: 'img/loveiswar.jpg',   qty: 1, price: 32000, status: 'cancelled', payment: 'Chuyển khoản ngân hàng (VietQR)', note: 'Khách yêu cầu hủy đơn.' },
+  { code: 'DH012', cust: 'c7', date: '2026-11-06', book: 'Thám Tử Lừng Danh Conan',  cover: 'img/conan.jpg',       qty: 2, price: 60000, status: 'pending',   payment: 'Thanh toán khi nhận hàng (COD)', note: 'Giao buổi tối sau 18h00.' }
+];
+</script>
+  <script>
+// =====================================================================
+// TRANG ĐƠN HÀNG: bộ lọc + danh sách theo khách hàng
+// Cần nạp sau don-hang-data.js và app.js
+//   - Danh sách hiển thị theo KHÁCH HÀNG; bấm vào khách để xem các đơn của khách đó.
+//   - Bộ lọc (tình trạng / khoảng ngày đặt / thành phố - quận huyện) chỉ là hình thức:
+//     bấm "Lọc" không thay đổi danh sách, chỉ hiện thông báo.
+// =====================================================================
+(function () {
+  'use strict';
+
+  const STATUS_INFO = {
+    pending:   { text: 'Chờ xử lý', cls: 'badge--pending' },
+    shipping:  { text: 'Đang giao', cls: 'badge--shipping' },
+    completed: { text: 'Đã giao',   cls: 'badge--completed' },
+    cancelled: { text: 'Đã hủy',    cls: 'badge--inactive' }
+  };
+  const AVATAR_COLORS = ['#2563eb', '#7c3aed', '#db2777', '#ea580c', '#059669', '#0891b2', '#ca8a04'];
+
+  const $ = id => document.getElementById(id);
+  const customerById = {};
+  ORDER_CUSTOMERS.forEach((c, i) => { c.colorIndex = i; customerById[c.id] = c; });
+
+  // ---------- Hàm tiện ích ----------
+  const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  const formatVND = n => n.toLocaleString('vi-VN') + ' đ';
+  const formatDate = iso => iso.split('-').reverse().join('/');
+  const initialsOf = name => {
+    const p = name.trim().split(/\s+/);
+    return (p.length >= 2 ? p[0][0] + p[p.length - 1][0] : name.slice(0, 2)).toUpperCase();
+  };
+  const avatarHTML = (c, cls) => `<span class="${cls}" style="background:${AVATAR_COLORS[c.colorIndex % AVATAR_COLORS.length]}">${esc(initialsOf(c.name))}</span>`;
+
+  // Nơi giao của một đơn: ưu tiên địa chỉ riêng của đơn, không có thì dùng địa chỉ mặc định của khách
+  function shipOf(o) {
+    const c = customerById[o.cust];
+    return {
+      address:  o.address  || c.address,
+      district: o.district || c.district,
+      city:     o.city     || c.city
+    };
+  }
+
+  // Tổng tiền không tính đơn đã hủy
+  const spendOf = list => list.filter(o => o.status !== 'cancelled').reduce((s, o) => s + o.price, 0);
+
+  // ---------- Bộ lọc (chỉ là hình thức: không lọc dữ liệu, chỉ hiện thông báo) ----------
+  const unique = arr => Array.from(new Set(arr));
+
+  function fillCityOptions() {
+    const cities = unique(ORDER_DATA.map(o => shipOf(o).city)).sort((a, b) => a.localeCompare(b, 'vi'));
+    $('f-city').innerHTML = '<option value="">Tất cả thành phố</option>' +
+      cities.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+  }
+
+  // Ô quận / huyện chỉ mở khi đã chọn thành phố, và chỉ liệt kê quận của thành phố đó
+  function fillDistrictOptions() {
+    const sel = $('f-district');
+    const city = $('f-city').value;
+    if (!city) {
+      sel.innerHTML = '<option value="">Chọn thành phố trước</option>';
+      sel.disabled = true;
+      return;
+    }
+    const districts = unique(ORDER_DATA.map(shipOf).filter(s => s.city === city).map(s => s.district))
+      .sort((a, b) => a.localeCompare(b, 'vi', { numeric: true }));
+    sel.innerHTML = '<option value="">Tất cả quận / huyện</option>' +
+      districts.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join('');
+    sel.disabled = false;
+  }
+
+  // Không cho chọn "đến ngày" nhỏ hơn "từ ngày"
+  function syncDateLimits() {
+    $('f-to').min = $('f-from').value || '';
+    $('f-from').max = $('f-to').value || '';
+  }
+
+  // Bấm "Lọc": danh sách giữ nguyên, chỉ báo đã lọc xong
+  function applyFilters() {
+    $('f-reset').hidden = false;
+    showToast('Lọc đơn hàng thành công!!!', 'success');
+  }
+
+  function resetFilters() {
+    ['f-status', 'f-from', 'f-to', 'f-city'].forEach(id => { $(id).value = ''; });
+    fillDistrictOptions();
+    syncDateLimits();
+    $('f-reset').hidden = true;
+    showToast('Đã xóa bộ lọc', 'success');
+  }
+
+  // ---------- Danh sách khách hàng ----------
+  let currentRows = []; // [{ cust, orders }]
+
+  function buildRows() {
+    const byCust = {};
+    ORDER_DATA.forEach(o => { (byCust[o.cust] = byCust[o.cust] || []).push(o); });
+    return Object.keys(byCust).map(id => {
+      const orders = byCust[id].sort((a, b) => b.date.localeCompare(a.date) || b.code.localeCompare(a.code));
+      return { cust: customerById[id], orders };
+    }).sort((a, b) => b.orders[0].date.localeCompare(a.orders[0].date));
+  }
+
+  function render() {
+    currentRows = buildRows();
+    const list = $('order-list');
+    const totalOrders = currentRows.reduce((s, r) => s + r.orders.length, 0);
+
+    $('order-summary').textContent = `${currentRows.length} khách hàng • ${totalOrders} đơn hàng`;
+
+    list.innerHTML = currentRows.map(r => `
+      <div class="product-row-item order-row-item" onclick="openCustomerOrders('${r.cust.id}')">
+        <div class="product-row-left">
+          ${avatarHTML(r.cust, 'oc-avatar')}
+          <div>
+            <h4 class="product-title">${esc(r.cust.name)}</h4>
+            <span>${esc(r.cust.phone)} • ${esc(r.cust.email)}</span>
+          </div>
+        </div>
+        <div class="product-row-right">
+          <span class="product-meta-badge">${r.orders.length} đơn</span>
+          <span class="product-price" title="Tổng tiền các đơn (không tính đơn đã hủy)">${formatVND(spendOf(r.orders))}</span>
+          <button type="button" class="btn-edit-product" onclick="event.stopPropagation(); openCustomerOrders('${r.cust.id}')">Xem đơn hàng</button>
+        </div>
+      </div>`).join('');
+  }
+
+  // ---------- Pop up: các đơn của một khách ----------
+  window.openCustomerOrders = function (custId) {
+    const c = customerById[custId];
+    const row = currentRows.find(r => r.cust.id === custId);
+    if (!c || !row) return;
+
+    const av = $('oc-avatar');
+    av.textContent = initialsOf(c.name);
+    av.style.background = AVATAR_COLORS[c.colorIndex % AVATAR_COLORS.length];
+    $('oc-name').textContent = c.name;
+    $('oc-company').textContent = c.company;
+    $('oc-phone').textContent = c.phone;
+    $('oc-email').textContent = c.email;
+    $('oc-address').textContent = `${c.address}, ${c.district}, ${c.city}`;
+    $('oc-count').textContent = row.orders.length + ' đơn';
+    $('oc-spend').textContent = formatVND(spendOf(row.orders));
+    $('oc-count-label').textContent = row.orders.length;
+    $('oc-hint').textContent = 'Sắp xếp theo ngày mới nhất';
+
+    $('oc-list').innerHTML = row.orders.map(o => {
+      const st = STATUS_INFO[o.status];
+      const ship = shipOf(o);
+      return `
+      <div class="cust-order-card">
+        <img src="${esc(o.cover)}" class="cust-order-thumb" alt="${esc(o.book)}" />
+        <div class="cust-order-main">
+          <div class="cust-order-top-row">
+            <span class="cust-order-id">${esc(o.code)}</span>
+            <span class="cust-order-date">${formatDate(o.date)}</span>
+            <span class="badge ${st.cls}">${st.text}</span>
+          </div>
+          <h4 class="cust-order-book-title">${esc(o.book)}</h4>
+          <div class="cust-order-specs">
+            <span class="product-meta-badge">SL: ${o.qty}</span>
+            <span class="cust-order-pay-method">${esc(o.payment)}</span>
+          </div>
+          <div class="oc-line" title="${esc(ship.address + ', ' + ship.district + ', ' + ship.city)}"><b>Giao tới:</b> ${esc(ship.address)}, ${esc(ship.district)}, ${esc(ship.city)}</div>
+          <div class="oc-line" title="${esc(o.note)}"><b>Ghi chú:</b> ${esc(o.note)}</div>
+        </div>
+        <div class="cust-order-price-wrap">
+          <span class="cust-order-price-label">Tổng tiền</span>
+          <span class="cust-order-price">${formatVND(o.price)}</span>
+          ${o.status === 'cancelled' ? '' : `<button type="button" class="btn-delete-product oc-cancel-btn" onclick="event.stopPropagation(); deleteOrder('${o.code}')">Hủy đơn</button>`}
+        </div>
+      </div>`;
+    }).join('');
+
+    $('oc-list').scrollTop = 0;
+    $('modal-customer-orders').classList.add('active');
+  };
+
+  // ---------- Khởi tạo ----------
+  function init() {
+    fillCityOptions();
+    fillDistrictOptions();
+    $('f-city').addEventListener('change', fillDistrictOptions);
+    $('f-from').addEventListener('change', syncDateLimits);
+    $('f-to').addEventListener('change', syncDateLimits);
+    $('f-apply').addEventListener('click', applyFilters);
+    $('f-reset').addEventListener('click', resetFilters);
+    render();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
 </body>
 
 </html>
