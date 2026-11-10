@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Đăng nhập | Manga House</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <div class="login-container">
@@ -21,24 +23,12 @@
 
             <form id="loginForm">
                 <label for="username">Email hoặc tên đăng nhập</label>
-                <input
-                    type="text"
-                    id="username"
-                    placeholder="Nhập email hoặc tên đăng nhập"
-                >
+                <input type="text" id="username" placeholder="Nhập email hoặc tên đăng nhập">
 
                 <label for="password">Mật khẩu</label>
                 <div class="password-box">
-                    <input
-                        type="password"
-                        id="password"
-                        placeholder="Nhập mật khẩu"
-                    >
-                    <button
-                        type="button"
-                        id="togglePassword"
-                        class="toggle-password"
-                    >Hiện</button>
+                    <input type="password" id="password" placeholder="Nhập mật khẩu">
+                    <button type="button" id="togglePassword" class="toggle-password">Hiện</button>
                 </div>
 
                 <div class="form-extra">
@@ -71,11 +61,7 @@
             </p>
             <form id="forgotPasswordForm">
                 <label for="forgotEmail">Email hoặc tên đăng nhập</label>
-                <input
-                    type="text"
-                    id="forgotEmail"
-                    placeholder="Nhập email hoặc tên đăng nhập..."
-                >
+                <input type="text" id="forgotEmail" placeholder="Nhập email hoặc tên đăng nhập...">
                 <div class="modal-buttons">
                     <button type="button" id="cancelForgotModal" class="btn-cancel">Hủy</button>
                     <button type="submit" class="btn-submit">Gửi yêu cầu</button>
@@ -96,47 +82,28 @@
                 <div class="register-form-row">
                     <div class="register-field">
                         <label for="regFullName">Họ và tên</label>
-                        <input
-                            type="text"
-                            id="regFullName"
-                            placeholder="Nhập họ và tên đầy đủ..."
-                            autocomplete="name"
-                        >
+                        <input type="text" id="regFullName" placeholder="Nhập họ và tên đầy đủ..." autocomplete="name">
                         <span class="field-error" id="errFullName"></span>
                     </div>
                 </div>
 
                 <div class="register-field">
                     <label for="regEmail">Email</label>
-                    <input
-                        type="email"
-                        id="regEmail"
-                        placeholder="Nhập địa chỉ email..."
-                        autocomplete="email"
-                    >
+                    <input type="email" id="regEmail" placeholder="Nhập địa chỉ email..." autocomplete="email">
                     <span class="field-error" id="errEmail"></span>
                 </div>
 
                 <div class="register-field">
                     <label for="regPhone">Số điện thoại</label>
-                    <input
-                        type="tel"
-                        id="regPhone"
-                        placeholder="Ví dụ: 0987654321"
-                        autocomplete="tel"
-                    >
+                    <input type="tel" id="regPhone" placeholder="Ví dụ: 0987654321" autocomplete="tel">
                     <span class="field-error" id="errPhone"></span>
                 </div>
 
                 <div class="register-field">
                     <label for="regPassword">Mật khẩu</label>
                     <div class="password-box reg-password-box">
-                        <input
-                            type="password"
-                            id="regPassword"
-                            placeholder="Tối thiểu 6 ký tự..."
-                            autocomplete="new-password"
-                        >
+                        <input type="password" id="regPassword" placeholder="Tối thiểu 6 ký tự..."
+                            autocomplete="new-password">
                         <button type="button" class="toggle-password" id="toggleRegPassword">Hiện</button>
                     </div>
                     <span class="field-error" id="errPassword"></span>
@@ -145,12 +112,8 @@
                 <div class="register-field">
                     <label for="regPasswordConfirm">Xác nhận mật khẩu</label>
                     <div class="password-box reg-password-box">
-                        <input
-                            type="password"
-                            id="regPasswordConfirm"
-                            placeholder="Nhập lại mật khẩu..."
-                            autocomplete="new-password"
-                        >
+                        <input type="password" id="regPasswordConfirm" placeholder="Nhập lại mật khẩu..."
+                            autocomplete="new-password">
                         <button type="button" class="toggle-password" id="toggleRegPasswordConfirm">Hiện</button>
                     </div>
                     <span class="field-error" id="errPasswordConfirm"></span>
@@ -159,7 +122,9 @@
                 <div class="register-terms">
                     <label class="terms-label">
                         <input type="checkbox" id="regAgreeTerms">
-                        <span>Tôi đồng ý với <a href="javascript:void(0)" class="terms-link">Điều khoản dịch vụ</a> và <a href="javascript:void(0)" class="terms-link">Chính sách bảo mật</a> của Manga House.</span>
+                        <span>Tôi đồng ý với <a href="javascript:void(0)" class="terms-link">Điều khoản dịch vụ</a> và
+                            <a href="javascript:void(0)" class="terms-link">Chính sách bảo mật</a> của Manga
+                            House.</span>
                     </label>
                     <span class="field-error" id="errTerms"></span>
                 </div>
@@ -169,7 +134,8 @@
                     <button type="submit" class="btn-submit">Đăng ký</button>
                 </div>
             </form>
-            <p class="register-login-link">Đã có tài khoản? <a href="javascript:void(0)" id="switchToLogin">Đăng nhập ngay</a></p>
+            <p class="register-login-link">Đã có tài khoản? <a href="javascript:void(0)" id="switchToLogin">Đăng nhập
+                    ngay</a></p>
         </div>
     </div>
 
@@ -177,4 +143,5 @@
 
     <script src="script.js"></script>
 </body>
+
 </html>
