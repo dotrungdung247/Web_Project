@@ -174,6 +174,104 @@
         }
         .history-filter-select:focus { border-color: #c62828; }
 
+        /* Sort dropdown */
+        .history-sort-dropdown {
+            width: 190px;
+            position: relative;
+        }
+        .history-sort-dropdown .hover-dropdown-toggle {
+            height: 38px;
+            padding: 8px 12px;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #333;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            user-select: none;
+            transition: border-color .2s, outline .2s;
+        }
+        .history-sort-dropdown:hover .hover-dropdown-toggle,
+        .history-sort-dropdown.open .hover-dropdown-toggle,
+        .history-sort-dropdown .hover-dropdown-toggle:focus {
+            border-color: #c62828;
+            outline: 2px solid #ef9a9a;
+        }
+        .history-sort-dropdown .hover-dropdown-arrow {
+            font-size: 10px;
+            color: #777;
+            transition: transform 0.25s ease;
+            flex-shrink: 0;
+        }
+        .history-sort-dropdown:hover .hover-dropdown-arrow,
+        .history-sort-dropdown.open .hover-dropdown-arrow {
+            transform: rotate(180deg);
+            color: #c62828;
+        }
+        .history-sort-dropdown .hover-dropdown-menu {
+            position: absolute;
+            top: calc(100% + 4px);
+            right: 0;
+            left: auto;
+            width: 100%;
+            min-width: 190px;
+            margin: 0;
+            padding: 6px 0;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+            list-style: none;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px);
+            transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+            pointer-events: none;
+        }
+        .history-sort-dropdown:hover .hover-dropdown-menu,
+        .history-sort-dropdown.open .hover-dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        .history-sort-dropdown .hover-dropdown-menu::before {
+            content: "";
+            position: absolute;
+            top: -8px;
+            left: 0;
+            right: 0;
+            height: 8px;
+        }
+        .history-sort-dropdown.is-closed .hover-dropdown-menu {
+            opacity: 0 !important;
+            visibility: hidden !important;
+            transform: translateY(-8px) !important;
+            pointer-events: none !important;
+        }
+        .history-sort-dropdown .hover-dropdown-item {
+            padding: 9px 14px;
+            font-size: 13px;
+            color: #333;
+            cursor: pointer;
+            transition: background-color 0.15s ease, color 0.15s ease;
+            white-space: nowrap;
+        }
+        .history-sort-dropdown .hover-dropdown-item:hover {
+            background-color: #fff1f1;
+            color: #c62828;
+        }
+        .history-sort-dropdown .hover-dropdown-item.active {
+            background-color: #ffebee;
+            color: #c62828;
+            font-weight: 600;
+        }
+
         /* ===== ORDER CARDS ===== */
         .order-list {
             display: flex;
@@ -793,12 +891,24 @@
         <!-- FILTER BAR (sort only) -->
         <div class="history-filter-bar">
             <span class="history-filter-label">Sắp xếp theo:</span>
-            <select class="history-filter-select" id="orderSortSelect">
-                <option value="newest">Mới nhất trước</option>
-                <option value="oldest">Cũ nhất trước</option>
-                <option value="highest">Giá trị cao → thấp</option>
-                <option value="lowest">Giá trị thấp → cao</option>
-            </select>
+            <div class="hover-dropdown history-sort-dropdown" id="historySortDropdown">
+                <div class="hover-dropdown-toggle" tabindex="0">
+                    <span class="hover-dropdown-selected" id="historySortSelected">Mới nhất trước</span>
+                    <span class="hover-dropdown-arrow">▼</span>
+                </div>
+                <ul class="hover-dropdown-menu">
+                    <li class="hover-dropdown-item active" data-value="newest">Mới nhất trước</li>
+                    <li class="hover-dropdown-item" data-value="oldest">Cũ nhất trước</li>
+                    <li class="hover-dropdown-item" data-value="highest">Giá trị cao → thấp</li>
+                    <li class="hover-dropdown-item" data-value="lowest">Giá trị thấp → cao</li>
+                </ul>
+                <select class="history-filter-select" id="orderSortSelect" style="display: none;">
+                    <option value="newest">Mới nhất trước</option>
+                    <option value="oldest">Cũ nhất trước</option>
+                    <option value="highest">Giá trị cao → thấp</option>
+                    <option value="lowest">Giá trị thấp → cao</option>
+                </select>
+            </div>
         </div>
 
         <!-- ORDER LIST -->
@@ -985,8 +1095,13 @@ const TIMELINE_LABELS = ['Chờ xác nhận', 'Đang giao', 'Đã giao'];
 const PAYMENT_LABELS  = { COD: '💵 Tiền mặt (COD)', Bank: '🏦 Chuyển khoản (VietQR)', Wallet: '📱 Ví điện tử' };
 
 /* --- State --- */
-let activeStatus = 'all';
+let activeStatus = sessionStorage.getItem('historyActiveTab') || 'all';
 let sortOrder    = 'newest';
+
+// Đặt trạng thái active cho tab tương ứng
+document.querySelectorAll('.order-tab').forEach(t => {
+    t.classList.toggle('active', t.dataset.status === activeStatus);
+});
 
 /* --- Helpers --- */
 function formatPrice(n) {
@@ -1087,10 +1202,8 @@ function renderOrderCard(order) {
 }
 /* --- Filter + sort + render all --- */
 function renderOrders() {
-    let list = ordersData.filter(o => {
-        if (activeStatus !== 'all' && o.status !== activeStatus) return false;
-        return true;
-    });
+    // Không lọc các đơn hàng bên dưới theo trạng thái (giữ nguyên tất cả đơn hàng theo yêu cầu)
+    let list = [...ordersData];
 
     // Sort
     list.sort((a, b) => {
@@ -1117,21 +1230,58 @@ function renderOrders() {
     }
 }
 
-/* --- Tab switching --- */
+/* --- Tab switching: chọn vào thì reload lại trang và không lọc đơn hàng --- */
 document.getElementById('orderTabs').addEventListener('click', e => {
     const btn = e.target.closest('.order-tab');
     if (!btn) return;
-    document.querySelectorAll('.order-tab').forEach(t => t.classList.remove('active'));
-    btn.classList.add('active');
-    activeStatus = btn.dataset.status;
-    renderOrders();
+    sessionStorage.setItem('historyActiveTab', btn.dataset.status);
+    window.location.reload();
 });
 
-/* --- Sort --- */
-document.getElementById('orderSortSelect').addEventListener('change', e => {
-    sortOrder = e.target.value;
-    renderOrders();
-});
+/* --- Dropdown Sắp xếp theo --- */
+const sortDropdown = document.getElementById('historySortDropdown');
+if (sortDropdown) {
+    const selectedText = document.getElementById('historySortSelected');
+    const items = sortDropdown.querySelectorAll('.hover-dropdown-item');
+    const select = document.getElementById('orderSortSelect');
+    const toggle = sortDropdown.querySelector('.hover-dropdown-toggle');
+
+    sortDropdown.addEventListener('mouseleave', function () {
+        sortDropdown.classList.remove('is-closed');
+    });
+
+    if (toggle) {
+        toggle.addEventListener('click', function (e) {
+            e.stopPropagation();
+            sortDropdown.classList.toggle('open');
+            sortDropdown.classList.remove('is-closed');
+        });
+    }
+
+    document.addEventListener('click', function (e) {
+        if (!sortDropdown.contains(e.target)) {
+            sortDropdown.classList.remove('open');
+        }
+    });
+
+    items.forEach(item => {
+        item.addEventListener('click', function (e) {
+            e.stopPropagation();
+            const val = item.dataset.value;
+            selectedText.textContent = item.textContent;
+
+            items.forEach(i => i.classList.remove('active'));
+            item.classList.add('active');
+
+            sortOrder = val;
+            if (select) select.value = val;
+            renderOrders();
+
+            sortDropdown.classList.add('is-closed');
+            sortDropdown.classList.remove('open');
+        });
+    });
+}
 
 // --- DỮ LIỆU CHI TIẾT DUY NHẤT: ĐƠN ĐÃ GIAO (Dùng chung cho tất cả các đơn khi bấm Xem chi tiết) ---
 const deliveredDetailData = {
