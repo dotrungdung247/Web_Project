@@ -332,47 +332,8 @@ if (productGrid) {
     let selectedCategory = "all";
 
     function renderProducts() {
-        const minPrice = minPriceInput.value === ""
-            ? 0
-            : Number(minPriceInput.value.replace(/\./g, ""));
-
-        const maxPrice = maxPriceInput.value === ""
-            ? Infinity
-            : Number(maxPriceInput.value.replace(/\./g, ""));
-
-        const selectedFilterCategory = categoryFilter.value;
-        const sortType = sortSelect.value;
-
-        let filteredProducts = products.filter(function (product) {
-            const matchesCategoryButton =
-                selectedCategory === "all" ||
-                product.category === selectedCategory;
-
-            const matchesCategoryFilter =
-                selectedFilterCategory === "" ||
-                product.category === selectedFilterCategory;
-
-            const matchesMinPrice = product.price >= minPrice;
-            const matchesMaxPrice = product.price <= maxPrice;
-
-            return matchesCategoryButton &&
-                matchesCategoryFilter &&
-                matchesMinPrice &&
-                matchesMaxPrice;
-        });
-
-        // Sắp xếp sản phẩm
-        if (sortType === "price-asc") {
-            filteredProducts.sort((a, b) => a.price - b.price);
-        } else if (sortType === "price-desc") {
-            filteredProducts.sort((a, b) => b.price - a.price);
-        } else if (sortType === "name-asc") {
-            filteredProducts.sort((a, b) =>
-                a.name.localeCompare(b.name, "vi")
-            );
-        }
-
-        productGrid.innerHTML = filteredProducts.map(function (product) {
+        // Giữ nguyên toàn bộ 6 sản phẩm, không lọc hay sắp xếp (chỉ thao tác ấn cho có)
+        productGrid.innerHTML = products.map(function (product) {
             return `
                 <article class="product-card">
                     <a href="chi-tiet.html" class="product-detail-link">
@@ -412,10 +373,13 @@ if (productGrid) {
             `;
         }).join("");
 
-        productTotal.textContent =
-            `${filteredProducts.length} sản phẩm`;
+        if (productTotal) {
+            productTotal.textContent = `${products.length} sản phẩm`;
+        }
 
-        emptyMessage.hidden = filteredProducts.length !== 0;
+        if (emptyMessage) {
+            emptyMessage.hidden = true;
+        }
     }
 
     document.querySelectorAll(".category-item").forEach(function (button) {
