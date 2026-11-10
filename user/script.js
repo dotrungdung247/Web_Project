@@ -752,9 +752,10 @@ if (cartTableWrapper) {
 
             if (target.classList.contains("btn-delete-item")) {
                 const itemName = row.querySelector(".cart-item-name a")?.textContent || "sản phẩm";
-                row.remove();
-                updateCartTotals();
-                showToast(`Đã xóa "${itemName}" khỏi giỏ hàng!`);
+                if (confirm("Bạn có muốn xóa không?")) {
+                    // Giữ nguyên sản phẩm trong giỏ hàng, chỉ hiện thông báo
+                    showToast(`Đã xóa "${itemName}" khỏi giỏ hàng!`);
+                }
             }
         });
 
@@ -805,11 +806,10 @@ if (cartTableWrapper) {
                 alert("Vui lòng chọn ít nhất 1 sản phẩm để xóa!");
                 return;
             }
-            checkedRows.forEach(function (row) {
-                row.remove();
-            });
-            updateCartTotals();
-            showToast("Đã xóa các sản phẩm đã chọn!");
+            if (confirm("Bạn có muốn xóa không?")) {
+                // Giữ nguyên sản phẩm trong giỏ hàng, chỉ hiện thông báo
+                showToast("Đã xóa các sản phẩm đã chọn!");
+            }
         });
     }
 
