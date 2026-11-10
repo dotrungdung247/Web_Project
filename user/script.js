@@ -194,69 +194,11 @@ if (toggleRegPasswordConfirm && regPasswordConfirmInput) {
     });
 }
 
-// Submit form đăng ký (validate + thông báo thành công, không lưu thực)
+// Submit form đăng ký (không validate, để trống cũng thành công)
 if (registerForm) {
     registerForm.addEventListener("submit", function (event) {
         event.preventDefault();
-        clearRegisterErrors();
-
-        const fullName = (document.getElementById("regFullName").value || "").trim();
-        const email = (document.getElementById("regEmail").value || "").trim();
-        const phone = (document.getElementById("regPhone").value || "").trim();
-        const password = (document.getElementById("regPassword").value || "");
-        const passwordConfirm = (document.getElementById("regPasswordConfirm").value || "");
-        const agreeTerms = document.getElementById("regAgreeTerms").checked;
-
-        let hasError = false;
-
-        if (!fullName) {
-            setRegisterError("regFullName", "errFullName", "Vui lòng nhập họ và tên.");
-            hasError = true;
-        }
-
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!email) {
-            setRegisterError("regEmail", "errEmail", "Vui lòng nhập email.");
-            hasError = true;
-        } else if (!emailRegex.test(email)) {
-            setRegisterError("regEmail", "errEmail", "Email không đúng định dạng.");
-            hasError = true;
-        }
-
-        const phoneRegex = /^(0|\+84)[0-9]{8,10}$/;
-        if (!phone) {
-            setRegisterError("regPhone", "errPhone", "Vui lòng nhập số điện thoại.");
-            hasError = true;
-        } else if (!phoneRegex.test(phone.replace(/[\s.]/g, ""))) {
-            setRegisterError("regPhone", "errPhone", "Số điện thoại không hợp lệ (ví dụ: 0987654321).");
-            hasError = true;
-        }
-
-        if (!password) {
-            setRegisterError("regPassword", "errPassword", "Vui lòng nhập mật khẩu.");
-            hasError = true;
-        } else if (password.length < 6) {
-            setRegisterError("regPassword", "errPassword", "Mật khẩu phải có ít nhất 6 ký tự.");
-            hasError = true;
-        }
-
-        if (!passwordConfirm) {
-            setRegisterError("regPasswordConfirm", "errPasswordConfirm", "Vui lòng xác nhận mật khẩu.");
-            hasError = true;
-        } else if (password && passwordConfirm !== password) {
-            setRegisterError("regPasswordConfirm", "errPasswordConfirm", "Mật khẩu xác nhận không khớp.");
-            hasError = true;
-        }
-
-        if (!agreeTerms) {
-            const errTerms = document.getElementById("errTerms");
-            if (errTerms) errTerms.textContent = "Bạn cần đồng ý với Điều khoản dịch vụ.";
-            hasError = true;
-        }
-
-        if (hasError) return;
-
-        // Đăng ký thành công (giả lập, không lưu thực)
+        // Đăng ký thành công (giả lập, không lưu thực, không bắt buộc nhập)
         closeRegisterModal();
         showToast("Đăng ký thành công! Mời bạn đăng nhập.");
     });
