@@ -75,13 +75,101 @@
                     type="text"
                     id="forgotEmail"
                     placeholder="Nhập email hoặc tên đăng nhập..."
-                    required
                 >
                 <div class="modal-buttons">
                     <button type="button" id="cancelForgotModal" class="btn-cancel">Hủy</button>
                     <button type="submit" class="btn-submit">Gửi yêu cầu</button>
                 </div>
             </form>
+        </div>
+    </div>
+
+    <!-- MODAL ĐĂNG KÝ TÀI KHOẢN -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content register-modal-content">
+            <button type="button" class="close-modal" id="closeRegisterModal" aria-label="Đóng">&times;</button>
+            <h2>Đăng ký tài khoản</h2>
+            <p class="modal-description">
+                Tạo tài khoản để trải nghiệm thế giới truyện tranh cùng Manga House.
+            </p>
+            <form id="registerForm" novalidate>
+                <div class="register-form-row">
+                    <div class="register-field">
+                        <label for="regFullName">Họ và tên</label>
+                        <input
+                            type="text"
+                            id="regFullName"
+                            placeholder="Nhập họ và tên đầy đủ..."
+                            autocomplete="name"
+                        >
+                        <span class="field-error" id="errFullName"></span>
+                    </div>
+                </div>
+
+                <div class="register-field">
+                    <label for="regEmail">Email</label>
+                    <input
+                        type="email"
+                        id="regEmail"
+                        placeholder="Nhập địa chỉ email..."
+                        autocomplete="email"
+                    >
+                    <span class="field-error" id="errEmail"></span>
+                </div>
+
+                <div class="register-field">
+                    <label for="regPhone">Số điện thoại</label>
+                    <input
+                        type="tel"
+                        id="regPhone"
+                        placeholder="Ví dụ: 0987654321"
+                        autocomplete="tel"
+                    >
+                    <span class="field-error" id="errPhone"></span>
+                </div>
+
+                <div class="register-field">
+                    <label for="regPassword">Mật khẩu</label>
+                    <div class="password-box reg-password-box">
+                        <input
+                            type="password"
+                            id="regPassword"
+                            placeholder="Tối thiểu 6 ký tự..."
+                            autocomplete="new-password"
+                        >
+                        <button type="button" class="toggle-password" id="toggleRegPassword">Hiện</button>
+                    </div>
+                    <span class="field-error" id="errPassword"></span>
+                </div>
+
+                <div class="register-field">
+                    <label for="regPasswordConfirm">Xác nhận mật khẩu</label>
+                    <div class="password-box reg-password-box">
+                        <input
+                            type="password"
+                            id="regPasswordConfirm"
+                            placeholder="Nhập lại mật khẩu..."
+                            autocomplete="new-password"
+                        >
+                        <button type="button" class="toggle-password" id="toggleRegPasswordConfirm">Hiện</button>
+                    </div>
+                    <span class="field-error" id="errPasswordConfirm"></span>
+                </div>
+
+                <div class="register-terms">
+                    <label class="terms-label">
+                        <input type="checkbox" id="regAgreeTerms">
+                        <span>Tôi đồng ý với <a href="javascript:void(0)" class="terms-link">Điều khoản dịch vụ</a> và <a href="javascript:void(0)" class="terms-link">Chính sách bảo mật</a> của Manga House.</span>
+                    </label>
+                    <span class="field-error" id="errTerms"></span>
+                </div>
+
+                <div class="modal-buttons" style="margin-top: 20px;">
+                    <button type="button" id="cancelRegisterModal" class="btn-cancel">Hủy</button>
+                    <button type="submit" class="btn-submit">Đăng ký</button>
+                </div>
+            </form>
+            <p class="register-login-link">Đã có tài khoản? <a href="javascript:void(0)" id="switchToLogin">Đăng nhập ngay</a></p>
         </div>
     </div>
 

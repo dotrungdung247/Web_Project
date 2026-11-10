@@ -42,10 +42,13 @@ if (loginForm) {
         togglePassword.textContent = isPassword ? "Ẩn" : "Hiện";
     });
 
-    registerLink.addEventListener("click", function (event) {
-        event.preventDefault();
-        alert("Chức năng đăng ký sẽ được bổ sung sau.");
-    });
+    // Mở modal đăng ký khi click "Đăng ký"
+    if (registerLink) {
+        registerLink.addEventListener("click", function (event) {
+            event.preventDefault();
+            openRegisterModal();
+        });
+    }
 
     // Quên mật khẩu
     const forgotPasswordLink = document.getElementById("forgotPasswordLink");
@@ -75,14 +78,12 @@ if (loginForm) {
         if (closeForgotModal) closeForgotModal.addEventListener("click", closeForgot);
         if (cancelForgotModal) cancelForgotModal.addEventListener("click", closeForgot);
 
-        // Đóng khi click ngoài khung modal
         window.addEventListener("click", function (event) {
             if (event.target === forgotPasswordModal) {
                 closeForgot();
             }
         });
 
-        // Đóng khi nhấn phím Escape
         window.addEventListener("keydown", function (event) {
             if (event.key === "Escape" && forgotPasswordModal.classList.contains("show")) {
                 closeForgot();
@@ -97,11 +98,168 @@ if (loginForm) {
                     alert("Vui lòng nhập email hoặc tên đăng nhập!");
                     return;
                 }
+                // Chỉ hiển thị thông báo, không thực sự đổi mật khẩu
                 closeForgot();
                 showToast("Đã gửi hướng dẫn lấy lại mật khẩu tới email của bạn!");
             });
         }
     }
+}
+
+// ===== XỬ LÝ MODAL ĐĂNG KÝ TÀI KHOẢN =====
+const registerModal = document.getElementById("registerModal");
+const closeRegisterModalBtn = document.getElementById("closeRegisterModal");
+const cancelRegisterModalBtn = document.getElementById("cancelRegisterModal");
+const registerForm = document.getElementById("registerForm");
+const switchToLoginBtn = document.getElementById("switchToLogin");
+
+function openRegisterModal() {
+    if (!registerModal) return;
+    registerModal.classList.add("show");
+    clearRegisterErrors();
+    if (registerForm) registerForm.reset();
+    const firstInput = document.getElementById("regFullName");
+    if (firstInput) setTimeout(function () { firstInput.focus(); }, 100);
+}
+
+function closeRegisterModal() {
+    if (!registerModal) return;
+    registerModal.classList.remove("show");
+    clearRegisterErrors();
+    if (registerForm) registerForm.reset();
+}
+
+function clearRegisterErrors() {
+    ["errFullName", "errEmail", "errPhone", "errPassword", "errPasswordConfirm", "errTerms"].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = "";
+    });
+    ["regFullName", "regEmail", "regPhone", "regPassword", "regPasswordConfirm"].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove("input-error");
+    });
+}
+
+function setRegisterError(fieldId, errId, msg) {
+    const field = document.getElementById(fieldId);
+    const err = document.getElementById(errId);
+    if (field) field.classList.add("input-error");
+    if (err) err.textContent = msg;
+}
+
+if (closeRegisterModalBtn) {
+    closeRegisterModalBtn.addEventListener("click", closeRegisterModal);
+}
+if (cancelRegisterModalBtn) {
+    cancelRegisterModalBtn.addEventListener("click", closeRegisterModal);
+}
+if (switchToLoginBtn) {
+    switchToLoginBtn.addEventListener("click", function () {
+        closeRegisterModal();
+    });
+}
+
+if (registerModal) {
+    window.addEventListener("click", function (event) {
+        if (event.target === registerModal) {
+            closeRegisterModal();
+        }
+    });
+
+    window.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && registerModal.classList.contains("show")) {
+            closeRegisterModal();
+        }
+    });
+}
+
+// Toggle hiện/ẩn mật khẩu trong form đăng ký
+const toggleRegPassword = document.getElementById("toggleRegPassword");
+const regPasswordInput = document.getElementById("regPassword");
+if (toggleRegPassword && regPasswordInput) {
+    toggleRegPassword.addEventListener("click", function () {
+        const isPass = regPasswordInput.type === "password";
+        regPasswordInput.type = isPass ? "text" : "password";
+        toggleRegPassword.textContent = isPass ? "Ẩn" : "Hiện";
+    });
+}
+
+const toggleRegPasswordConfirm = document.getElementById("toggleRegPasswordConfirm");
+const regPasswordConfirmInput = document.getElementById("regPasswordConfirm");
+if (toggleRegPasswordConfirm && regPasswordConfirmInput) {
+    toggleRegPasswordConfirm.addEventListener("click", function () {
+        const isPass = regPasswordConfirmInput.type === "password";
+        regPasswordConfirmInput.type = isPass ? "text" : "password";
+        toggleRegPasswordConfirm.textContent = isPass ? "Ẩn" : "Hiện";
+    });
+}
+
+// Submit form đăng ký (validate + thông báo thành công, không lưu thực)
+if (registerForm) {
+    registerForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        clearRegisterErrors();
+
+        const fullName = (document.getElementById("regFullName").value || "").trim();
+        const email = (document.getElementById("regEmail").value || "").trim();
+        const phone = (document.getElementById("regPhone").value || "").trim();
+        const password = (document.getElementById("regPassword").value || "");
+        const passwordConfirm = (document.getElementById("regPasswordConfirm").value || "");
+        const agreeTerms = document.getElementById("regAgreeTerms").checked;
+
+        let hasError = false;
+
+        if (!fullName) {
+            setRegisterError("regFullName", "errFullName", "Vui lòng nhập họ và tên.");
+            hasError = true;
+        }
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!email) {
+            setRegisterError("regEmail", "errEmail", "Vui lòng nhập email.");
+            hasError = true;
+        } else if (!emailRegex.test(email)) {
+            setRegisterError("regEmail", "errEmail", "Email không đúng định dạng.");
+            hasError = true;
+        }
+
+        const phoneRegex = /^(0|\+84)[0-9]{8,10}$/;
+        if (!phone) {
+            setRegisterError("regPhone", "errPhone", "Vui lòng nhập số điện thoại.");
+            hasError = true;
+        } else if (!phoneRegex.test(phone.replace(/[\s.]/g, ""))) {
+            setRegisterError("regPhone", "errPhone", "Số điện thoại không hợp lệ (ví dụ: 0987654321).");
+            hasError = true;
+        }
+
+        if (!password) {
+            setRegisterError("regPassword", "errPassword", "Vui lòng nhập mật khẩu.");
+            hasError = true;
+        } else if (password.length < 6) {
+            setRegisterError("regPassword", "errPassword", "Mật khẩu phải có ít nhất 6 ký tự.");
+            hasError = true;
+        }
+
+        if (!passwordConfirm) {
+            setRegisterError("regPasswordConfirm", "errPasswordConfirm", "Vui lòng xác nhận mật khẩu.");
+            hasError = true;
+        } else if (password && passwordConfirm !== password) {
+            setRegisterError("regPasswordConfirm", "errPasswordConfirm", "Mật khẩu xác nhận không khớp.");
+            hasError = true;
+        }
+
+        if (!agreeTerms) {
+            const errTerms = document.getElementById("errTerms");
+            if (errTerms) errTerms.textContent = "Bạn cần đồng ý với Điều khoản dịch vụ.";
+            hasError = true;
+        }
+
+        if (hasError) return;
+
+        // Đăng ký thành công (giả lập, không lưu thực)
+        closeRegisterModal();
+        showToast("Đăng ký thành công! Mời bạn đăng nhập.");
+    });
 }
 
 // Dữ liệu mẫu chỉ dùng để dựng giao diện
