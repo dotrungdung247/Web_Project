@@ -2531,3 +2531,27 @@ body:has(.header) {
         grid-template-columns: 1fr;
     }
 }
+
+/* ===== POPUP XÁC NHẬN XÓA (gio-hang.html) ===== */
+.delete-modal-content {
+    max-width: 380px;
+    padding: 30px 24px;
+    text-align: center;
+}
+
+.delete-modal-icon {
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+
+.delete-modal-content h2 {
+    font-size: 20px;
+    margin-bottom: 8px;
+    color: #292929;
+}
+
+.delete-modal-content .modal-description {
+    font-size: 15px;
+    color: #555;
+    margin-bottom: 24px;
+}

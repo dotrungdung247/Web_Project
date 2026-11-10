@@ -751,11 +751,8 @@ if (cartTableWrapper) {
             }
 
             if (target.classList.contains("btn-delete-item")) {
-                const itemName = row.querySelector(".cart-item-name a")?.textContent || "sản phẩm";
-                if (confirm("Bạn có muốn xóa không?")) {
-                    // Giữ nguyên sản phẩm trong giỏ hàng, chỉ hiện thông báo
-                    showToast(`Đã xóa "${itemName}" khỏi giỏ hàng!`);
-                }
+                const itemName = row.querySelector(".cart-item-name a")?.textContent?.trim() || "sản phẩm";
+                openDeleteConfirmModal(itemName);
             }
         });
 
@@ -796,6 +793,55 @@ if (cartTableWrapper) {
         });
     }
 
+    // XỬ LÝ POPUP XÁC NHẬN XÓA SẢN PHẨM TRONG GIỎ HÀNG
+    const deleteConfirmModal = document.getElementById("deleteConfirmModal");
+    const closeDeleteConfirmModal = document.getElementById("closeDeleteConfirmModal");
+    const cancelDeleteConfirmModal = document.getElementById("cancelDeleteConfirmModal");
+    const btnConfirmDelete = document.getElementById("btnConfirmDelete");
+    let pendingDeleteTargetName = "";
+
+    function openDeleteConfirmModal(name) {
+        if (!deleteConfirmModal) return;
+        pendingDeleteTargetName = name || "sản phẩm";
+        deleteConfirmModal.classList.add("show");
+    }
+
+    function closeDeleteConfirmModalFunc() {
+        if (!deleteConfirmModal) return;
+        deleteConfirmModal.classList.remove("show");
+        pendingDeleteTargetName = "";
+    }
+
+    if (closeDeleteConfirmModal) {
+        closeDeleteConfirmModal.addEventListener("click", closeDeleteConfirmModalFunc);
+    }
+    if (cancelDeleteConfirmModal) {
+        cancelDeleteConfirmModal.addEventListener("click", closeDeleteConfirmModalFunc);
+    }
+
+    if (btnConfirmDelete) {
+        btnConfirmDelete.addEventListener("click", function () {
+            closeDeleteConfirmModalFunc();
+            // Giữ nguyên sản phẩm trong giỏ hàng, chỉ hiện thông báo
+            const msg = pendingDeleteTargetName && pendingDeleteTargetName !== "sản phẩm"
+                ? `Đã xóa "${pendingDeleteTargetName}" khỏi giỏ hàng!`
+                : "Đã xóa sản phẩm khỏi giỏ hàng!";
+            showToast(msg);
+        });
+    }
+
+    window.addEventListener("click", function (event) {
+        if (event.target === deleteConfirmModal) {
+            closeDeleteConfirmModalFunc();
+        }
+    });
+
+    window.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && deleteConfirmModal && deleteConfirmModal.classList.contains("show")) {
+            closeDeleteConfirmModalFunc();
+        }
+    });
+
     if (deleteSelectedBtn) {
         deleteSelectedBtn.addEventListener("click", function () {
             const checkedRows = Array.from(cartItemsList.querySelectorAll(".cart-item-row")).filter(function (row) {
@@ -806,10 +852,7 @@ if (cartTableWrapper) {
                 alert("Vui lòng chọn ít nhất 1 sản phẩm để xóa!");
                 return;
             }
-            if (confirm("Bạn có muốn xóa không?")) {
-                // Giữ nguyên sản phẩm trong giỏ hàng, chỉ hiện thông báo
-                showToast("Đã xóa các sản phẩm đã chọn!");
-            }
+            openDeleteConfirmModal("các sản phẩm đã chọn");
         });
     }
 
