@@ -329,11 +329,39 @@ if (productGrid) {
     const sortSelect = document.getElementById("sort-products");
     const resetFiltersButton = document.getElementById("reset-filters");
 
+    const advancedSearchInput = document.getElementById("advanced-search-input");
+    const applyFiltersButton = document.getElementById("apply-filters");
+    const paginationEl = document.getElementById("pagination");
+
     let selectedCategory = "all";
+    let currentPage = 1;
+    const ITEMS_PER_PAGE = 3;
+
+    function renderPagination(totalPages) {
+        if (!paginationEl) return;
+        if (totalPages <= 1) { paginationEl.innerHTML = ""; return; }
+
+        let html = "";
+        if (currentPage > 1) {
+            html += `<button class="page-link" onclick="goToPage(${currentPage - 1})">« Trước</button>`;
+        }
+        for (let i = 1; i <= totalPages; i++) {
+            html += `<button class="page-link${i === currentPage ? " active" : ""}" onclick="goToPage(${i})">${i}</button>`;
+        }
+        if (currentPage < totalPages) {
+            html += `<button class="page-link" onclick="goToPage(${currentPage + 1})">Tiếp »</button>`;
+        }
+        paginationEl.innerHTML = html;
+    }
 
     function renderProducts() {
-        // Giữ nguyên toàn bộ 6 sản phẩm, không lọc hay sắp xếp (chỉ thao tác ấn cho có)
-        productGrid.innerHTML = products.map(function (product) {
+        // Giữ nguyên toàn bộ 6 sản phẩm, tìm kiếm nâng cao chỉ mang tính hình thức giao diện
+        const totalPages = Math.max(1, Math.ceil(products.length / ITEMS_PER_PAGE));
+        if (currentPage > totalPages) currentPage = totalPages;
+
+        const pageItems = products.slice((currentPage - 1) * ITEMS_PER_PAGE, currentPage * ITEMS_PER_PAGE);
+
+        productGrid.innerHTML = pageItems.map(function (product) {
             return `
                 <article class="product-card">
                     <a href="chi-tiet.html" class="product-detail-link">
@@ -380,7 +408,17 @@ if (productGrid) {
         if (emptyMessage) {
             emptyMessage.hidden = true;
         }
+
+        renderPagination(totalPages);
     }
+
+    // Hàm chuyển trang - cần global để onclick trong innerHTML hoạt động
+    window.goToPage = function (page) {
+        currentPage = page;
+        renderProducts();
+        const productsSection = document.getElementById("products");
+        if (productsSection) productsSection.scrollIntoView({ behavior: "smooth" });
+    };
 
     document.querySelectorAll(".category-item").forEach(function (button) {
         button.addEventListener("click", function () {
@@ -391,6 +429,21 @@ if (productGrid) {
             });
 
             button.classList.add("active");
+
+            // Đồng bộ dropdown thể loại với tab nút
+            if (categoryFilter) {
+                categoryFilter.value = "";
+                // Reset dropdown hiển thị về "Tất cả thể loại"
+                const catAllItem = document.querySelector("#dropdownCategory .hover-dropdown-item[data-value='']");
+                if (catAllItem) {
+                    document.querySelectorAll("#dropdownCategory .hover-dropdown-item").forEach(function (i) { i.classList.remove("active"); });
+                    catAllItem.classList.add("active");
+                    const catSelected = document.querySelector("#dropdownCategory .hover-dropdown-selected");
+                    if (catSelected) catSelected.textContent = catAllItem.textContent;
+                }
+            }
+
+            currentPage = 1;
             renderProducts();
         });
     });
@@ -418,15 +471,30 @@ if (productGrid) {
 
     renderProducts();
 
+    // Nút Tìm kiếm trong bộ lọc nâng cao
+    if (applyFiltersButton) {
+        applyFiltersButton.addEventListener("click", function () {
+            currentPage = 1;
+            renderProducts();
+        });
+    }
+
+    // Enter trong ô tìm kiếm nâng cao
+    if (advancedSearchInput) {
+        advancedSearchInput.addEventListener("keydown", function (e) {
+            if (e.key === "Enter") { currentPage = 1; renderProducts(); }
+        });
+    }
+
     // Lọc theo thể loại
-    categoryFilter.addEventListener("change", renderProducts);
+    categoryFilter.addEventListener("change", function () { currentPage = 1; renderProducts(); });
 
     // Lọc theo khoảng giá
-    minPriceInput.addEventListener("input", renderProducts);
-    maxPriceInput.addEventListener("input", renderProducts);
+    minPriceInput.addEventListener("input", function () { currentPage = 1; renderProducts(); });
+    maxPriceInput.addEventListener("input", function () { currentPage = 1; renderProducts(); });
 
     // Sắp xếp sản phẩm
-    sortSelect.addEventListener("change", renderProducts);
+    sortSelect.addEventListener("change", function () { currentPage = 1; renderProducts(); });
 
     // Thiết lập hover dropdown tự động xổ xuống cho Thể loại và Sắp xếp
     function setupHoverDropdown(dropdownId, selectId) {
@@ -482,7 +550,7 @@ if (productGrid) {
         minPriceInput.value = "";
         maxPriceInput.value = "";
         sortSelect.value = "default";
-        searchInput.value = "";
+        if (advancedSearchInput) advancedSearchInput.value = "";
 
         // Đặt lại hiển thị cho hover dropdown Thể loại
         const catDefaultItem = document.querySelector("#dropdownCategory .hover-dropdown-item[data-value='']");
@@ -521,6 +589,7 @@ if (productGrid) {
             firstCategory.classList.add("active");
         }
 
+        currentPage = 1;
         renderProducts();
     });
 

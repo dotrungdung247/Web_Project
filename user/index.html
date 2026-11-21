@@ -98,6 +98,16 @@
         <h3>Tìm kiếm nâng cao</h3>
 
         <div class="filter-row">
+            <div class="filter-item">
+                <label for="advanced-search-input">Tên sản phẩm</label>
+                <input
+                    type="text"
+                    id="advanced-search-input"
+                    placeholder="Nhập tên truyện..."
+                    autocomplete="off"
+                >
+            </div>
+
             <div class="filter-item filter-dropdown-item">
                 <label for="filter-category">Thể loại</label>
                 <div class="hover-dropdown" id="dropdownCategory">
@@ -166,6 +176,12 @@
                     </select>
                 </div>
             </div>
+        </div>
+
+        <div class="filter-actions">
+            <button type="button" id="apply-filters">
+                Tìm kiếm
+            </button>
 
             <button type="button" id="reset-filters">
                 Xóa bộ lọc
@@ -215,13 +231,8 @@
                 Không tìm thấy truyện phù hợp.
             </p>
         </section>
-        <!-- PHÂN TRANG -->
-        <div class="pagination">
-            <a href="index.html" class="page-link active">1</a>
-            <a href="index.html" class="page-link">2</a>
-            <a href="index.html" class="page-link">3</a>
-            <a href="index.html" class="page-link">Tiếp »</a>
-        </div>
+        <!-- PHÂN TRANG (dynamic) -->
+        <div class="pagination" id="pagination"></div>
     
     </main>
 
