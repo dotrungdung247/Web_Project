@@ -339,7 +339,6 @@ if (productGrid) {
 
     function renderPagination(totalPages) {
         if (!paginationEl) return;
-        if (totalPages <= 1) { paginationEl.innerHTML = ""; return; }
 
         let html = "";
         if (currentPage > 1) {
@@ -355,11 +354,55 @@ if (productGrid) {
     }
 
     function renderProducts() {
-        // Giữ nguyên toàn bộ 6 sản phẩm, tìm kiếm nâng cao chỉ mang tính hình thức giao diện
-        const totalPages = Math.max(1, Math.ceil(products.length / ITEMS_PER_PAGE));
+        const searchName = advancedSearchInput
+            ? advancedSearchInput.value.trim().toLocaleLowerCase("vi")
+            : "";
+        const minPrice = minPriceInput
+            ? Number(minPriceInput.value.replace(/\D/g, "")) || 0
+            : 0;
+        const maxPrice = maxPriceInput
+            ? Number(maxPriceInput.value.replace(/\D/g, "")) || 0
+            : 0;
+
+        let filteredProducts = products.filter(function (product) {
+            const matchesCategory =
+                selectedCategory === "all" ||
+                product.category === selectedCategory;
+            const matchesName =
+                !searchName ||
+                product.name.toLocaleLowerCase("vi").includes(searchName);
+            const matchesMinPrice = product.price >= minPrice;
+            const matchesMaxPrice = maxPrice === 0 || product.price <= maxPrice;
+
+            return matchesCategory &&
+                matchesName &&
+                matchesMinPrice &&
+                matchesMaxPrice;
+        });
+
+        if (sortSelect) {
+            if (sortSelect.value === "price-asc") {
+                filteredProducts = filteredProducts.slice().sort(function (a, b) {
+                    return a.price - b.price;
+                });
+            } else if (sortSelect.value === "price-desc") {
+                filteredProducts = filteredProducts.slice().sort(function (a, b) {
+                    return b.price - a.price;
+                });
+            } else if (sortSelect.value === "name-asc") {
+                filteredProducts = filteredProducts.slice().sort(function (a, b) {
+                    return a.name.localeCompare(b.name, "vi");
+                });
+            }
+        }
+
+        const totalPages = Math.max(1, Math.ceil(filteredProducts.length / ITEMS_PER_PAGE));
         if (currentPage > totalPages) currentPage = totalPages;
 
-        const pageItems = products.slice((currentPage - 1) * ITEMS_PER_PAGE, currentPage * ITEMS_PER_PAGE);
+        const pageItems = filteredProducts.slice(
+            (currentPage - 1) * ITEMS_PER_PAGE,
+            currentPage * ITEMS_PER_PAGE
+        );
 
         productGrid.innerHTML = pageItems.map(function (product) {
             return `
@@ -402,14 +445,16 @@ if (productGrid) {
         }).join("");
 
         if (productTotal) {
-            productTotal.textContent = `${products.length} sản phẩm`;
+            productTotal.textContent = `${filteredProducts.length} sản phẩm`;
         }
 
         if (emptyMessage) {
-            emptyMessage.hidden = true;
+            emptyMessage.hidden = filteredProducts.length !== 0;
         }
 
-        renderPagination(totalPages);
+        // Giữ cấu trúc phân trang giống chế độ "Tất cả" trên mọi thể loại.
+        const allProductsTotalPages = Math.ceil(products.length / ITEMS_PER_PAGE);
+        renderPagination(allProductsTotalPages);
     }
 
     // Hàm chuyển trang - cần global để onclick trong innerHTML hoạt động
@@ -426,20 +471,27 @@ if (productGrid) {
 
             document.querySelectorAll(".category-item").forEach(function (item) {
                 item.classList.remove("active");
+                item.setAttribute("aria-pressed", "false");
             });
 
             button.classList.add("active");
+            button.setAttribute("aria-pressed", "true");
 
             // Đồng bộ dropdown thể loại với tab nút
             if (categoryFilter) {
-                categoryFilter.value = "";
-                // Reset dropdown hiển thị về "Tất cả thể loại"
-                const catAllItem = document.querySelector("#dropdownCategory .hover-dropdown-item[data-value='']");
-                if (catAllItem) {
+                const dropdownValue = selectedCategory === "all"
+                    ? ""
+                    : selectedCategory;
+                categoryFilter.value = dropdownValue;
+
+                const matchingItem = document.querySelector(
+                    `#dropdownCategory .hover-dropdown-item[data-value="${dropdownValue}"]`
+                );
+                if (matchingItem) {
                     document.querySelectorAll("#dropdownCategory .hover-dropdown-item").forEach(function (i) { i.classList.remove("active"); });
-                    catAllItem.classList.add("active");
+                    matchingItem.classList.add("active");
                     const catSelected = document.querySelector("#dropdownCategory .hover-dropdown-selected");
-                    if (catSelected) catSelected.textContent = catAllItem.textContent;
+                    if (catSelected) catSelected.textContent = matchingItem.textContent;
                 }
             }
 
@@ -486,8 +538,24 @@ if (productGrid) {
         });
     }
 
-    // Lọc theo thể loại
-    categoryFilter.addEventListener("change", function () { currentPage = 1; renderProducts(); });
+    // Lọc theo thể loại trong dropdown và đồng bộ với danh mục nút
+    categoryFilter.addEventListener("change", function () {
+        selectedCategory = categoryFilter.value || "all";
+
+        document.querySelectorAll(".category-item").forEach(function (item) {
+            item.classList.toggle(
+                "active",
+                item.dataset.category === selectedCategory
+            );
+            item.setAttribute(
+                "aria-pressed",
+                item.dataset.category === selectedCategory ? "true" : "false"
+            );
+        });
+
+        currentPage = 1;
+        renderProducts();
+    });
 
     // Lọc theo khoảng giá
     minPriceInput.addEventListener("input", function () { currentPage = 1; renderProducts(); });
@@ -579,6 +647,7 @@ if (productGrid) {
 
         document.querySelectorAll(".category-item").forEach(function (item) {
             item.classList.remove("active");
+            item.setAttribute("aria-pressed", "false");
         });
 
         const firstCategory = document.querySelector(
@@ -587,6 +656,7 @@ if (productGrid) {
 
         if (firstCategory) {
             firstCategory.classList.add("active");
+            firstCategory.setAttribute("aria-pressed", "true");
         }
 
         currentPage = 1;
