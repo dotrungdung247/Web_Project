@@ -1174,78 +1174,8 @@ const TOP_CUSTOMERS_DATA = {
   }
 };
 
-function showCustomerOrders(key) {
-  const cust = TOP_CUSTOMERS_DATA[key];
-  if (!cust) return;
-
-  const modal = document.getElementById('modal-customer-orders');
-  if (!modal) return;
-
-  const avatarElem = document.getElementById('cust-modal-avatar');
-  const rankBadgeElem = document.getElementById('cust-modal-rank-badge');
-  const nameElem = document.getElementById('cust-modal-name');
-  const tagElem = document.getElementById('cust-modal-tag');
-  const phoneElem = document.getElementById('cust-modal-phone');
-  const emailElem = document.getElementById('cust-modal-email');
-  const addressElem = document.getElementById('cust-modal-address');
-  const orderCountElem = document.getElementById('cust-modal-order-count');
-  const totalSpendElem = document.getElementById('cust-modal-total-spend');
-  const countLabelElem = document.getElementById('cust-modal-orders-count-label');
-  const listElem = document.getElementById('cust-modal-orders-list');
-
-  if (avatarElem) {
-    avatarElem.textContent = cust.avatar.letter;
-    avatarElem.style.background = cust.avatar.color;
-  }
-  if (rankBadgeElem) {
-    rankBadgeElem.textContent = cust.rank;
-    rankBadgeElem.className = 'cust-orders-rank-badge ' + (cust.rankBadgeClass || '');
-  }
-  if (nameElem) nameElem.textContent = cust.name;
-  if (tagElem) {
-    tagElem.textContent = cust.tag;
-    tagElem.className = 'ranking-tag ' + (cust.tagClass || '');
-  }
-  if (phoneElem) phoneElem.textContent = cust.phone;
-  if (emailElem) emailElem.textContent = cust.email;
-  if (addressElem) addressElem.textContent = cust.address;
-  if (orderCountElem) orderCountElem.textContent = cust.orderCount;
-  if (totalSpendElem) totalSpendElem.textContent = cust.totalSpend;
-  if (countLabelElem) countLabelElem.textContent = cust.orders.length;
-
-  if (listElem) {
-    listElem.innerHTML = cust.orders.map(order => `
-      <div class="cust-order-card">
-        <img src="${order.cover}" class="cust-order-thumb" alt="${order.book}" />
-        <div class="cust-order-main">
-          <div class="cust-order-top-row">
-            <span class="cust-order-id">${order.id}</span>
-            <span class="cust-order-date">${order.date}</span>
-            <span class="badge ${order.statusClass}">${order.status}</span>
-          </div>
-          <h4 class="cust-order-book-title">${order.book}</h4>
-          <div class="cust-order-specs">
-            <span class="product-meta-badge">SL: ${order.qty}</span>
-            <span class="cust-order-pay-method">${order.payment}</span>
-          </div>
-        </div>
-        <div class="cust-order-price-wrap">
-          <span class="cust-order-price-label">Tổng tiền</span>
-          <span class="cust-order-price">${order.price}</span>
-        </div>
-      </div>
-    `).join('');
-  }
-
-  modal.classList.add('active');
-}
-
-function callCustomerFromRanking() {
-  const phone = document.getElementById('cust-modal-phone')?.textContent || '';
-  const name = document.getElementById('cust-modal-name')?.textContent || 'khách hàng';
-  if (phone) {
-    showToast(`Đang kết nối gọi điện tới ${name} (${phone})...`);
-  }
+function showCustomerOrders() {
+  window.location.href = 'LichSuMuaHang.html?source=top5';
 }
 
 // =================== APP INITIALIZATION ===================

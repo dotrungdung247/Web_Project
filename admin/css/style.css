@@ -2294,6 +2294,12 @@ body {
   color: #2563eb;
 }
 
+/* Top-customer time filter */
+.topkh-period-filter { display: flex; align-items: center; gap: 8px; color: #64748b; font-size: 12px; font-weight: 600; }
+.topkh-period-filter select {
+  height: 36px; padding: 0 30px 0 10px; border: 1px solid #dbe3ef; border-radius: 9px;
+  background: #fff; color: #334155; font: inherit; cursor: pointer;
+}
 /* =================== PRODUCT DETAIL MODAL =================== */
 .product-detail-hero {
   display: flex;

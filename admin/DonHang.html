@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="css/style.css" />
   <style>
 /* =====================================================================
-   TRANG ĐƠN HÀNG: bộ lọc + danh sách khách hàng
+   TRANG ĐƠN HÀNG: bộ lọc + danh sách theo đơn
    (nạp sau style.css, chỉ dùng cho DonHang.html)
    ===================================================================== */
 
@@ -127,7 +127,7 @@
 /* Nút Tạo đơn hàng cao bằng các ô lọc để thẳng hàng */
 .order-head-actions .btn-add-product { height: 38px; padding-top: 0; padding-bottom: 0; }
 
-/* ---------- Danh sách khách hàng ---------- */
+/* ---------- Danh sách đơn hàng ---------- */
 .product-row-left .oc-avatar {
   display: flex;
   align-items: center;
@@ -352,7 +352,7 @@
             </div>
           </div>
 
-          <!-- Danh sách khách hàng (script bên dưới tự đổ dữ liệu) -->
+          <!-- Danh sách đơn hàng (script bên dưới tự đổ dữ liệu) -->
           <div class="product-row-list" id="order-list"></div>
           <div class="table-footer">
             <div class="pagination pagination--decor">
@@ -712,9 +712,9 @@ const ORDER_DATA = [
 </script>
   <script>
 // =====================================================================
-// TRANG ĐƠN HÀNG: bộ lọc + danh sách theo khách hàng
+// TRANG ĐƠN HÀNG: danh sách theo từng đơn hàng
 // Cần nạp sau don-hang-data.js và app.js
-//   - Danh sách hiển thị theo KHÁCH HÀNG; bấm vào khách để xem các đơn của khách đó.
+//   - Mỗi dòng là một đơn; bấm vào đơn để xem đầy đủ thông tin.
 //   - Bộ lọc (tình trạng / khoảng ngày đặt / thành phố - quận huyện) chỉ là hình thức:
 //     bấm "Lọc" không thay đổi danh sách, chỉ hiện thông báo.
 // =====================================================================
@@ -752,9 +752,6 @@ const ORDER_DATA = [
       city:     o.city     || c.city
     };
   }
-
-  // Tổng tiền không tính đơn đã hủy
-  const spendOf = list => list.filter(o => o.status !== 'cancelled').reduce((s, o) => s + o.price, 0);
 
   // ---------- Bộ lọc (chỉ là hình thức: không lọc dữ liệu, chỉ hiện thông báo) ----------
   const unique = arr => Array.from(new Set(arr));
@@ -801,91 +798,74 @@ const ORDER_DATA = [
     showToast('Đã xóa bộ lọc', 'success');
   }
 
-  // ---------- Danh sách khách hàng ----------
-  let currentRows = []; // [{ cust, orders }]
-
-  function buildRows() {
-    const byCust = {};
-    ORDER_DATA.forEach(o => { (byCust[o.cust] = byCust[o.cust] || []).push(o); });
-    return Object.keys(byCust).map(id => {
-      const orders = byCust[id].sort((a, b) => b.date.localeCompare(a.date) || b.code.localeCompare(a.code));
-      return { cust: customerById[id], orders };
-    }).sort((a, b) => b.orders[0].date.localeCompare(a.orders[0].date));
-  }
-
+  // ---------- Danh sách đơn hàng ----------
   function render() {
-    currentRows = buildRows();
     const list = $('order-list');
-    const totalOrders = currentRows.reduce((s, r) => s + r.orders.length, 0);
+    const orders = [...ORDER_DATA].sort((a, b) => b.date.localeCompare(a.date) || b.code.localeCompare(a.code));
+    $('order-summary').textContent = `${orders.length} đơn hàng`;
 
-    $('order-summary').textContent = `${currentRows.length} khách hàng • ${totalOrders} đơn hàng`;
-
-    list.innerHTML = currentRows.map(r => `
-      <div class="product-row-item order-row-item" onclick="openCustomerOrders('${r.cust.id}')">
+    list.innerHTML = orders.map(o => {
+      const c = customerById[o.cust];
+      const st = STATUS_INFO[o.status];
+      return `
+      <div class="product-row-item order-row-item" role="button" tabindex="0" onclick="openOrderDetail('${esc(o.code)}')" onkeydown="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openOrderDetail('${esc(o.code)}'); }">
         <div class="product-row-left">
-          ${avatarHTML(r.cust, 'oc-avatar')}
+          ${avatarHTML(c, 'oc-avatar')}
           <div>
-            <h4 class="product-title">${esc(r.cust.name)}</h4>
-            <span>${esc(r.cust.phone)} • ${esc(r.cust.email)}</span>
+            <h4 class="product-title">#${esc(o.code)} · ${esc(o.book)}</h4>
+            <span>${esc(c.name)} · ${formatDate(o.date)} · ${o.qty} cuốn</span>
           </div>
         </div>
         <div class="product-row-right">
-          <span class="product-meta-badge">${r.orders.length} đơn</span>
-          <span class="product-price" title="Tổng tiền các đơn (không tính đơn đã hủy)">${formatVND(spendOf(r.orders))}</span>
-          <button type="button" class="btn-edit-product" onclick="event.stopPropagation(); openCustomerOrders('${r.cust.id}')">Xem đơn hàng</button>
-        </div>
-      </div>`).join('');
-  }
-
-  // ---------- Pop up: các đơn của một khách ----------
-  window.openCustomerOrders = function (custId) {
-    const c = customerById[custId];
-    const row = currentRows.find(r => r.cust.id === custId);
-    if (!c || !row) return;
-
-    const av = $('oc-avatar');
-    av.textContent = initialsOf(c.name);
-    av.style.background = AVATAR_COLORS[c.colorIndex % AVATAR_COLORS.length];
-    $('oc-name').textContent = c.name;
-    $('oc-company').textContent = c.company;
-    $('oc-phone').textContent = c.phone;
-    $('oc-email').textContent = c.email;
-    $('oc-address').textContent = `${c.address}, ${c.district}, ${c.city}`;
-    $('oc-count').textContent = row.orders.length + ' đơn';
-    $('oc-spend').textContent = formatVND(spendOf(row.orders));
-    $('oc-count-label').textContent = row.orders.length;
-    $('oc-hint').textContent = 'Sắp xếp theo ngày mới nhất';
-
-    $('oc-list').innerHTML = row.orders.map(o => {
-      const st = STATUS_INFO[o.status];
-      const ship = shipOf(o);
-      return `
-      <div class="cust-order-card">
-        <img src="${esc(o.cover)}" class="cust-order-thumb" alt="${esc(o.book)}" />
-        <div class="cust-order-main">
-          <div class="cust-order-top-row">
-            <span class="cust-order-id">${esc(o.code)}</span>
-            <span class="cust-order-date">${formatDate(o.date)}</span>
-            <span class="badge ${st.cls}">${st.text}</span>
-          </div>
-          <h4 class="cust-order-book-title">${esc(o.book)}</h4>
-          <div class="cust-order-specs">
-            <span class="product-meta-badge">SL: ${o.qty}</span>
-            <span class="cust-order-pay-method">${esc(o.payment)}</span>
-          </div>
-          <div class="oc-line" title="${esc(ship.address + ', ' + ship.district + ', ' + ship.city)}"><b>Giao tới:</b> ${esc(ship.address)}, ${esc(ship.district)}, ${esc(ship.city)}</div>
-          <div class="oc-line" title="${esc(o.note)}"><b>Ghi chú:</b> ${esc(o.note)}</div>
-        </div>
-        <div class="cust-order-price-wrap">
-          <span class="cust-order-price-label">Tổng tiền</span>
-          <span class="cust-order-price">${formatVND(o.price)}</span>
-          ${o.status === 'cancelled' ? '' : `<button type="button" class="btn-delete-product oc-cancel-btn" onclick="event.stopPropagation(); deleteOrder('${o.code}')">Hủy đơn</button>`}
+          <span class="badge ${st.cls}">${st.text}</span>
+          <span class="product-price">${formatVND(o.price)}</span>
+          <button type="button" class="btn-edit-product" onclick="event.stopPropagation(); openOrderDetail('${esc(o.code)}')">Xem chi tiết</button>
         </div>
       </div>`;
     }).join('');
+  }
 
-    $('oc-list').scrollTop = 0;
-    $('modal-customer-orders').classList.add('active');
+  // ---------- Chi tiết một đơn ----------
+  window.openOrderDetail = function (code) {
+    const o = ORDER_DATA.find(order => order.code === code);
+    if (!o) return;
+    const c = customerById[o.cust];
+    const ship = shipOf(o);
+    const st = STATUS_INFO[o.status];
+    const modal = $('modal-customer-orders');
+    const card = modal.querySelector('.custom-modal-card');
+    card.innerHTML = `
+      <div class="custom-modal-header">
+        <h3>Chi tiết đơn hàng #${esc(o.code)}</h3>
+        <button type="button" class="custom-modal-close" onclick="closeAllCustomModals()">&times;</button>
+      </div>
+      <div class="custom-modal-body">
+        <p style="margin:0 0 14px;font-size:13px;font-weight:600;color:#2563eb">Thông tin đơn hàng và sản phẩm đã đặt</p>
+        <div class="profile-detail-list order-detail-sync">
+          <div class="profile-detail-row"><span class="detail-label">Mã đơn hàng:</span><span class="detail-value">#${esc(o.code)}</span></div>
+          <div class="profile-detail-row"><span class="detail-label">Ngày đặt:</span><span class="detail-value">${formatDate(o.date)}</span></div>
+          <div class="profile-detail-row"><span class="detail-label">Trạng thái:</span><span class="detail-value"><span class="badge ${st.cls}">${st.text}</span></span></div>
+          <div class="profile-detail-row"><span class="detail-label">Người nhận:</span><span class="detail-value">${esc(c.name)}</span></div>
+          <div class="profile-detail-row"><span class="detail-label">Số điện thoại:</span><span class="detail-value">${esc(c.phone)}</span></div>
+          <div class="profile-detail-row"><span class="detail-label">Email:</span><span class="detail-value">${esc(c.email)}</span></div>
+          <div class="profile-detail-row"><span class="detail-label">Địa chỉ nhận hàng:</span><span class="detail-value">${esc(ship.address)}, ${esc(ship.district)}, ${esc(ship.city)}</span></div>
+          <div class="profile-detail-row"><span class="detail-label">Phương thức thanh toán:</span><span class="detail-value">${esc(o.payment)}</span></div>
+          <div class="profile-detail-row"><span class="detail-label">Ghi chú:</span><span class="detail-value">${esc(o.note)}</span></div>
+          <div class="profile-detail-row"><span class="detail-label">Tổng thanh toán:</span><span class="detail-value"><strong>${formatVND(o.price)}</strong></span></div>
+        </div>
+        <h5 class="buyer-section-title" style="margin-top:16px">Sản phẩm trong đơn</h5>
+        <div class="buyer-book-card">
+          <img src="${esc(o.cover)}" alt="${esc(o.book)}" class="buyer-book-cover" />
+          <div class="buyer-book-meta">
+            <h4 class="buyer-book-title">${esc(o.book)}</h4>
+            <div class="buyer-book-specs"><span class="product-meta-badge">Số lượng: ${o.qty} cuốn</span></div>
+            <div class="buyer-book-price-row"><span class="buyer-book-price">${formatVND(o.price)}</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="custom-modal-footer"><button type="button" class="custom-modal-btn" onclick="closeAllCustomModals()">Đóng</button></div>`;
+    card.onclick = event => event.stopPropagation();
+    modal.classList.add('active');
   };
 
   // ---------- Khởi tạo ----------

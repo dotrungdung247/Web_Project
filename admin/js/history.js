@@ -21,22 +21,66 @@ const buyerIndex = (() => {
   return Number.isInteger(n) && CUSTOMERS[n] ? n : 0;
 })();
 const buyer = CUSTOMERS[buyerIndex];
+const isTop5History = new URLSearchParams(location.search).get('source') === 'top5';
+const historyOrders = isTop5History ? ORDERS.slice(0, 2) : ORDERS;
 
 const buyerLabel = document.getElementById('hist-buyer');
-if (buyerLabel) buyerLabel.textContent = 'Khách hàng: ' + buyer[0];
+if (buyerLabel) buyerLabel.textContent = isTop5History
+  ? 'Hai đơn hàng mẫu dùng chung cho tất cả khách hàng trong Top 5'
+  : 'Khách hàng: ' + buyer[0];
 
-const valid = ORDERS.filter(o => o.status !== 'cancel');
-document.getElementById('hist-count').textContent = ORDERS.length + ' đơn';
+if (isTop5History) {
+  document.title = 'Manga House - Đơn hàng Top khách hàng';
+  document.querySelector('.table-title').textContent = 'Đơn hàng Top khách hàng';
+  const backLink = document.getElementById('hist-back-link');
+  backLink.href = 'SanPham.html';
+  backLink.innerHTML = '&larr; Quay lại sản phẩm';
+}
+
+const valid = historyOrders.filter(o => o.status !== 'cancel');
+document.getElementById('hist-count').textContent = historyOrders.length + ' đơn';
 document.getElementById('hist-total').textContent = formatVND(valid.reduce((s, o) => s + orderTotal(o), 0));
-document.getElementById('table-body').innerHTML = ORDERS.map(o => {
+document.getElementById('table-body').innerHTML = historyOrders.map(o => {
   const items = o.items.map(([id, q]) => {
     const p = PRODUCTS.find(x => x.id === id);
     return `<div class="hl"><img class="hl-img" src="${p.image}" alt="${FULLNAME[p.id]}" /><div class="hl-text"><b>${FULLNAME[p.id]}</b><span>${p.category} · ${q} × ${formatVND(p.price)}</span></div></div>`;
   }).join('');
-  return `<tr><td><b>#${o.id}</b></td><td>${o.date}</td><td>${items}</td><td><b>${formatVND(orderTotal(o))}</b></td><td>${badgeOf(o.status)}</td><td><button type="button" class="btn-link" data-detail>Xem chi tiết</button></td></tr>`;
+  return `<tr><td><b>#${o.id}</b></td><td>${o.date}</td><td>${items}</td><td><b>${formatVND(orderTotal(o))}</b></td><td>${badgeOf(o.status)}</td><td><button type="button" class="btn-link" data-detail="${o.id}">Xem chi tiết</button></td></tr>`;
 }).join('');
 
-function openSyncedDetail() {
+function openSyncedDetail(order) {
+  if (isTop5History && order) {
+    const products = order.items.map(([id, qty]) => {
+      const product = PRODUCTS.find(item => item.id === id);
+      return `<div class="buyer-book-card">
+        <img src="${product.image}" alt="${FULLNAME[product.id]}" class="buyer-book-cover" />
+        <div class="buyer-book-meta">
+          <h4 class="buyer-book-title">${FULLNAME[product.id]}</h4>
+          <div class="buyer-book-specs"><span class="product-meta-badge">${product.category} · x${qty}</span></div>
+          <div class="buyer-book-price-row"><span class="buyer-book-price">${formatVND(product.price * qty)}</span></div>
+        </div>
+      </div>`;
+    }).join('');
+    const modal = openModal(
+      'Chi tiết đơn hàng #' + order.id,
+      `<div class="profile-detail-list order-detail-sync">
+         ${detailRow('Mã đơn hàng', '#' + order.id)}
+         ${detailRow('Ngày đặt', order.date)}
+         ${detailRow('Trạng thái', badgeOf(order.status))}
+         ${detailRow('Người nhận', buyer[0])}
+         ${detailRow('Số điện thoại', buyer[2])}
+         ${detailRow('Email', buyer[1])}
+         ${detailRow('Địa chỉ nhận hàng', buyer[3])}
+         ${detailRow('Tổng thanh toán', formatVND(orderTotal(order)))}
+       </div>
+       <h5 class="buyer-section-title" style="margin-top:16px">Sản phẩm trong đơn</h5>
+       ${products}`,
+      '<button type="button" class="custom-modal-btn" data-x>Đóng</button>'
+    );
+    modal.querySelector('.custom-modal-card').classList.add('custom-modal-card--lg');
+    return;
+  }
+
   const d = USER_ORDER_DETAIL;
   const products = d.products.map(p =>
     `<div class="buyer-book-card">
@@ -75,5 +119,6 @@ function openSyncedDetail() {
 }
 
 document.getElementById('table-body').addEventListener('click', e => {
-  if (e.target.closest('[data-detail]')) openSyncedDetail();
+  const detailButton = e.target.closest('[data-detail]');
+  if (detailButton) openSyncedDetail(historyOrders.find(order => order.id === detailButton.dataset.detail));
 });
