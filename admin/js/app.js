@@ -512,7 +512,11 @@ function openEditProductModal(itemId) {
   if (nameInput) nameInput.value = name;
   if (authorInput) authorInput.value = author;
   if (publisherInput) publisherInput.value = publisher;
-  if (genreInput) genreInput.value = genre;
+  if (genreInput) {
+    const categoryOptions = ['Hành động', 'Phiêu lưu', 'Hài hước', 'Lãng mạn', 'Giả tưởng'];
+    const currentGenre = el.dataset.genre || genre;
+    genreInput.value = categoryOptions.find(option => currentGenre.includes(option)) || '';
+  }
   if (statusInput) statusInput.value = status;
   if (priceInput) priceInput.value = price;
   if (stockInput) {
